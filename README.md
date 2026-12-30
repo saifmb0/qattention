@@ -1,78 +1,84 @@
-# QAttention: Ancestor-Sparse Flash Attention for Speculative Decoding
+# QAttention: Exploiting Ancestor Sparsity for Efficient GPU Tree Attention
 
-This repository contains the code and data for the paper **"Breaking the Quadratic Wall in Tree-Based Speculative Decoding"** (under review).
+QAttention is a unified family of three GPU kernels and single-launch CUDA C++ metadata builders for **shared-prefix ancestor-sparse tree attention**, where each candidate node in a rooted tree attends densely to a shared context prefix and sparsely to only its own root-to-node ancestors.
 
-It provides an `O(N · d)` ancestor-walk Triton kernel for tree-structured attention that avoids the `O(N²)` inner loop used by production baseline kernels (FlashInfer, DeFT).
+## Implementations
 
----
+All three kernels evaluate the same native-layout shared-prefix operator with FP32 online-softmax accumulation, fused or split prefix handling, and grouped-query attention (GQA) head packing:
 
-## What does this kernel do?
+1. **Grouped Walk (`grouped_walk`)**: Zero-metadata parent-pointer traversal supporting arbitrary node permutations and unbounded depth. Excels on shallow tries, non-DFS orderings, small launch-bound batches, and ultra-long prefixes.
+2. **DFS Compact (`dfs_compact`)**: Sequential three-stage tensor-core tiling for depth-first preorder trees using lightweight strict-ancestor tables, removing the bounded union-size cap. Excels on deep or skewed DFS trees (including depths above 112) and wide-head regimes.
+3. **Bounded Bitmap Compaction (`bounded_bitmap_compaction`)**: Gathers each query group's ancestor union (query group $B_q = 16$, capacity $C = 128$, 64-bit replicated visibility bitmaps) into uniform tensor-core tiles built in a single CUDA launch, with deterministic overflow fallback to DFS Compact (DFS) or Grouped Walk (non-DFS). Under DFS preorder, $|U_t| = \mathrm{depth}(s) + |G_t|$, guaranteeing zero overflow up to $d_{\max} \le 112$ independent of tree size $N$.
 
-In tree-based speculative decoding (e.g., EAGLE, Sequoia, Medusa), a draft model generates a tree of candidate tokens. The target model verifies this tree in a single forward pass. 
+## Key Measured Findings
 
-Because it's a tree, token `i` only attends to its ancestor chain up to the root. In a $b$-ary tree of depth $d$, the total number of tokens $N$ grows exponentially, but the ancestor chain is only $d+1$ tokens long.
+Evaluated without architecture-specific tuning across RTX 4000 Ada (`sm_89`), H100 80 GB (`sm_90`), and B200 (`sm_100`):
 
-**Production baselines** (FlashInfer, DeFT) process this by having every query iterate over all $N$ keys/values and masking out the non-ancestors. This results in $O(N^2)$ memory traffic and FLOPs.
+- **Certified generative retrieval (`B = 64`, IEEE FP32, 6 checkpoints across Amazon Beauty and Sports):** Grouped Walk accelerates online serving over disjoint validation-selected baselines by **1.19–1.23×** on Ada (vs. FlexAttention), **1.13–1.16×** on H100 (vs. FlexAttention/SDPA), and **1.12–1.17×** on B200 (vs. SDPA; pooled median ratios), while all three QAttention implementations maintain 100% FP64 top-10 set agreement across all 6,144 checkpoint–user pairs per GPU. Uncertified narrow beam search remains faster when certification is unnecessary.
+- **Speculative decoding verification (SmolLM3-3B, BF16, 30 captured steps):** Eager verification accelerates over CUDA-masked SDPA by **1.14×** on Ada (Bitmap Compaction; **1.12×** closed-loop throughput across 60 prompts), **1.31×** on H100 (Grouped Walk), and **1.41×** on B200 (Grouped Walk).
+- **Standalone CUDA Graph launch isolation (`P = 64`, 6 preselected traces × 5 sessions):** Capturing GPU metadata construction plus 36 standalone attention layers eliminates the eager standalone launch plateau across all three GPUs, flipping Bitmap Compaction to **2.38×** (Ada), **2.11×** (H100), and **1.98×** (B200) over Grouped Walk. Full-model CUDA Graph verification was not directly measured.
+- **Regimes where external baselines lead:** Dense CUDA-masked SDPA leads tiny FP32 trees (`N <= 128, D <= 32`) and H100 unit-GQA (`r = 1, D = 128`, reversing on B200 under PyTorch 2.8); GPU-prepared Paddle FlashMask FA2 leads large heterogeneous `B = 4, N = 192` DFS batches on Ada; and Spancast leads degenerate 256-node chains (`d = 255`).
 
-**QAttention** explicitly walks the $d+1$ ancestor chain for each query. It executes a scattered gather inside a standard FlashAttention-2 online-softmax loop, reducing work to exactly $O(N \cdot d)$.
+## Installation
 
----
+```bash
+pip install -e .
+```
 
-## When does this matter?
+See [INSTALL.md](INSTALL.md) for the tested CUDA 12.8 / PyTorch 2.8.0+cu128 / Triton 3.4.0 environment and instructions for obtaining non-redistributable datasets, pretrained weights, and upstream baseline repositories.
 
-At the kernel level, the asymptotic advantage is massive. The kernel reaches **7.75× speedup over FlashInfer** and **16.99× over DeFT** at deep/wide tree configurations, while maintaining strict parity at the small trees used by current systems. 
+## Minimal Usage Example
 
-However, end-to-end (E2E) throughput depends on Amdahl's Law. This kernel improves E2E throughput significantly when attention becomes a bottleneck:
+Requires an NVIDIA GPU with CUDA 12.x, PyTorch 2.8+, and Triton 3.4+:
 
-1. **Long Context ($L \gg 1000$)**: As the prefix KV-cache grows, FlashInfer's $O(N^2)$ verification of draft tokens accumulates massive amounts of unused work. QAttention's verify time remains flat, yielding up to **1.61× E2E speedup** on EAGLE-3 at 10k tokens.
-2. **Deep Trees ($N \ge 512$)**: When testing explicitly scalable trees like Sequoia, the $O(N^2)$ penalty throttles throughput. QAttention delivers **1.40× E2E speedup** on Sequoia at $N=1024$.
-3. **Decoupling Tree Search**: Currently, tree-search policies are restricted to shallow trees to avoid stalling the verifier. This kernel removes the systems barrier, allowing tree policies to scale strictly on their statistical acceptance-rate merits.
-
-*(Note: At short context sizes, attention is a very small fraction of the step time. Speeding it up yields an honest, Amdahl-limited ~1.04× E2E gain).*
-
----
-
-## Repository Structure
-
-* `src/`: Triton kernel implementation (`ragged_attn.py`) and tree masking logic.
-* `tests/`: Extensive correctness suite verifying fp16 online-softmax parity against a PyTorch padded SDPA reference.
-* `scripts/`: Benchmarking scripts used to generate the paper's figures.
-* `results/`: The raw CSV data and statistics used in the paper.
-* `neurips-paper/`: The LaTeX source code and figures for the manuscript.
-
----
-
-## Usage
-
-The API is a direct drop-in for standard variable-length sequence packing:
+```bash
+python3 examples/minimal_usage.py
+```
 
 ```python
 import torch
-from src.ragged_attn import pack_inputs, ragged_attention
-
-# qs, ks, vs: lists of B tensors each shaped [L_i, H, D] fp16 on CUDA
-Q, K, V, cu_seqlens = pack_inputs(qs, ks, vs)
-
-# Run ancestor-sparse attention
-O = ragged_attention(
-    Q, K, V,
-    cu_seqlens,          # [B+1] int32 CPU tensor
-    branching_factor=4,  # b
-    max_depth=5,         # d
+from qattention import (
+    grouped_walk,
+    dfs_compact,
+    bounded_bitmap_compaction,
+    build_dfs_ancestor_table_cuda,
+    build_dfs_bitmap_meta_cuda,
 )
-# O: [Σ L_i, H, D] fp16 on CUDA
+
+# Shared prefix (B=1, H_kv=4, P=64, D=128) and DFS candidate tree (N=32, H_q=16)
+# See examples/minimal_usage.py for full tensor construction and FP64 verification.
 ```
 
-### Installation & Tests
+## Reproducibility Workflows
 
-Tested on Python 3.12, PyTorch $\ge$ 2.1, Triton $\ge$ 2.1. Requires an NVIDIA GPU.
+We distinguish four distinct workflows:
 
-```bash
-# Setup
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+1. **CPU-only reproduction of published measurements (no GPU required):**
+   Verifies SHA-256 checksums of all 239 archived evidence files in `data/`, recomputes Tier-1 raw JSONL statistics (specialized shared-prefix medians/CIs, small-tree prefix × context analysis, and Ada/H100/B200 cross-architecture analyses), regenerates `derived_tables/*.csv` and all 11 vector PDF figures (`figures/*.pdf`), and runs CPU unit tests:
+   ```bash
+   CUDA_VISIBLE_DEVICES="" PYTHONDONTWRITEBYTECODE=1 python3 scripts/reproduce_cpu.py
+   ```
+2. **Executing QAttention kernels and unit tests on an NVIDIA GPU:**
+   ```bash
+   python3 examples/minimal_usage.py
+   pytest tests/test_kernels_correctness.py
+   ```
+3. **Reproducing original GPU benchmark campaigns:**
+   GPU reference harnesses are in `scripts/benchmarks/` (with all required `src/` modules included). Executing them requires an NVIDIA GPU plus the external pretrained weights and upstream baselines listed in [INSTALL.md](INSTALL.md).
+4. **Training or obtaining application checkpoints:**
+   Pretrained LLM weights (`HuggingFaceTB/SmolLM3-3B`, Spancast drafter, `Gemma 4 E2B`), Amazon Reviews 2014 datasets, and trained SIDECAR checkpoints are not redistributed due to upstream licensing and size; see [INSTALL.md](INSTALL.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-# Run correctness suite (72 configurations)
-pytest tests/test_correctness.py -v
-```
+## Repository Layout
+
+- `qattention/` — Installable QAttention Python package (Triton kernels and single-launch CUDA C++ metadata builders).
+- `src/` — Release-safe modules supporting the GPU reference benchmark harnesses.
+- `examples/` — Minimal working GPU usage example (`minimal_usage.py`).
+- `tests/` — CPU reproduction/identity tests (`test_cpu_reproduction.py`) and GPU FP64/overflow correctness tests (`test_kernels_correctness.py`).
+- `scripts/` — CPU-only reproduction pipeline (`reproduce_cpu.py`, raw JSONL analyzers, table/figure generators) and GPU benchmark harnesses (`scripts/benchmarks/`).
+- `data/` — Archived experimental evidence underlying the paper (operational cloud receipts excluded; personal paths sanitized in 10 session-metadata files with zero changes to experimental measurements; checksums in `PUBLIC_DATA_MANIFEST.json`).
+- `derived_tables/` — Machine-readable CSV tables regenerated from `data/`.
+- `CLAIM_TO_ARTIFACT_MAP.md` — Mapping between manuscript figures/tables and `data/` + `scripts/`.
+
+## Legacy Release
+
+Commit 1 on `main` preserves the complete earlier MLSys/NeurIPS-era snapshot of this repository for historical reference. The current release (Commit 2) supersedes it with the unified three-kernel QAttention family, single-launch CUDA metadata builders, and cross-architecture Ada/H100/B200 evaluation.

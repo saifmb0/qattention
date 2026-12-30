@@ -1,0 +1,5395 @@
+{
+  "provenance": {
+    "timestamp_utc": "2026-12-24T10:08:53Z",
+    "python": "3.12.13",
+    "platform": "Linux-6.17.0-1017-oem-x86_64-with-glibc2.39",
+    "git": {
+      "commit_sha": "1cdb57d7cb338db96972ef0d86b6a42e42243d17",
+      "dirty": true
+    },
+    "env_overrides": {
+      "TMPDIR": "<redacted_local_path>",
+      "TRITON_CACHE_DIR": "<redacted_local_path>",
+      "TORCH_EXTENSIONS_DIR": "<redacted_local_path>",
+      "HF_HOME": "<redacted_local_path>",
+      "CUDA_VISIBLE_DEVICES": ""
+    },
+    "torch": "2.8.0+cu128",
+    "cuda_runtime": "12.8",
+    "cuda_available": true,
+    "gpu": {
+      "name": "NVIDIA RTX 4000 Ada Generation",
+      "compute_capability": "8.9",
+      "total_memory_bytes": 20980629504,
+      "multi_processor_count": 48,
+      "driver_version": "580.126.09"
+    },
+    "triton": "3.4.0",
+    "transformers": "5.23.0",
+    "flashinfer": "0.6.8.post1",
+    "numpy": "2.2.6",
+    "datasets": "4.8.4"
+  },
+  "telemetry": {
+    "gpu_state": {
+      "name": "NVIDIA RTX 4000 Ada Generation",
+      "clock_gr_mhz": "210",
+      "clock_mem_mhz": "810",
+      "temp_c": "61",
+      "power_w": "21.54",
+      "mem_used_mib": "579",
+      "mem_total_mib": "20475",
+      "util_gpu_pct": "0",
+      "pstate": "P5"
+    },
+    "compute_processes": []
+  },
+  "protocol_id": "qattention_r4_flashmask_gpu_prep_v1",
+  "paddle_version": "3.3.1",
+  "paddle_fa_flag": {
+    "FLAGS_flash_attn_version": 2
+  },
+  "fasttree_config": "small_static",
+  "binflash_tile": "auto",
+  "n_sessions": 5,
+  "bootstrap": {
+    "method": "two-way cluster bootstrap (5 sessions x 30 prompts)",
+    "n_resamples": 10000,
+    "base_seed": 20260401
+  },
+  "attention_36l_p512": {
+    "N32_code": {
+      "B": 1,
+      "N": 32,
+      "real_ns": [
+        32
+      ],
+      "winner_total_36l_host": "ours_gw_fused_v3",
+      "winner_exec_36l_event": "ours_gw_fused_v3",
+      "winner_qattn_oracle_host": "ours_gw_fused_v3",
+      "fmn_gpu_beats_qattn_members_host": [],
+      "diag_fm_parents_only_us": {
+        "fm2_parents_event_us_med": 6.24,
+        "fm2_parents_host_us_med": 12.37,
+        "fm1_parents_event_us_med": 5.87,
+        "fm1_parents_host_us_med": 12.11
+      },
+      "backends": {
+        "ours_orig_qattn_fused_v3": {
+          "prep_event_us_med": 30.92,
+          "prep_host_us_med": 36.1,
+          "exec_36l_event_us_med": 1612.84,
+          "exec_36l_host_us_med": 1646.52,
+          "total_36l_event_us_med": 1686.7,
+          "total_36l_host_us_med": 1709.79,
+          "total_36l_host_5sess_minmax": [
+            1670.02,
+            1775.64
+          ],
+          "reconcile_exec_host_minus_event_us": 33.68,
+          "reconcile_total_host_minus_sum_host_us": 27.17,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 60.85,
+          "reconcile_total_event_minus_sum_event_us": 42.94,
+          "reconcile_median_of_sum_host_us": 1682.62,
+          "ratio_vs_bitmap_gmean": 1.0,
+          "ratio_vs_gw_gmean": 1.0611,
+          "ratio_vs_fmn_gpu_gmean": 0.7574,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            0.7295,
+            0.7741
+          ],
+          "ratio_vs_sdpa_gmean": 0.3014,
+          "per_session_total_host_us": [
+            1775.64,
+            1711.71,
+            1690.79,
+            1670.02,
+            1709.79
+          ]
+        },
+        "ours_gw_fused_v3": {
+          "prep_event_us_med": 0.0,
+          "prep_host_us_med": 0.0,
+          "exec_36l_event_us_med": 1581.03,
+          "exec_36l_host_us_med": 1624.4,
+          "total_36l_event_us_med": 1580.03,
+          "total_36l_host_us_med": 1624.04,
+          "total_36l_host_5sess_minmax": [
+            1588.04,
+            1627.32
+          ],
+          "reconcile_exec_host_minus_event_us": 43.37,
+          "reconcile_total_host_minus_sum_host_us": -0.36,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 43.01,
+          "reconcile_total_event_minus_sum_event_us": -1.0,
+          "reconcile_median_of_sum_host_us": 1624.4,
+          "ratio_vs_bitmap_gmean": 0.9424,
+          "ratio_vs_gw_gmean": 1.0,
+          "ratio_vs_fmn_gpu_gmean": 0.7138,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            0.6984,
+            0.7349
+          ],
+          "ratio_vs_sdpa_gmean": 0.2841,
+          "per_session_total_host_us": [
+            1624.04,
+            1627.32,
+            1588.04,
+            1598.9,
+            1625.38
+          ]
+        },
+        "ours_dfs_fused_v3": {
+          "prep_event_us_med": 12.36,
+          "prep_host_us_med": 17.02,
+          "exec_36l_event_us_med": 1608.45,
+          "exec_36l_host_us_med": 1654.83,
+          "total_36l_event_us_med": 1642.99,
+          "total_36l_host_us_med": 1671.94,
+          "total_36l_host_5sess_minmax": [
+            1652.58,
+            1707.03
+          ],
+          "reconcile_exec_host_minus_event_us": 46.38,
+          "reconcile_total_host_minus_sum_host_us": 0.09,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 46.47,
+          "reconcile_total_event_minus_sum_event_us": 22.18,
+          "reconcile_median_of_sum_host_us": 1671.84,
+          "ratio_vs_bitmap_gmean": 0.9797,
+          "ratio_vs_gw_gmean": 1.0396,
+          "ratio_vs_fmn_gpu_gmean": 0.7421,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            0.7271,
+            0.7569
+          ],
+          "ratio_vs_sdpa_gmean": 0.2953,
+          "per_session_total_host_us": [
+            1707.03,
+            1652.58,
+            1671.94,
+            1664.54,
+            1687.25
+          ]
+        },
+        "flashmask_fa2_native_gpu_prep": {
+          "prep_event_us_med": 6.1,
+          "prep_host_us_med": 11.11,
+          "exec_36l_event_us_med": 2245.8,
+          "exec_36l_host_us_med": 2273.99,
+          "total_36l_event_us_med": 2250.11,
+          "total_36l_host_us_med": 2289.37,
+          "total_36l_host_5sess_minmax": [
+            2208.99,
+            2293.86
+          ],
+          "reconcile_exec_host_minus_event_us": 28.19,
+          "reconcile_total_host_minus_sum_host_us": 4.27,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 32.46,
+          "reconcile_total_event_minus_sum_event_us": -1.79,
+          "reconcile_median_of_sum_host_us": 2285.17,
+          "ratio_vs_bitmap_gmean": 1.3203,
+          "ratio_vs_gw_gmean": 1.401,
+          "ratio_vs_fmn_gpu_gmean": 1.0,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            1.0,
+            1.0
+          ],
+          "ratio_vs_sdpa_gmean": 0.398,
+          "per_session_total_host_us": [
+            2293.86,
+            2214.33,
+            2208.99,
+            2289.37,
+            2291.84
+          ]
+        },
+        "flashmask_fa2_native_cpu_prep": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 95.52,
+          "exec_36l_event_us_med": 2246.39,
+          "exec_36l_host_us_med": 2273.61,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 2422.65,
+          "total_36l_host_5sess_minmax": [
+            2381.44,
+            2433.49
+          ],
+          "reconcile_exec_host_minus_event_us": 27.22,
+          "reconcile_total_host_minus_sum_host_us": 53.52,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 80.74,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 2369.18,
+          "ratio_vs_bitmap_gmean": 1.4113,
+          "ratio_vs_gw_gmean": 1.4975,
+          "ratio_vs_fmn_gpu_gmean": 1.0689,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            1.0391,
+            1.099
+          ],
+          "ratio_vs_sdpa_gmean": 0.4254,
+          "per_session_total_host_us": [
+            2423.43,
+            2433.49,
+            2422.65,
+            2414.39,
+            2381.44
+          ]
+        },
+        "flashmask_fa2_split_gpu_prep": {
+          "prep_event_us_med": 5.94,
+          "prep_host_us_med": 10.87,
+          "exec_36l_event_us_med": 6258.18,
+          "exec_36l_host_us_med": 6240.97,
+          "total_36l_event_us_med": 6266.37,
+          "total_36l_host_us_med": 6275.0,
+          "total_36l_host_5sess_minmax": [
+            6142.74,
+            6374.16
+          ],
+          "reconcile_exec_host_minus_event_us": -17.21,
+          "reconcile_total_host_minus_sum_host_us": 23.16,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 5.95,
+          "reconcile_total_event_minus_sum_event_us": 2.25,
+          "reconcile_median_of_sum_host_us": 6251.84,
+          "ratio_vs_bitmap_gmean": 3.6633,
+          "ratio_vs_gw_gmean": 3.8873,
+          "ratio_vs_fmn_gpu_gmean": 2.7746,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.6779,
+            2.8786
+          ],
+          "ratio_vs_sdpa_gmean": 1.1043,
+          "per_session_total_host_us": [
+            6142.74,
+            6374.16,
+            6303.22,
+            6251.18,
+            6275.0
+          ]
+        },
+        "flashmask_fa2_split_cpu_prep": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 86.34,
+          "exec_36l_event_us_med": 6240.45,
+          "exec_36l_host_us_med": 6251.4,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 6522.23,
+          "total_36l_host_5sess_minmax": [
+            6481.86,
+            6589.93
+          ],
+          "reconcile_exec_host_minus_event_us": 10.95,
+          "reconcile_total_host_minus_sum_host_us": 184.49,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 195.44,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 6338.2,
+          "ratio_vs_bitmap_gmean": 3.8126,
+          "ratio_vs_gw_gmean": 4.0457,
+          "ratio_vs_fmn_gpu_gmean": 2.8877,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.8257,
+            2.9832
+          ],
+          "ratio_vs_sdpa_gmean": 1.1493,
+          "per_session_total_host_us": [
+            6481.86,
+            6499.09,
+            6589.93,
+            6522.23,
+            6528.86
+          ]
+        },
+        "rel_spancast_cuda_mask": {
+          "prep_event_us_med": 12.6,
+          "prep_host_us_med": 17.84,
+          "exec_36l_event_us_med": 4804.48,
+          "exec_36l_host_us_med": 4803.83,
+          "total_36l_event_us_med": 4846.34,
+          "total_36l_host_us_med": 4842.75,
+          "total_36l_host_5sess_minmax": [
+            4762.58,
+            5011.33
+          ],
+          "reconcile_exec_host_minus_event_us": -0.65,
+          "reconcile_total_host_minus_sum_host_us": 21.08,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 20.43,
+          "reconcile_total_event_minus_sum_event_us": 29.26,
+          "reconcile_median_of_sum_host_us": 4820.37,
+          "ratio_vs_bitmap_gmean": 2.8485,
+          "ratio_vs_gw_gmean": 3.0226,
+          "ratio_vs_fmn_gpu_gmean": 2.1575,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.0803,
+            2.1923
+          ],
+          "ratio_vs_sdpa_gmean": 0.8587,
+          "per_session_total_host_us": [
+            4966.03,
+            4794.53,
+            4842.75,
+            4762.58,
+            5011.33
+          ]
+        },
+        "fasttree_split": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 536.58,
+          "exec_36l_event_us_med": 4069.63,
+          "exec_36l_host_us_med": 4080.28,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 4710.55,
+          "total_36l_host_5sess_minmax": [
+            4679.3,
+            4787.52
+          ],
+          "reconcile_exec_host_minus_event_us": 10.65,
+          "reconcile_total_host_minus_sum_host_us": 93.69,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 104.34,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 4626.97,
+          "ratio_vs_bitmap_gmean": 2.7624,
+          "ratio_vs_gw_gmean": 2.9312,
+          "ratio_vs_fmn_gpu_gmean": 2.0922,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.0549,
+            2.1324
+          ],
+          "ratio_vs_sdpa_gmean": 0.8327,
+          "per_session_total_host_us": [
+            4787.52,
+            4679.3,
+            4710.55,
+            4704.53,
+            4754.1
+          ]
+        },
+        "binflash_split_gqa": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 179.87,
+          "exec_36l_event_us_med": 5356.14,
+          "exec_36l_host_us_med": 5444.04,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 5739.28,
+          "total_36l_host_5sess_minmax": [
+            5557.46,
+            5864.4
+          ],
+          "reconcile_exec_host_minus_event_us": 87.9,
+          "reconcile_total_host_minus_sum_host_us": 115.37,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 203.27,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 5620.92,
+          "ratio_vs_bitmap_gmean": 3.3499,
+          "ratio_vs_gw_gmean": 3.5546,
+          "ratio_vs_fmn_gpu_gmean": 2.5372,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.4275,
+            2.5981
+          ],
+          "ratio_vs_sdpa_gmean": 1.0098,
+          "per_session_total_host_us": [
+            5864.4,
+            5686.67,
+            5739.28,
+            5557.46,
+            5819.14
+          ]
+        },
+        "rel_sdpa_cuda_mask": {
+          "prep_event_us_med": 11.56,
+          "prep_host_us_med": 16.35,
+          "exec_36l_event_us_med": 5731.84,
+          "exec_36l_host_us_med": 5776.27,
+          "total_36l_event_us_med": 5771.26,
+          "total_36l_host_us_med": 5627.36,
+          "total_36l_host_5sess_minmax": [
+            5608.37,
+            5775.49
+          ],
+          "reconcile_exec_host_minus_event_us": 44.43,
+          "reconcile_total_host_minus_sum_host_us": -165.26,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": -120.83,
+          "reconcile_total_event_minus_sum_event_us": 27.86,
+          "reconcile_median_of_sum_host_us": 5792.66,
+          "ratio_vs_bitmap_gmean": 3.3173,
+          "ratio_vs_gw_gmean": 3.5201,
+          "ratio_vs_fmn_gpu_gmean": 2.5126,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.4449,
+            2.6145
+          ],
+          "ratio_vs_sdpa_gmean": 1.0,
+          "per_session_total_host_us": [
+            5608.37,
+            5752.78,
+            5775.49,
+            5627.36,
+            5621.84
+          ]
+        }
+      }
+    },
+    "N32_nlg": {
+      "B": 1,
+      "N": 30,
+      "real_ns": [
+        30
+      ],
+      "winner_total_36l_host": "ours_gw_fused_v3",
+      "winner_exec_36l_event": "ours_gw_fused_v3",
+      "winner_qattn_oracle_host": "ours_gw_fused_v3",
+      "fmn_gpu_beats_qattn_members_host": [],
+      "diag_fm_parents_only_us": {
+        "fm2_parents_event_us_med": 6.11,
+        "fm2_parents_host_us_med": 12.1,
+        "fm1_parents_event_us_med": 5.95,
+        "fm1_parents_host_us_med": 11.92
+      },
+      "backends": {
+        "ours_orig_qattn_fused_v3": {
+          "prep_event_us_med": 30.92,
+          "prep_host_us_med": 35.75,
+          "exec_36l_event_us_med": 1626.31,
+          "exec_36l_host_us_med": 1662.18,
+          "total_36l_event_us_med": 1701.89,
+          "total_36l_host_us_med": 1722.95,
+          "total_36l_host_5sess_minmax": [
+            1719.88,
+            1755.39
+          ],
+          "reconcile_exec_host_minus_event_us": 35.87,
+          "reconcile_total_host_minus_sum_host_us": 25.02,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 60.89,
+          "reconcile_total_event_minus_sum_event_us": 44.66,
+          "reconcile_median_of_sum_host_us": 1699.65,
+          "ratio_vs_bitmap_gmean": 1.0,
+          "ratio_vs_gw_gmean": 1.0956,
+          "ratio_vs_fmn_gpu_gmean": 0.7673,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            0.7511,
+            0.8038
+          ],
+          "ratio_vs_sdpa_gmean": 0.3072,
+          "per_session_total_host_us": [
+            1755.39,
+            1720.42,
+            1719.88,
+            1747.11,
+            1722.95
+          ]
+        },
+        "ours_gw_fused_v3": {
+          "prep_event_us_med": 0.0,
+          "prep_host_us_med": 0.0,
+          "exec_36l_event_us_med": 1537.76,
+          "exec_36l_host_us_med": 1577.63,
+          "total_36l_event_us_med": 1521.66,
+          "total_36l_host_us_med": 1577.98,
+          "total_36l_host_5sess_minmax": [
+            1549.32,
+            1610.65
+          ],
+          "reconcile_exec_host_minus_event_us": 39.87,
+          "reconcile_total_host_minus_sum_host_us": 0.35,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 40.22,
+          "reconcile_total_event_minus_sum_event_us": -16.1,
+          "reconcile_median_of_sum_host_us": 1577.63,
+          "ratio_vs_bitmap_gmean": 0.9128,
+          "ratio_vs_gw_gmean": 1.0,
+          "ratio_vs_fmn_gpu_gmean": 0.7004,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            0.6842,
+            0.7375
+          ],
+          "ratio_vs_sdpa_gmean": 0.2804,
+          "per_session_total_host_us": [
+            1610.65,
+            1608.37,
+            1577.98,
+            1564.2,
+            1549.32
+          ]
+        },
+        "ours_dfs_fused_v3": {
+          "prep_event_us_med": 12.17,
+          "prep_host_us_med": 16.85,
+          "exec_36l_event_us_med": 1614.68,
+          "exec_36l_host_us_med": 1663.16,
+          "total_36l_event_us_med": 1659.05,
+          "total_36l_host_us_med": 1684.92,
+          "total_36l_host_5sess_minmax": [
+            1668.73,
+            1696.21
+          ],
+          "reconcile_exec_host_minus_event_us": 48.48,
+          "reconcile_total_host_minus_sum_host_us": 4.91,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 53.39,
+          "reconcile_total_event_minus_sum_event_us": 32.2,
+          "reconcile_median_of_sum_host_us": 1681.02,
+          "ratio_vs_bitmap_gmean": 0.9723,
+          "ratio_vs_gw_gmean": 1.0652,
+          "ratio_vs_fmn_gpu_gmean": 0.7461,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            0.7352,
+            0.7715
+          ],
+          "ratio_vs_sdpa_gmean": 0.2987,
+          "per_session_total_host_us": [
+            1684.92,
+            1696.21,
+            1681.98,
+            1693.94,
+            1668.73
+          ]
+        },
+        "flashmask_fa2_native_gpu_prep": {
+          "prep_event_us_med": 6.07,
+          "prep_host_us_med": 10.98,
+          "exec_36l_event_us_med": 2244.4,
+          "exec_36l_host_us_med": 2272.52,
+          "total_36l_event_us_med": 2247.83,
+          "total_36l_host_us_med": 2286.15,
+          "total_36l_host_5sess_minmax": [
+            2183.94,
+            2290.61
+          ],
+          "reconcile_exec_host_minus_event_us": 28.12,
+          "reconcile_total_host_minus_sum_host_us": 2.65,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 30.77,
+          "reconcile_total_event_minus_sum_event_us": -2.64,
+          "reconcile_median_of_sum_host_us": 2283.31,
+          "ratio_vs_bitmap_gmean": 1.3032,
+          "ratio_vs_gw_gmean": 1.4278,
+          "ratio_vs_fmn_gpu_gmean": 1.0,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            1.0,
+            1.0
+          ],
+          "ratio_vs_sdpa_gmean": 0.4004,
+          "per_session_total_host_us": [
+            2183.94,
+            2290.61,
+            2287.83,
+            2286.15,
+            2246.41
+          ]
+        },
+        "flashmask_fa2_native_cpu_prep": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 92.82,
+          "exec_36l_event_us_med": 2244.61,
+          "exec_36l_host_us_med": 2274.93,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 2420.13,
+          "total_36l_host_5sess_minmax": [
+            2409.03,
+            2429.0
+          ],
+          "reconcile_exec_host_minus_event_us": 30.32,
+          "reconcile_total_host_minus_sum_host_us": 52.38,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 82.7,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 2368.47,
+          "ratio_vs_bitmap_gmean": 1.3962,
+          "ratio_vs_gw_gmean": 1.5296,
+          "ratio_vs_fmn_gpu_gmean": 1.0713,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            1.0537,
+            1.1067
+          ],
+          "ratio_vs_sdpa_gmean": 0.429,
+          "per_session_total_host_us": [
+            2417.04,
+            2429.0,
+            2423.66,
+            2409.03,
+            2420.13
+          ]
+        },
+        "flashmask_fa2_split_gpu_prep": {
+          "prep_event_us_med": 5.93,
+          "prep_host_us_med": 10.78,
+          "exec_36l_event_us_med": 6234.62,
+          "exec_36l_host_us_med": 6306.62,
+          "total_36l_event_us_med": 6323.17,
+          "total_36l_host_us_med": 6357.02,
+          "total_36l_host_5sess_minmax": [
+            6238.07,
+            6393.29
+          ],
+          "reconcile_exec_host_minus_event_us": 72.0,
+          "reconcile_total_host_minus_sum_host_us": 39.62,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 111.62,
+          "reconcile_total_event_minus_sum_event_us": 82.62,
+          "reconcile_median_of_sum_host_us": 6317.4,
+          "ratio_vs_bitmap_gmean": 3.6535,
+          "ratio_vs_gw_gmean": 4.0027,
+          "ratio_vs_fmn_gpu_gmean": 2.8034,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.7561,
+            2.8563
+          ],
+          "ratio_vs_sdpa_gmean": 1.1225,
+          "per_session_total_host_us": [
+            6238.07,
+            6357.02,
+            6305.38,
+            6366.85,
+            6393.29
+          ]
+        },
+        "flashmask_fa2_split_cpu_prep": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 83.93,
+          "exec_36l_event_us_med": 6247.52,
+          "exec_36l_host_us_med": 6303.87,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 6618.82,
+          "total_36l_host_5sess_minmax": [
+            6527.03,
+            6699.26
+          ],
+          "reconcile_exec_host_minus_event_us": 56.35,
+          "reconcile_total_host_minus_sum_host_us": 231.02,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 287.37,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 6386.8,
+          "ratio_vs_bitmap_gmean": 3.8137,
+          "ratio_vs_gw_gmean": 4.1782,
+          "ratio_vs_fmn_gpu_gmean": 2.9264,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.855,
+            2.9909
+          ],
+          "ratio_vs_sdpa_gmean": 1.1717,
+          "per_session_total_host_us": [
+            6531.84,
+            6672.45,
+            6618.82,
+            6527.03,
+            6699.26
+          ]
+        },
+        "rel_spancast_cuda_mask": {
+          "prep_event_us_med": 12.45,
+          "prep_host_us_med": 17.02,
+          "exec_36l_event_us_med": 4838.34,
+          "exec_36l_host_us_med": 4826.21,
+          "total_36l_event_us_med": 4855.47,
+          "total_36l_host_us_med": 4859.94,
+          "total_36l_host_5sess_minmax": [
+            4783.45,
+            5010.78
+          ],
+          "reconcile_exec_host_minus_event_us": -12.13,
+          "reconcile_total_host_minus_sum_host_us": 16.71,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 4.58,
+          "reconcile_total_event_minus_sum_event_us": 4.68,
+          "reconcile_median_of_sum_host_us": 4843.11,
+          "ratio_vs_bitmap_gmean": 2.818,
+          "ratio_vs_gw_gmean": 3.0872,
+          "ratio_vs_fmn_gpu_gmean": 2.1623,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.0924,
+            2.2761
+          ],
+          "ratio_vs_sdpa_gmean": 0.8658,
+          "per_session_total_host_us": [
+            4970.91,
+            4797.99,
+            4859.94,
+            4783.45,
+            5010.78
+          ]
+        },
+        "fasttree_split": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 496.9,
+          "exec_36l_event_us_med": 4079.62,
+          "exec_36l_host_us_med": 4035.68,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 4682.06,
+          "total_36l_host_5sess_minmax": [
+            4652.74,
+            4811.31
+          ],
+          "reconcile_exec_host_minus_event_us": -43.94,
+          "reconcile_total_host_minus_sum_host_us": 149.48,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 105.54,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 4537.38,
+          "ratio_vs_bitmap_gmean": 2.7151,
+          "ratio_vs_gw_gmean": 2.9746,
+          "ratio_vs_fmn_gpu_gmean": 2.0834,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.0352,
+            2.203
+          ],
+          "ratio_vs_sdpa_gmean": 0.8342,
+          "per_session_total_host_us": [
+            4811.31,
+            4707.82,
+            4682.06,
+            4652.74,
+            4675.6
+          ]
+        },
+        "binflash_split_gqa": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 164.89,
+          "exec_36l_event_us_med": 5521.78,
+          "exec_36l_host_us_med": 5493.7,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 5698.69,
+          "total_36l_host_5sess_minmax": [
+            5550.4,
+            5806.18
+          ],
+          "reconcile_exec_host_minus_event_us": -28.08,
+          "reconcile_total_host_minus_sum_host_us": 40.1,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 12.02,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 5658.48,
+          "ratio_vs_bitmap_gmean": 3.2781,
+          "ratio_vs_gw_gmean": 3.5913,
+          "ratio_vs_fmn_gpu_gmean": 2.5153,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.4278,
+            2.6301
+          ],
+          "ratio_vs_sdpa_gmean": 1.0071,
+          "per_session_total_host_us": [
+            5743.9,
+            5698.69,
+            5610.3,
+            5550.4,
+            5806.18
+          ]
+        },
+        "rel_sdpa_cuda_mask": {
+          "prep_event_us_med": 11.68,
+          "prep_host_us_med": 16.35,
+          "exec_36l_event_us_med": 5737.47,
+          "exec_36l_host_us_med": 5760.4,
+          "total_36l_event_us_med": 5639.68,
+          "total_36l_host_us_med": 5631.04,
+          "total_36l_host_5sess_minmax": [
+            5571.73,
+            5787.6
+          ],
+          "reconcile_exec_host_minus_event_us": 22.93,
+          "reconcile_total_host_minus_sum_host_us": -145.71,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": -122.78,
+          "reconcile_total_event_minus_sum_event_us": -109.47,
+          "reconcile_median_of_sum_host_us": 5776.47,
+          "ratio_vs_bitmap_gmean": 3.2549,
+          "ratio_vs_gw_gmean": 3.566,
+          "ratio_vs_fmn_gpu_gmean": 2.4976,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.4324,
+            2.5571
+          ],
+          "ratio_vs_sdpa_gmean": 1.0,
+          "per_session_total_host_us": [
+            5584.54,
+            5571.73,
+            5787.6,
+            5632.97,
+            5631.04
+          ]
+        }
+      }
+    },
+    "N32_math": {
+      "B": 1,
+      "N": 26,
+      "real_ns": [
+        26
+      ],
+      "winner_total_36l_host": "ours_gw_fused_v3",
+      "winner_exec_36l_event": "ours_gw_fused_v3",
+      "winner_qattn_oracle_host": "ours_gw_fused_v3",
+      "fmn_gpu_beats_qattn_members_host": [],
+      "diag_fm_parents_only_us": {
+        "fm2_parents_event_us_med": 6.07,
+        "fm2_parents_host_us_med": 11.78,
+        "fm1_parents_event_us_med": 5.91,
+        "fm1_parents_host_us_med": 11.57
+      },
+      "backends": {
+        "ours_orig_qattn_fused_v3": {
+          "prep_event_us_med": 30.96,
+          "prep_host_us_med": 35.95,
+          "exec_36l_event_us_med": 1635.5,
+          "exec_36l_host_us_med": 1687.28,
+          "total_36l_event_us_med": 1699.47,
+          "total_36l_host_us_med": 1754.85,
+          "total_36l_host_5sess_minmax": [
+            1727.18,
+            1791.09
+          ],
+          "reconcile_exec_host_minus_event_us": 51.78,
+          "reconcile_total_host_minus_sum_host_us": 31.62,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 83.4,
+          "reconcile_total_event_minus_sum_event_us": 33.01,
+          "reconcile_median_of_sum_host_us": 1724.37,
+          "ratio_vs_bitmap_gmean": 1.0,
+          "ratio_vs_gw_gmean": 1.0976,
+          "ratio_vs_fmn_gpu_gmean": 0.7752,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            0.7658,
+            0.8021
+          ],
+          "ratio_vs_sdpa_gmean": 0.3115,
+          "per_session_total_host_us": [
+            1758.37,
+            1727.18,
+            1791.09,
+            1754.85,
+            1739.93
+          ]
+        },
+        "ours_gw_fused_v3": {
+          "prep_event_us_med": 0.0,
+          "prep_host_us_med": 0.0,
+          "exec_36l_event_us_med": 1532.96,
+          "exec_36l_host_us_med": 1585.69,
+          "total_36l_event_us_med": 1535.12,
+          "total_36l_host_us_med": 1591.4,
+          "total_36l_host_5sess_minmax": [
+            1584.7,
+            1634.32
+          ],
+          "reconcile_exec_host_minus_event_us": 52.73,
+          "reconcile_total_host_minus_sum_host_us": 5.71,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 58.44,
+          "reconcile_total_event_minus_sum_event_us": 2.16,
+          "reconcile_median_of_sum_host_us": 1585.69,
+          "ratio_vs_bitmap_gmean": 0.9111,
+          "ratio_vs_gw_gmean": 1.0,
+          "ratio_vs_fmn_gpu_gmean": 0.7063,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            0.6958,
+            0.7319
+          ],
+          "ratio_vs_sdpa_gmean": 0.2838,
+          "per_session_total_host_us": [
+            1591.57,
+            1584.7,
+            1634.32,
+            1591.4,
+            1589.72
+          ]
+        },
+        "ours_dfs_fused_v3": {
+          "prep_event_us_med": 12.2,
+          "prep_host_us_med": 16.84,
+          "exec_36l_event_us_med": 1599.66,
+          "exec_36l_host_us_med": 1656.18,
+          "total_36l_event_us_med": 1633.11,
+          "total_36l_host_us_med": 1690.49,
+          "total_36l_host_5sess_minmax": [
+            1673.93,
+            1714.25
+          ],
+          "reconcile_exec_host_minus_event_us": 56.52,
+          "reconcile_total_host_minus_sum_host_us": 17.47,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 73.99,
+          "reconcile_total_event_minus_sum_event_us": 21.25,
+          "reconcile_median_of_sum_host_us": 1674.39,
+          "ratio_vs_bitmap_gmean": 0.966,
+          "ratio_vs_gw_gmean": 1.0603,
+          "ratio_vs_fmn_gpu_gmean": 0.7488,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            0.7338,
+            0.7564
+          ],
+          "ratio_vs_sdpa_gmean": 0.3009,
+          "per_session_total_host_us": [
+            1714.25,
+            1705.94,
+            1688.44,
+            1673.93,
+            1690.49
+          ]
+        },
+        "flashmask_fa2_native_gpu_prep": {
+          "prep_event_us_med": 6.05,
+          "prep_host_us_med": 10.76,
+          "exec_36l_event_us_med": 2238.84,
+          "exec_36l_host_us_med": 2265.34,
+          "total_36l_event_us_med": 2241.69,
+          "total_36l_host_us_med": 2258.22,
+          "total_36l_host_5sess_minmax": [
+            2233.09,
+            2287.39
+          ],
+          "reconcile_exec_host_minus_event_us": 26.5,
+          "reconcile_total_host_minus_sum_host_us": -17.88,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 8.62,
+          "reconcile_total_event_minus_sum_event_us": -3.2,
+          "reconcile_median_of_sum_host_us": 2275.86,
+          "ratio_vs_bitmap_gmean": 1.29,
+          "ratio_vs_gw_gmean": 1.4159,
+          "ratio_vs_fmn_gpu_gmean": 1.0,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            1.0,
+            1.0
+          ],
+          "ratio_vs_sdpa_gmean": 0.4019,
+          "per_session_total_host_us": [
+            2287.39,
+            2255.31,
+            2233.09,
+            2281.04,
+            2258.22
+          ]
+        },
+        "flashmask_fa2_native_cpu_prep": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 90.01,
+          "exec_36l_event_us_med": 2238.68,
+          "exec_36l_host_us_med": 2268.03,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 2415.7,
+          "total_36l_host_5sess_minmax": [
+            2326.57,
+            2425.27
+          ],
+          "reconcile_exec_host_minus_event_us": 29.35,
+          "reconcile_total_host_minus_sum_host_us": 57.66,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 87.01,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 2358.87,
+          "ratio_vs_bitmap_gmean": 1.3664,
+          "ratio_vs_gw_gmean": 1.4997,
+          "ratio_vs_fmn_gpu_gmean": 1.0592,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            1.0316,
+            1.0827
+          ],
+          "ratio_vs_sdpa_gmean": 0.4257,
+          "per_session_total_host_us": [
+            2425.27,
+            2326.57,
+            2417.77,
+            2400.77,
+            2415.7
+          ]
+        },
+        "flashmask_fa2_split_gpu_prep": {
+          "prep_event_us_med": 5.86,
+          "prep_host_us_med": 10.63,
+          "exec_36l_event_us_med": 6346.24,
+          "exec_36l_host_us_med": 6352.74,
+          "total_36l_event_us_med": 6397.44,
+          "total_36l_host_us_med": 6388.69,
+          "total_36l_host_5sess_minmax": [
+            6286.15,
+            6479.14
+          ],
+          "reconcile_exec_host_minus_event_us": 6.5,
+          "reconcile_total_host_minus_sum_host_us": 25.32,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 31.82,
+          "reconcile_total_event_minus_sum_event_us": 45.34,
+          "reconcile_median_of_sum_host_us": 6363.16,
+          "ratio_vs_bitmap_gmean": 3.638,
+          "ratio_vs_gw_gmean": 3.9928,
+          "ratio_vs_fmn_gpu_gmean": 2.82,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.7482,
+            2.9014
+          ],
+          "ratio_vs_sdpa_gmean": 1.1333,
+          "per_session_total_host_us": [
+            6286.15,
+            6388.69,
+            6479.14,
+            6353.61,
+            6401.57
+          ]
+        },
+        "flashmask_fa2_split_cpu_prep": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 80.26,
+          "exec_36l_event_us_med": 6366.21,
+          "exec_36l_host_us_med": 6403.76,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 6690.99,
+          "total_36l_host_5sess_minmax": [
+            6505.84,
+            6765.61
+          ],
+          "reconcile_exec_host_minus_event_us": 37.55,
+          "reconcile_total_host_minus_sum_host_us": 206.97,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 244.52,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 6483.93,
+          "ratio_vs_bitmap_gmean": 3.7952,
+          "ratio_vs_gw_gmean": 4.1654,
+          "ratio_vs_fmn_gpu_gmean": 2.9419,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.8442,
+            3.0297
+          ],
+          "ratio_vs_sdpa_gmean": 1.1823,
+          "per_session_total_host_us": [
+            6505.84,
+            6727.35,
+            6765.61,
+            6600.34,
+            6690.99
+          ]
+        },
+        "rel_spancast_cuda_mask": {
+          "prep_event_us_med": 12.29,
+          "prep_host_us_med": 16.88,
+          "exec_36l_event_us_med": 4835.33,
+          "exec_36l_host_us_med": 4855.2,
+          "total_36l_event_us_med": 4853.42,
+          "total_36l_host_us_med": 4896.54,
+          "total_36l_host_5sess_minmax": [
+            4682.82,
+            4946.36
+          ],
+          "reconcile_exec_host_minus_event_us": 19.87,
+          "reconcile_total_host_minus_sum_host_us": 24.46,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 44.33,
+          "reconcile_total_event_minus_sum_event_us": 5.8,
+          "reconcile_median_of_sum_host_us": 4872.07,
+          "ratio_vs_bitmap_gmean": 2.7595,
+          "ratio_vs_gw_gmean": 3.0287,
+          "ratio_vs_fmn_gpu_gmean": 2.1391,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.0764,
+            2.1927
+          ],
+          "ratio_vs_sdpa_gmean": 0.8597,
+          "per_session_total_host_us": [
+            4934.88,
+            4682.82,
+            4896.54,
+            4748.47,
+            4946.36
+          ]
+        },
+        "fasttree_split": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 459.67,
+          "exec_36l_event_us_med": 4048.14,
+          "exec_36l_host_us_med": 4069.52,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 4667.26,
+          "total_36l_host_5sess_minmax": [
+            4575.12,
+            5258.88
+          ],
+          "reconcile_exec_host_minus_event_us": 21.38,
+          "reconcile_total_host_minus_sum_host_us": 138.07,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 159.45,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 4525.36,
+          "ratio_vs_bitmap_gmean": 2.7093,
+          "ratio_vs_gw_gmean": 2.9737,
+          "ratio_vs_fmn_gpu_gmean": 2.1002,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.0286,
+            2.3288
+          ],
+          "ratio_vs_sdpa_gmean": 0.844,
+          "per_session_total_host_us": [
+            4688.42,
+            4575.12,
+            4605.5,
+            4667.26,
+            5258.88
+          ]
+        },
+        "binflash_split_gqa": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 170.95,
+          "exec_36l_event_us_med": 5472.86,
+          "exec_36l_host_us_med": 5458.8,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 5630.37,
+          "total_36l_host_5sess_minmax": [
+            5627.88,
+            5867.17
+          ],
+          "reconcile_exec_host_minus_event_us": -14.06,
+          "reconcile_total_host_minus_sum_host_us": 0.62,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": -13.44,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 5628.39,
+          "ratio_vs_bitmap_gmean": 3.2534,
+          "ratio_vs_gw_gmean": 3.5708,
+          "ratio_vs_fmn_gpu_gmean": 2.5219,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.4679,
+            2.5981
+          ],
+          "ratio_vs_sdpa_gmean": 1.0135,
+          "per_session_total_host_us": [
+            5784.32,
+            5630.37,
+            5627.88,
+            5629.41,
+            5867.17
+          ]
+        },
+        "rel_sdpa_cuda_mask": {
+          "prep_event_us_med": 11.6,
+          "prep_host_us_med": 16.16,
+          "exec_36l_event_us_med": 5717.31,
+          "exec_36l_host_us_med": 5734.94,
+          "total_36l_event_us_med": 5730.27,
+          "total_36l_host_us_med": 5608.07,
+          "total_36l_host_5sess_minmax": [
+            5587.81,
+            5703.74
+          ],
+          "reconcile_exec_host_minus_event_us": 17.63,
+          "reconcile_total_host_minus_sum_host_us": -143.03,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": -125.4,
+          "reconcile_total_event_minus_sum_event_us": 1.36,
+          "reconcile_median_of_sum_host_us": 5750.93,
+          "ratio_vs_bitmap_gmean": 3.21,
+          "ratio_vs_gw_gmean": 3.5232,
+          "ratio_vs_fmn_gpu_gmean": 2.4883,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.4491,
+            2.5317
+          ],
+          "ratio_vs_sdpa_gmean": 1.0,
+          "per_session_total_host_us": [
+            5601.99,
+            5587.81,
+            5653.56,
+            5703.74,
+            5608.07
+          ]
+        }
+      }
+    },
+    "N96_code": {
+      "B": 1,
+      "N": 96,
+      "real_ns": [
+        96
+      ],
+      "winner_total_36l_host": "ours_dfs_fused_v3",
+      "winner_exec_36l_event": "ours_dfs_fused_v3",
+      "winner_qattn_oracle_host": "ours_dfs_fused_v3",
+      "fmn_gpu_beats_qattn_members_host": [],
+      "diag_fm_parents_only_us": {
+        "fm2_parents_event_us_med": 8.53,
+        "fm2_parents_host_us_med": 16.82,
+        "fm1_parents_event_us_med": 8.51,
+        "fm1_parents_host_us_med": 16.6
+      },
+      "backends": {
+        "ours_orig_qattn_fused_v3": {
+          "prep_event_us_med": 31.33,
+          "prep_host_us_med": 36.78,
+          "exec_36l_event_us_med": 1638.23,
+          "exec_36l_host_us_med": 1678.25,
+          "total_36l_event_us_med": 1713.32,
+          "total_36l_host_us_med": 1746.13,
+          "total_36l_host_5sess_minmax": [
+            1737.97,
+            2708.58
+          ],
+          "reconcile_exec_host_minus_event_us": 40.02,
+          "reconcile_total_host_minus_sum_host_us": 31.1,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 71.12,
+          "reconcile_total_event_minus_sum_event_us": 43.76,
+          "reconcile_median_of_sum_host_us": 1713.91,
+          "ratio_vs_bitmap_gmean": 1.0,
+          "ratio_vs_gw_gmean": 1.0979,
+          "ratio_vs_fmn_gpu_gmean": 0.749,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            0.6841,
+            1.058
+          ],
+          "ratio_vs_sdpa_gmean": 0.2703,
+          "per_session_total_host_us": [
+            1755.29,
+            1743.42,
+            2708.58,
+            1746.13,
+            1737.97
+          ]
+        },
+        "ours_gw_fused_v3": {
+          "prep_event_us_med": 0.0,
+          "prep_host_us_med": 0.0,
+          "exec_36l_event_us_med": 1702.4,
+          "exec_36l_host_us_med": 1742.37,
+          "total_36l_event_us_med": 1702.57,
+          "total_36l_host_us_med": 1742.11,
+          "total_36l_host_5sess_minmax": [
+            1707.78,
+            1744.49
+          ],
+          "reconcile_exec_host_minus_event_us": 39.97,
+          "reconcile_total_host_minus_sum_host_us": -0.26,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 39.71,
+          "reconcile_total_event_minus_sum_event_us": 0.17,
+          "reconcile_median_of_sum_host_us": 1742.37,
+          "ratio_vs_bitmap_gmean": 0.9108,
+          "ratio_vs_gw_gmean": 1.0,
+          "ratio_vs_fmn_gpu_gmean": 0.6822,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            0.6735,
+            0.6868
+          ],
+          "ratio_vs_sdpa_gmean": 0.2462,
+          "per_session_total_host_us": [
+            1707.78,
+            1743.88,
+            1741.91,
+            1744.49,
+            1742.11
+          ]
+        },
+        "ours_dfs_fused_v3": {
+          "prep_event_us_med": 12.47,
+          "prep_host_us_med": 17.05,
+          "exec_36l_event_us_med": 1624.72,
+          "exec_36l_host_us_med": 1684.13,
+          "total_36l_event_us_med": 1666.49,
+          "total_36l_host_us_med": 1707.53,
+          "total_36l_host_5sess_minmax": [
+            1690.12,
+            1726.13
+          ],
+          "reconcile_exec_host_minus_event_us": 59.41,
+          "reconcile_total_host_minus_sum_host_us": 6.35,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 65.76,
+          "reconcile_total_event_minus_sum_event_us": 29.3,
+          "reconcile_median_of_sum_host_us": 1700.97,
+          "ratio_vs_bitmap_gmean": 0.8961,
+          "ratio_vs_gw_gmean": 0.9839,
+          "ratio_vs_fmn_gpu_gmean": 0.6712,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            0.6602,
+            0.6795
+          ],
+          "ratio_vs_sdpa_gmean": 0.2422,
+          "per_session_total_host_us": [
+            1709.48,
+            1706.69,
+            1690.12,
+            1707.53,
+            1726.13
+          ]
+        },
+        "flashmask_fa2_native_gpu_prep": {
+          "prep_event_us_med": 6.16,
+          "prep_host_us_med": 13.18,
+          "exec_36l_event_us_med": 2520.29,
+          "exec_36l_host_us_med": 2544.39,
+          "total_36l_event_us_med": 2524.93,
+          "total_36l_host_us_med": 2540.44,
+          "total_36l_host_5sess_minmax": [
+            2535.83,
+            2560.12
+          ],
+          "reconcile_exec_host_minus_event_us": 24.1,
+          "reconcile_total_host_minus_sum_host_us": -17.13,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 6.97,
+          "reconcile_total_event_minus_sum_event_us": -1.52,
+          "reconcile_median_of_sum_host_us": 2557.41,
+          "ratio_vs_bitmap_gmean": 1.3352,
+          "ratio_vs_gw_gmean": 1.4659,
+          "ratio_vs_fmn_gpu_gmean": 1.0,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            1.0,
+            1.0
+          ],
+          "ratio_vs_sdpa_gmean": 0.3609,
+          "per_session_total_host_us": [
+            2535.83,
+            2547.53,
+            2560.12,
+            2540.18,
+            2540.44
+          ]
+        },
+        "flashmask_fa2_native_cpu_prep": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 140.81,
+          "exec_36l_event_us_med": 2521.34,
+          "exec_36l_host_us_med": 2544.68,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 2735.3,
+          "total_36l_host_5sess_minmax": [
+            2683.71,
+            2763.07
+          ],
+          "reconcile_exec_host_minus_event_us": 23.34,
+          "reconcile_total_host_minus_sum_host_us": 49.81,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 73.15,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 2684.7,
+          "ratio_vs_bitmap_gmean": 1.4336,
+          "ratio_vs_gw_gmean": 1.574,
+          "ratio_vs_fmn_gpu_gmean": 1.0737,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            1.0483,
+            1.0896
+          ],
+          "ratio_vs_sdpa_gmean": 0.3875,
+          "per_session_total_host_us": [
+            2763.07,
+            2747.01,
+            2683.71,
+            2735.3,
+            2733.57
+          ]
+        },
+        "flashmask_fa2_split_gpu_prep": {
+          "prep_event_us_med": 5.98,
+          "prep_host_us_med": 12.9,
+          "exec_36l_event_us_med": 6313.41,
+          "exec_36l_host_us_med": 6334.17,
+          "total_36l_event_us_med": 6333.12,
+          "total_36l_host_us_med": 6335.8,
+          "total_36l_host_5sess_minmax": [
+            6176.72,
+            6376.37
+          ],
+          "reconcile_exec_host_minus_event_us": 20.76,
+          "reconcile_total_host_minus_sum_host_us": -11.27,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 9.49,
+          "reconcile_total_event_minus_sum_event_us": 13.73,
+          "reconcile_median_of_sum_host_us": 6347.0,
+          "ratio_vs_bitmap_gmean": 3.3139,
+          "ratio_vs_gw_gmean": 3.6384,
+          "ratio_vs_fmn_gpu_gmean": 2.482,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.4358,
+            2.5056
+          ],
+          "ratio_vs_sdpa_gmean": 0.8957,
+          "per_session_total_host_us": [
+            6176.72,
+            6376.37,
+            6335.8,
+            6364.67,
+            6329.65
+          ]
+        },
+        "flashmask_fa2_split_cpu_prep": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 127.39,
+          "exec_36l_event_us_med": 6262.27,
+          "exec_36l_host_us_med": 6338.29,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 6705.44,
+          "total_36l_host_5sess_minmax": [
+            6588.08,
+            6794.42
+          ],
+          "reconcile_exec_host_minus_event_us": 76.02,
+          "reconcile_total_host_minus_sum_host_us": 239.76,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 315.78,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 6466.47,
+          "ratio_vs_bitmap_gmean": 3.5134,
+          "ratio_vs_gw_gmean": 3.8575,
+          "ratio_vs_fmn_gpu_gmean": 2.6315,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.598,
+            2.6539
+          ],
+          "ratio_vs_sdpa_gmean": 0.9496,
+          "per_session_total_host_us": [
+            6588.08,
+            6719.76,
+            6794.42,
+            6676.84,
+            6705.44
+          ]
+        },
+        "rel_spancast_cuda_mask": {
+          "prep_event_us_med": 12.97,
+          "prep_host_us_med": 17.71,
+          "exec_36l_event_us_med": 4857.17,
+          "exec_36l_host_us_med": 4911.6,
+          "total_36l_event_us_med": 4927.49,
+          "total_36l_host_us_med": 4919.67,
+          "total_36l_host_5sess_minmax": [
+            4831.29,
+            5036.67
+          ],
+          "reconcile_exec_host_minus_event_us": 54.43,
+          "reconcile_total_host_minus_sum_host_us": -9.64,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 44.79,
+          "reconcile_total_event_minus_sum_event_us": 57.35,
+          "reconcile_median_of_sum_host_us": 4937.86,
+          "ratio_vs_bitmap_gmean": 2.5799,
+          "ratio_vs_gw_gmean": 2.8326,
+          "ratio_vs_fmn_gpu_gmean": 1.9323,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            1.9019,
+            1.9826
+          ],
+          "ratio_vs_sdpa_gmean": 0.6973,
+          "per_session_total_host_us": [
+            4919.67,
+            4876.79,
+            4924.67,
+            4831.29,
+            5036.67
+          ]
+        },
+        "fasttree_split": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 1338.72,
+          "exec_36l_event_us_med": 4072.0,
+          "exec_36l_host_us_med": 4086.37,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 5599.51,
+          "total_36l_host_5sess_minmax": [
+            5512.74,
+            5687.95
+          ],
+          "reconcile_exec_host_minus_event_us": 14.37,
+          "reconcile_total_host_minus_sum_host_us": 174.42,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 188.79,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 5432.81,
+          "ratio_vs_bitmap_gmean": 2.9384,
+          "ratio_vs_gw_gmean": 3.2262,
+          "ratio_vs_fmn_gpu_gmean": 2.2008,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.17,
+            2.243
+          ],
+          "ratio_vs_sdpa_gmean": 0.7942,
+          "per_session_total_host_us": [
+            5687.95,
+            5618.63,
+            5599.51,
+            5585.4,
+            5512.74
+          ]
+        },
+        "binflash_split_gqa": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 236.52,
+          "exec_36l_event_us_med": 5484.03,
+          "exec_36l_host_us_med": 5435.91,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 5761.82,
+          "total_36l_host_5sess_minmax": [
+            5517.04,
+            5877.53
+          ],
+          "reconcile_exec_host_minus_event_us": -48.12,
+          "reconcile_total_host_minus_sum_host_us": 89.39,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 41.27,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 5676.28,
+          "ratio_vs_bitmap_gmean": 3.0105,
+          "ratio_vs_gw_gmean": 3.3054,
+          "ratio_vs_fmn_gpu_gmean": 2.2548,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.1656,
+            2.3136
+          ],
+          "ratio_vs_sdpa_gmean": 0.8137,
+          "per_session_total_host_us": [
+            5797.5,
+            5517.04,
+            5742.77,
+            5761.82,
+            5877.53
+          ]
+        },
+        "rel_sdpa_cuda_mask": {
+          "prep_event_us_med": 11.71,
+          "prep_host_us_med": 16.57,
+          "exec_36l_event_us_med": 7088.64,
+          "exec_36l_host_us_med": 7107.23,
+          "total_36l_event_us_med": 6945.68,
+          "total_36l_host_us_med": 6964.09,
+          "total_36l_host_5sess_minmax": [
+            6937.7,
+            7443.96
+          ],
+          "reconcile_exec_host_minus_event_us": 18.59,
+          "reconcile_total_host_minus_sum_host_us": -159.71,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": -141.12,
+          "reconcile_total_event_minus_sum_event_us": -154.67,
+          "reconcile_median_of_sum_host_us": 7123.63,
+          "ratio_vs_bitmap_gmean": 3.6999,
+          "ratio_vs_gw_gmean": 4.0622,
+          "ratio_vs_fmn_gpu_gmean": 2.7711,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.7151,
+            2.9302
+          ],
+          "ratio_vs_sdpa_gmean": 1.0,
+          "per_session_total_host_us": [
+            6976.19,
+            6964.09,
+            6951.01,
+            6937.7,
+            7443.96
+          ]
+        }
+      }
+    },
+    "N96_nlg": {
+      "B": 1,
+      "N": 93,
+      "real_ns": [
+        93
+      ],
+      "winner_total_36l_host": "ours_gw_fused_v3",
+      "winner_exec_36l_event": "ours_gw_fused_v3",
+      "winner_qattn_oracle_host": "ours_gw_fused_v3",
+      "fmn_gpu_beats_qattn_members_host": [],
+      "diag_fm_parents_only_us": {
+        "fm2_parents_event_us_med": 8.3,
+        "fm2_parents_host_us_med": 16.62,
+        "fm1_parents_event_us_med": 8.28,
+        "fm1_parents_host_us_med": 16.52
+      },
+      "backends": {
+        "ours_orig_qattn_fused_v3": {
+          "prep_event_us_med": 31.86,
+          "prep_host_us_med": 37.89,
+          "exec_36l_event_us_med": 1628.31,
+          "exec_36l_host_us_med": 1671.21,
+          "total_36l_event_us_med": 1707.01,
+          "total_36l_host_us_med": 1732.45,
+          "total_36l_host_5sess_minmax": [
+            1721.34,
+            1750.32
+          ],
+          "reconcile_exec_host_minus_event_us": 42.9,
+          "reconcile_total_host_minus_sum_host_us": 23.35,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 66.25,
+          "reconcile_total_event_minus_sum_event_us": 46.84,
+          "reconcile_median_of_sum_host_us": 1712.01,
+          "ratio_vs_bitmap_gmean": 1.0,
+          "ratio_vs_gw_gmean": 1.0728,
+          "ratio_vs_fmn_gpu_gmean": 0.6818,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            0.675,
+            0.6959
+          ],
+          "ratio_vs_sdpa_gmean": 0.2497,
+          "per_session_total_host_us": [
+            1750.32,
+            1742.55,
+            1721.34,
+            1730.31,
+            1732.45
+          ]
+        },
+        "ours_gw_fused_v3": {
+          "prep_event_us_med": 0.0,
+          "prep_host_us_med": 0.0,
+          "exec_36l_event_us_med": 1583.93,
+          "exec_36l_host_us_med": 1638.45,
+          "total_36l_event_us_med": 1576.35,
+          "total_36l_host_us_med": 1622.22,
+          "total_36l_host_5sess_minmax": [
+            1576.95,
+            1639.19
+          ],
+          "reconcile_exec_host_minus_event_us": 54.52,
+          "reconcile_total_host_minus_sum_host_us": -16.23,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 38.29,
+          "reconcile_total_event_minus_sum_event_us": -7.58,
+          "reconcile_median_of_sum_host_us": 1638.45,
+          "ratio_vs_bitmap_gmean": 0.9321,
+          "ratio_vs_gw_gmean": 1.0,
+          "ratio_vs_fmn_gpu_gmean": 0.6356,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            0.6129,
+            0.6453
+          ],
+          "ratio_vs_sdpa_gmean": 0.2327,
+          "per_session_total_host_us": [
+            1576.95,
+            1612.05,
+            1622.22,
+            1639.19,
+            1638.44
+          ]
+        },
+        "ours_dfs_fused_v3": {
+          "prep_event_us_med": 12.57,
+          "prep_host_us_med": 17.05,
+          "exec_36l_event_us_med": 1644.89,
+          "exec_36l_host_us_med": 1675.06,
+          "total_36l_event_us_med": 1647.55,
+          "total_36l_host_us_med": 1710.77,
+          "total_36l_host_5sess_minmax": [
+            1670.79,
+            3035.76
+          ],
+          "reconcile_exec_host_minus_event_us": 30.17,
+          "reconcile_total_host_minus_sum_host_us": 18.66,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 48.83,
+          "reconcile_total_event_minus_sum_event_us": -9.91,
+          "reconcile_median_of_sum_host_us": 1691.92,
+          "ratio_vs_bitmap_gmean": 1.0999,
+          "ratio_vs_gw_gmean": 1.1799,
+          "ratio_vs_fmn_gpu_gmean": 0.7499,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            0.651,
+            1.1941
+          ],
+          "ratio_vs_sdpa_gmean": 0.2746,
+          "per_session_total_host_us": [
+            1720.69,
+            1710.77,
+            3035.76,
+            1696.52,
+            1670.79
+          ]
+        },
+        "flashmask_fa2_native_gpu_prep": {
+          "prep_event_us_med": 6.12,
+          "prep_host_us_med": 13.01,
+          "exec_36l_event_us_med": 2522.09,
+          "exec_36l_host_us_med": 2548.26,
+          "total_36l_event_us_med": 2528.58,
+          "total_36l_host_us_med": 2542.25,
+          "total_36l_host_5sess_minmax": [
+            2503.98,
+            2573.1
+          ],
+          "reconcile_exec_host_minus_event_us": 26.17,
+          "reconcile_total_host_minus_sum_host_us": -19.02,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 7.15,
+          "reconcile_total_event_minus_sum_event_us": 0.37,
+          "reconcile_median_of_sum_host_us": 2561.17,
+          "ratio_vs_bitmap_gmean": 1.4666,
+          "ratio_vs_gw_gmean": 1.5734,
+          "ratio_vs_fmn_gpu_gmean": 1.0,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            1.0,
+            1.0
+          ],
+          "ratio_vs_sdpa_gmean": 0.3662,
+          "per_session_total_host_us": [
+            2573.1,
+            2503.98,
+            2542.25,
+            2540.14,
+            2566.64
+          ]
+        },
+        "flashmask_fa2_native_cpu_prep": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 136.72,
+          "exec_36l_event_us_med": 2503.42,
+          "exec_36l_host_us_med": 2529.46,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 2722.24,
+          "total_36l_host_5sess_minmax": [
+            2621.13,
+            2739.17
+          ],
+          "reconcile_exec_host_minus_event_us": 26.04,
+          "reconcile_total_host_minus_sum_host_us": 56.06,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 82.1,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 2668.5,
+          "ratio_vs_bitmap_gmean": 1.5597,
+          "ratio_vs_gw_gmean": 1.6733,
+          "ratio_vs_fmn_gpu_gmean": 1.0635,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            1.0187,
+            1.0872
+          ],
+          "ratio_vs_sdpa_gmean": 0.3894,
+          "per_session_total_host_us": [
+            2621.13,
+            2722.24,
+            2716.43,
+            2736.34,
+            2739.17
+          ]
+        },
+        "flashmask_fa2_split_gpu_prep": {
+          "prep_event_us_med": 5.99,
+          "prep_host_us_med": 12.75,
+          "exec_36l_event_us_med": 6338.56,
+          "exec_36l_host_us_med": 6339.85,
+          "total_36l_event_us_med": 6391.26,
+          "total_36l_host_us_med": 6412.77,
+          "total_36l_host_5sess_minmax": [
+            6226.8,
+            6509.53
+          ],
+          "reconcile_exec_host_minus_event_us": 1.29,
+          "reconcile_total_host_minus_sum_host_us": 60.17,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 61.46,
+          "reconcile_total_event_minus_sum_event_us": 46.71,
+          "reconcile_median_of_sum_host_us": 6352.79,
+          "ratio_vs_bitmap_gmean": 3.6919,
+          "ratio_vs_gw_gmean": 3.9607,
+          "ratio_vs_fmn_gpu_gmean": 2.5173,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.42,
+            2.5627
+          ],
+          "ratio_vs_sdpa_gmean": 0.9218,
+          "per_session_total_host_us": [
+            6226.8,
+            6412.77,
+            6380.17,
+            6509.53,
+            6509.21
+          ]
+        },
+        "flashmask_fa2_split_cpu_prep": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 122.82,
+          "exec_36l_event_us_med": 6299.14,
+          "exec_36l_host_us_med": 6304.55,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 6709.49,
+          "total_36l_host_5sess_minmax": [
+            6488.2,
+            6792.58
+          ],
+          "reconcile_exec_host_minus_event_us": 5.41,
+          "reconcile_total_host_minus_sum_host_us": 282.12,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 287.53,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 6427.7,
+          "ratio_vs_bitmap_gmean": 3.8445,
+          "ratio_vs_gw_gmean": 4.1244,
+          "ratio_vs_fmn_gpu_gmean": 2.6214,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.5215,
+            2.6741
+          ],
+          "ratio_vs_sdpa_gmean": 0.9599,
+          "per_session_total_host_us": [
+            6488.2,
+            6587.82,
+            6785.49,
+            6792.58,
+            6709.49
+          ]
+        },
+        "rel_spancast_cuda_mask": {
+          "prep_event_us_med": 12.45,
+          "prep_host_us_med": 17.23,
+          "exec_36l_event_us_med": 4926.98,
+          "exec_36l_host_us_med": 4964.99,
+          "total_36l_event_us_med": 4831.18,
+          "total_36l_host_us_med": 4961.45,
+          "total_36l_host_5sess_minmax": [
+            4835.15,
+            6991.62
+          ],
+          "reconcile_exec_host_minus_event_us": 38.01,
+          "reconcile_total_host_minus_sum_host_us": -20.77,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 17.24,
+          "reconcile_total_event_minus_sum_event_us": -108.25,
+          "reconcile_median_of_sum_host_us": 4982.71,
+          "ratio_vs_bitmap_gmean": 3.1569,
+          "ratio_vs_gw_gmean": 3.3867,
+          "ratio_vs_fmn_gpu_gmean": 2.1525,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            1.9035,
+            2.724
+          ],
+          "ratio_vs_sdpa_gmean": 0.7882,
+          "per_session_total_host_us": [
+            4961.45,
+            4839.48,
+            6079.49,
+            4835.15,
+            6991.62
+          ]
+        },
+        "fasttree_split": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 1246.58,
+          "exec_36l_event_us_med": 4054.36,
+          "exec_36l_host_us_med": 4069.13,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 5510.72,
+          "total_36l_host_5sess_minmax": [
+            5463.47,
+            5546.2
+          ],
+          "reconcile_exec_host_minus_event_us": 14.77,
+          "reconcile_total_host_minus_sum_host_us": 195.01,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 209.78,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 5307.42,
+          "ratio_vs_bitmap_gmean": 3.1773,
+          "ratio_vs_gw_gmean": 3.4086,
+          "ratio_vs_fmn_gpu_gmean": 2.1664,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.1405,
+            2.215
+          ],
+          "ratio_vs_sdpa_gmean": 0.7933,
+          "per_session_total_host_us": [
+            5507.7,
+            5546.2,
+            5463.47,
+            5510.72,
+            5540.8
+          ]
+        },
+        "binflash_split_gqa": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 204.37,
+          "exec_36l_event_us_med": 5435.9,
+          "exec_36l_host_us_med": 5462.36,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 5795.72,
+          "total_36l_host_5sess_minmax": [
+            5723.31,
+            7320.81
+          ],
+          "reconcile_exec_host_minus_event_us": 26.46,
+          "reconcile_total_host_minus_sum_host_us": 128.99,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 155.45,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 5659.87,
+          "ratio_vs_bitmap_gmean": 3.4891,
+          "ratio_vs_gw_gmean": 3.743,
+          "ratio_vs_fmn_gpu_gmean": 2.379,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.2524,
+            2.8797
+          ],
+          "ratio_vs_sdpa_gmean": 0.8712,
+          "per_session_total_host_us": [
+            5795.72,
+            5726.54,
+            7320.81,
+            5723.31,
+            5851.74
+          ]
+        },
+        "rel_sdpa_cuda_mask": {
+          "prep_event_us_med": 12.02,
+          "prep_host_us_med": 16.62,
+          "exec_36l_event_us_med": 7064.58,
+          "exec_36l_host_us_med": 7083.13,
+          "total_36l_event_us_med": 6930.94,
+          "total_36l_host_us_med": 6943.22,
+          "total_36l_host_5sess_minmax": [
+            6922.31,
+            6990.41
+          ],
+          "reconcile_exec_host_minus_event_us": 18.55,
+          "reconcile_total_host_minus_sum_host_us": -156.53,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": -137.98,
+          "reconcile_total_event_minus_sum_event_us": -145.66,
+          "reconcile_median_of_sum_host_us": 7099.34,
+          "ratio_vs_bitmap_gmean": 4.0051,
+          "ratio_vs_gw_gmean": 4.2967,
+          "ratio_vs_fmn_gpu_gmean": 2.7309,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.697,
+            2.7729
+          ],
+          "ratio_vs_sdpa_gmean": 1.0,
+          "per_session_total_host_us": [
+            6958.72,
+            6943.22,
+            6990.41,
+            6937.08,
+            6922.31
+          ]
+        }
+      }
+    },
+    "N96_math": {
+      "B": 1,
+      "N": 85,
+      "real_ns": [
+        85
+      ],
+      "winner_total_36l_host": "ours_dfs_fused_v3",
+      "winner_exec_36l_event": "ours_dfs_fused_v3",
+      "winner_qattn_oracle_host": "ours_dfs_fused_v3",
+      "fmn_gpu_beats_qattn_members_host": [],
+      "diag_fm_parents_only_us": {
+        "fm2_parents_event_us_med": 7.73,
+        "fm2_parents_host_us_med": 16.25,
+        "fm1_parents_event_us_med": 7.71,
+        "fm1_parents_host_us_med": 16.02
+      },
+      "backends": {
+        "ours_orig_qattn_fused_v3": {
+          "prep_event_us_med": 32.26,
+          "prep_host_us_med": 38.29,
+          "exec_36l_event_us_med": 1635.77,
+          "exec_36l_host_us_med": 1679.53,
+          "total_36l_event_us_med": 1712.98,
+          "total_36l_host_us_med": 1745.64,
+          "total_36l_host_5sess_minmax": [
+            1720.06,
+            2128.93
+          ],
+          "reconcile_exec_host_minus_event_us": 43.76,
+          "reconcile_total_host_minus_sum_host_us": 27.82,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 71.58,
+          "reconcile_total_event_minus_sum_event_us": 44.95,
+          "reconcile_median_of_sum_host_us": 1717.82,
+          "ratio_vs_bitmap_gmean": 1.0,
+          "ratio_vs_gw_gmean": 1.0322,
+          "ratio_vs_fmn_gpu_gmean": 0.7151,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            0.6811,
+            0.8151
+          ],
+          "ratio_vs_sdpa_gmean": 0.2656,
+          "per_session_total_host_us": [
+            1760.29,
+            1720.06,
+            2128.93,
+            1737.99,
+            1745.64
+          ]
+        },
+        "ours_gw_fused_v3": {
+          "prep_event_us_med": 0.0,
+          "prep_host_us_med": 0.0,
+          "exec_36l_event_us_med": 1655.98,
+          "exec_36l_host_us_med": 1697.88,
+          "total_36l_event_us_med": 1656.63,
+          "total_36l_host_us_med": 1699.16,
+          "total_36l_host_5sess_minmax": [
+            1695.43,
+            1998.08
+          ],
+          "reconcile_exec_host_minus_event_us": 41.9,
+          "reconcile_total_host_minus_sum_host_us": 1.28,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 43.18,
+          "reconcile_total_event_minus_sum_event_us": 0.65,
+          "reconcile_median_of_sum_host_us": 1697.88,
+          "ratio_vs_bitmap_gmean": 0.9688,
+          "ratio_vs_gw_gmean": 1.0,
+          "ratio_vs_fmn_gpu_gmean": 0.6928,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            0.6653,
+            0.765
+          ],
+          "ratio_vs_sdpa_gmean": 0.2573,
+          "per_session_total_host_us": [
+            1707.8,
+            1695.43,
+            1998.08,
+            1697.8,
+            1699.16
+          ]
+        },
+        "ours_dfs_fused_v3": {
+          "prep_event_us_med": 12.97,
+          "prep_host_us_med": 17.4,
+          "exec_36l_event_us_med": 1619.11,
+          "exec_36l_host_us_med": 1656.8,
+          "total_36l_event_us_med": 1643.52,
+          "total_36l_host_us_med": 1695.04,
+          "total_36l_host_5sess_minmax": [
+            1668.36,
+            2113.07
+          ],
+          "reconcile_exec_host_minus_event_us": 37.69,
+          "reconcile_total_host_minus_sum_host_us": 20.84,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 58.53,
+          "reconcile_total_event_minus_sum_event_us": 11.44,
+          "reconcile_median_of_sum_host_us": 1673.83,
+          "ratio_vs_bitmap_gmean": 0.9742,
+          "ratio_vs_gw_gmean": 1.0056,
+          "ratio_vs_fmn_gpu_gmean": 0.6967,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            0.6607,
+            0.809
+          ],
+          "ratio_vs_sdpa_gmean": 0.2587,
+          "per_session_total_host_us": [
+            1691.99,
+            1695.04,
+            2113.07,
+            1697.38,
+            1668.36
+          ]
+        },
+        "flashmask_fa2_native_gpu_prep": {
+          "prep_event_us_med": 6.34,
+          "prep_host_us_med": 12.65,
+          "exec_36l_event_us_med": 2511.1,
+          "exec_36l_host_us_med": 2535.78,
+          "total_36l_event_us_med": 2517.3,
+          "total_36l_host_us_med": 2551.86,
+          "total_36l_host_5sess_minmax": [
+            2437.12,
+            2611.81
+          ],
+          "reconcile_exec_host_minus_event_us": 24.68,
+          "reconcile_total_host_minus_sum_host_us": 3.43,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 28.11,
+          "reconcile_total_event_minus_sum_event_us": -0.14,
+          "reconcile_median_of_sum_host_us": 2548.39,
+          "ratio_vs_bitmap_gmean": 1.3983,
+          "ratio_vs_gw_gmean": 1.4434,
+          "ratio_vs_fmn_gpu_gmean": 1.0,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            1.0,
+            1.0
+          ],
+          "ratio_vs_sdpa_gmean": 0.3714,
+          "per_session_total_host_us": [
+            2560.81,
+            2437.12,
+            2611.81,
+            2551.86,
+            2513.39
+          ]
+        },
+        "flashmask_fa2_native_cpu_prep": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 131.44,
+          "exec_36l_event_us_med": 2525.95,
+          "exec_36l_host_us_med": 2543.71,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 2726.49,
+          "total_36l_host_5sess_minmax": [
+            2665.4,
+            2863.52
+          ],
+          "reconcile_exec_host_minus_event_us": 17.76,
+          "reconcile_total_host_minus_sum_host_us": 51.34,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 69.1,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 2672.96,
+          "ratio_vs_bitmap_gmean": 1.5117,
+          "ratio_vs_gw_gmean": 1.5604,
+          "ratio_vs_fmn_gpu_gmean": 1.0811,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            1.0408,
+            1.119
+          ],
+          "ratio_vs_sdpa_gmean": 0.4015,
+          "per_session_total_host_us": [
+            2665.4,
+            2727.05,
+            2863.52,
+            2720.65,
+            2726.49
+          ]
+        },
+        "flashmask_fa2_split_gpu_prep": {
+          "prep_event_us_med": 6.15,
+          "prep_host_us_med": 12.67,
+          "exec_36l_event_us_med": 6305.82,
+          "exec_36l_host_us_med": 6367.21,
+          "total_36l_event_us_med": 6311.06,
+          "total_36l_host_us_med": 6361.72,
+          "total_36l_host_5sess_minmax": [
+            6234.16,
+            7938.13
+          ],
+          "reconcile_exec_host_minus_event_us": 61.39,
+          "reconcile_total_host_minus_sum_host_us": -18.16,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 43.23,
+          "reconcile_total_event_minus_sum_event_us": -0.91,
+          "reconcile_median_of_sum_host_us": 6379.55,
+          "ratio_vs_bitmap_gmean": 3.6428,
+          "ratio_vs_gw_gmean": 3.7601,
+          "ratio_vs_fmn_gpu_gmean": 2.6051,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.4386,
+            3.0393
+          ],
+          "ratio_vs_sdpa_gmean": 0.9675,
+          "per_session_total_host_us": [
+            6244.71,
+            6361.72,
+            7938.13,
+            6380.9,
+            6234.16
+          ]
+        },
+        "flashmask_fa2_split_cpu_prep": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 117.85,
+          "exec_36l_event_us_med": 6271.49,
+          "exec_36l_host_us_med": 6309.11,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 6729.6,
+          "total_36l_host_5sess_minmax": [
+            6518.46,
+            8522.33
+          ],
+          "reconcile_exec_host_minus_event_us": 37.62,
+          "reconcile_total_host_minus_sum_host_us": 302.64,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 340.26,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 6426.96,
+          "ratio_vs_bitmap_gmean": 3.8652,
+          "ratio_vs_gw_gmean": 3.9897,
+          "ratio_vs_fmn_gpu_gmean": 2.7642,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.5455,
+            3.263
+          ],
+          "ratio_vs_sdpa_gmean": 1.0266,
+          "per_session_total_host_us": [
+            6518.46,
+            6669.86,
+            8522.33,
+            6729.6,
+            6765.93
+          ]
+        },
+        "rel_spancast_cuda_mask": {
+          "prep_event_us_med": 12.93,
+          "prep_host_us_med": 17.52,
+          "exec_36l_event_us_med": 4890.6,
+          "exec_36l_host_us_med": 4944.4,
+          "total_36l_event_us_med": 4944.4,
+          "total_36l_host_us_med": 4937.84,
+          "total_36l_host_5sess_minmax": [
+            4848.47,
+            6126.03
+          ],
+          "reconcile_exec_host_minus_event_us": 53.8,
+          "reconcile_total_host_minus_sum_host_us": -24.08,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 29.72,
+          "reconcile_total_event_minus_sum_event_us": 40.87,
+          "reconcile_median_of_sum_host_us": 4961.92,
+          "ratio_vs_bitmap_gmean": 2.8341,
+          "ratio_vs_gw_gmean": 2.9253,
+          "ratio_vs_fmn_gpu_gmean": 2.0268,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            1.9,
+            2.3455
+          ],
+          "ratio_vs_sdpa_gmean": 0.7527,
+          "per_session_total_host_us": [
+            4937.84,
+            4852.87,
+            6126.03,
+            4848.47,
+            5023.55
+          ]
+        },
+        "fasttree_split": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 1190.2,
+          "exec_36l_event_us_med": 4106.82,
+          "exec_36l_host_us_med": 4108.45,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 5510.45,
+          "total_36l_host_5sess_minmax": [
+            5427.65,
+            9344.61
+          ],
+          "reconcile_exec_host_minus_event_us": 1.63,
+          "reconcile_total_host_minus_sum_host_us": 211.8,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 213.43,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 5298.65,
+          "ratio_vs_bitmap_gmean": 3.3757,
+          "ratio_vs_gw_gmean": 3.4844,
+          "ratio_vs_fmn_gpu_gmean": 2.4141,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.1481,
+            3.5778
+          ],
+          "ratio_vs_sdpa_gmean": 0.8966,
+          "per_session_total_host_us": [
+            5510.45,
+            5427.65,
+            9344.61,
+            5481.7,
+            5595.22
+          ]
+        },
+        "binflash_split_gqa": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 218.9,
+          "exec_36l_event_us_med": 5516.8,
+          "exec_36l_host_us_med": 5513.11,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 5802.11,
+          "total_36l_host_5sess_minmax": [
+            5652.62,
+            7262.06
+          ],
+          "reconcile_exec_host_minus_event_us": -3.69,
+          "reconcile_total_host_minus_sum_host_us": 70.1,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 66.41,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 5732.01,
+          "ratio_vs_bitmap_gmean": 3.3292,
+          "ratio_vs_gw_gmean": 3.4364,
+          "ratio_vs_fmn_gpu_gmean": 2.3808,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.2151,
+            2.7805
+          ],
+          "ratio_vs_sdpa_gmean": 0.8842,
+          "per_session_total_host_us": [
+            5802.11,
+            5684.24,
+            7262.06,
+            5652.62,
+            5907.43
+          ]
+        },
+        "rel_sdpa_cuda_mask": {
+          "prep_event_us_med": 12.06,
+          "prep_host_us_med": 16.54,
+          "exec_36l_event_us_med": 6939.65,
+          "exec_36l_host_us_med": 6956.68,
+          "total_36l_event_us_med": 6872.58,
+          "total_36l_host_us_med": 6826.95,
+          "total_36l_host_5sess_minmax": [
+            6733.42,
+            6903.5
+          ],
+          "reconcile_exec_host_minus_event_us": 17.03,
+          "reconcile_total_host_minus_sum_host_us": -146.27,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": -129.24,
+          "reconcile_total_event_minus_sum_event_us": -79.13,
+          "reconcile_median_of_sum_host_us": 6972.91,
+          "ratio_vs_bitmap_gmean": 3.7652,
+          "ratio_vs_gw_gmean": 3.8865,
+          "ratio_vs_fmn_gpu_gmean": 2.6927,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.6225,
+            2.7629
+          ],
+          "ratio_vs_sdpa_gmean": 1.0,
+          "per_session_total_host_us": [
+            6808.13,
+            6733.42,
+            6849.49,
+            6903.5,
+            6826.95
+          ]
+        }
+      }
+    },
+    "N192_code": {
+      "B": 1,
+      "N": 192,
+      "real_ns": [
+        192
+      ],
+      "winner_total_36l_host": "ours_dfs_fused_v3",
+      "winner_exec_36l_event": "ours_orig_qattn_fused_v3",
+      "winner_qattn_oracle_host": "ours_dfs_fused_v3",
+      "fmn_gpu_beats_qattn_members_host": [],
+      "diag_fm_parents_only_us": {
+        "fm2_parents_event_us_med": 15.37,
+        "fm2_parents_host_us_med": 23.81,
+        "fm1_parents_event_us_med": 15.35,
+        "fm1_parents_host_us_med": 23.65
+      },
+      "backends": {
+        "ours_orig_qattn_fused_v3": {
+          "prep_event_us_med": 31.3,
+          "prep_host_us_med": 37.78,
+          "exec_36l_event_us_med": 1641.29,
+          "exec_36l_host_us_med": 1697.97,
+          "total_36l_event_us_med": 1724.76,
+          "total_36l_host_us_med": 1752.6,
+          "total_36l_host_5sess_minmax": [
+            1726.76,
+            2178.86
+          ],
+          "reconcile_exec_host_minus_event_us": 56.68,
+          "reconcile_total_host_minus_sum_host_us": 16.85,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 73.53,
+          "reconcile_total_event_minus_sum_event_us": 52.17,
+          "reconcile_median_of_sum_host_us": 1737.64,
+          "ratio_vs_bitmap_gmean": 1.0,
+          "ratio_vs_gw_gmean": 0.9293,
+          "ratio_vs_fmn_gpu_gmean": 0.6447,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            0.6108,
+            0.7556
+          ],
+          "ratio_vs_sdpa_gmean": 0.1723,
+          "per_session_total_host_us": [
+            1769.56,
+            1728.07,
+            2178.86,
+            1726.76,
+            1752.6
+          ]
+        },
+        "ours_gw_fused_v3": {
+          "prep_event_us_med": 0.0,
+          "prep_host_us_med": 0.0,
+          "exec_36l_event_us_med": 1924.59,
+          "exec_36l_host_us_med": 1956.89,
+          "total_36l_event_us_med": 1914.02,
+          "total_36l_host_us_med": 1955.22,
+          "total_36l_host_5sess_minmax": [
+            1926.17,
+            2014.59
+          ],
+          "reconcile_exec_host_minus_event_us": 32.3,
+          "reconcile_total_host_minus_sum_host_us": -1.67,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 30.63,
+          "reconcile_total_event_minus_sum_event_us": -10.57,
+          "reconcile_median_of_sum_host_us": 1956.89,
+          "ratio_vs_bitmap_gmean": 1.0761,
+          "ratio_vs_gw_gmean": 1.0,
+          "ratio_vs_fmn_gpu_gmean": 0.6937,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            0.6808,
+            0.7109
+          ],
+          "ratio_vs_sdpa_gmean": 0.1854,
+          "per_session_total_host_us": [
+            1962.03,
+            1926.17,
+            2014.59,
+            1954.75,
+            1955.22
+          ]
+        },
+        "ours_dfs_fused_v3": {
+          "prep_event_us_med": 12.95,
+          "prep_host_us_med": 17.35,
+          "exec_36l_event_us_med": 1642.67,
+          "exec_36l_host_us_med": 1690.02,
+          "total_36l_event_us_med": 1666.56,
+          "total_36l_host_us_med": 1725.99,
+          "total_36l_host_5sess_minmax": [
+            1705.46,
+            2132.44
+          ],
+          "reconcile_exec_host_minus_event_us": 47.35,
+          "reconcile_total_host_minus_sum_host_us": 18.62,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 65.97,
+          "reconcile_total_event_minus_sum_event_us": 10.94,
+          "reconcile_median_of_sum_host_us": 1707.77,
+          "ratio_vs_bitmap_gmean": 0.9835,
+          "ratio_vs_gw_gmean": 0.9139,
+          "ratio_vs_fmn_gpu_gmean": 0.634,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            0.5971,
+            0.7395
+          ],
+          "ratio_vs_sdpa_gmean": 0.1695,
+          "per_session_total_host_us": [
+            1728.85,
+            1709.8,
+            2132.44,
+            1725.99,
+            1705.46
+          ]
+        },
+        "flashmask_fa2_native_gpu_prep": {
+          "prep_event_us_med": 7.9,
+          "prep_host_us_med": 16.21,
+          "exec_36l_event_us_med": 2831.59,
+          "exec_36l_host_us_med": 2851.63,
+          "total_36l_event_us_med": 2823.42,
+          "total_36l_host_us_med": 2829.31,
+          "total_36l_host_5sess_minmax": [
+            2759.84,
+            2883.68
+          ],
+          "reconcile_exec_host_minus_event_us": 20.04,
+          "reconcile_total_host_minus_sum_host_us": -38.53,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": -18.49,
+          "reconcile_total_event_minus_sum_event_us": -16.07,
+          "reconcile_median_of_sum_host_us": 2867.56,
+          "ratio_vs_bitmap_gmean": 1.5512,
+          "ratio_vs_gw_gmean": 1.4415,
+          "ratio_vs_fmn_gpu_gmean": 1.0,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            1.0,
+            1.0
+          ],
+          "ratio_vs_sdpa_gmean": 0.2673,
+          "per_session_total_host_us": [
+            2759.84,
+            2829.31,
+            2883.68,
+            2815.81,
+            2856.47
+          ]
+        },
+        "flashmask_fa2_native_cpu_prep": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 204.7,
+          "exec_36l_event_us_med": 2816.0,
+          "exec_36l_host_us_med": 2841.25,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 3113.81,
+          "total_36l_host_5sess_minmax": [
+            3039.49,
+            3211.92
+          ],
+          "reconcile_exec_host_minus_event_us": 25.25,
+          "reconcile_total_host_minus_sum_host_us": 67.86,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 93.11,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 3047.63,
+          "ratio_vs_bitmap_gmean": 1.7033,
+          "ratio_vs_gw_gmean": 1.5828,
+          "ratio_vs_fmn_gpu_gmean": 1.098,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            1.0674,
+            1.1301
+          ],
+          "ratio_vs_sdpa_gmean": 0.2935,
+          "per_session_total_host_us": [
+            3118.83,
+            3113.81,
+            3211.92,
+            3039.49,
+            3048.96
+          ]
+        },
+        "flashmask_fa2_split_gpu_prep": {
+          "prep_event_us_med": 7.76,
+          "prep_host_us_med": 15.76,
+          "exec_36l_event_us_med": 6193.73,
+          "exec_36l_host_us_med": 6222.48,
+          "total_36l_event_us_med": 6237.73,
+          "total_36l_host_us_med": 6276.82,
+          "total_36l_host_5sess_minmax": [
+            6188.76,
+            8054.09
+          ],
+          "reconcile_exec_host_minus_event_us": 28.75,
+          "reconcile_total_host_minus_sum_host_us": 38.58,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 67.33,
+          "reconcile_total_event_minus_sum_event_us": 36.24,
+          "reconcile_median_of_sum_host_us": 6238.67,
+          "ratio_vs_bitmap_gmean": 3.6178,
+          "ratio_vs_gw_gmean": 3.3619,
+          "ratio_vs_fmn_gpu_gmean": 2.3322,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.2049,
+            2.793
+          ],
+          "ratio_vs_sdpa_gmean": 0.6234,
+          "per_session_total_host_us": [
+            6188.76,
+            6238.36,
+            8054.09,
+            6276.82,
+            6402.79
+          ]
+        },
+        "flashmask_fa2_split_cpu_prep": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 179.39,
+          "exec_36l_event_us_med": 6278.29,
+          "exec_36l_host_us_med": 6282.98,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 6813.69,
+          "total_36l_host_5sess_minmax": [
+            6583.55,
+            8516.91
+          ],
+          "reconcile_exec_host_minus_event_us": 4.69,
+          "reconcile_total_host_minus_sum_host_us": 351.32,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 356.01,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 6468.3,
+          "ratio_vs_bitmap_gmean": 3.8833,
+          "ratio_vs_gw_gmean": 3.6086,
+          "ratio_vs_fmn_gpu_gmean": 2.5034,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.3854,
+            2.9535
+          ],
+          "ratio_vs_sdpa_gmean": 0.6691,
+          "per_session_total_host_us": [
+            6583.55,
+            6864.14,
+            8516.91,
+            6789.75,
+            6813.69
+          ]
+        },
+        "rel_spancast_cuda_mask": {
+          "prep_event_us_med": 13.0,
+          "prep_host_us_med": 17.81,
+          "exec_36l_event_us_med": 4925.43,
+          "exec_36l_host_us_med": 4987.89,
+          "total_36l_event_us_med": 5010.43,
+          "total_36l_host_us_med": 4907.69,
+          "total_36l_host_5sess_minmax": [
+            4808.8,
+            6175.73
+          ],
+          "reconcile_exec_host_minus_event_us": 62.46,
+          "reconcile_total_host_minus_sum_host_us": -98.01,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": -35.55,
+          "reconcile_total_event_minus_sum_event_us": 72.0,
+          "reconcile_median_of_sum_host_us": 5005.7,
+          "ratio_vs_bitmap_gmean": 2.8182,
+          "ratio_vs_gw_gmean": 2.6189,
+          "ratio_vs_fmn_gpu_gmean": 1.8168,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            1.7078,
+            2.1416
+          ],
+          "ratio_vs_sdpa_gmean": 0.4856,
+          "per_session_total_host_us": [
+            5040.7,
+            4879.04,
+            6175.73,
+            4808.8,
+            4907.69
+          ]
+        },
+        "fasttree_split": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 2543.16,
+          "exec_36l_event_us_med": 4073.89,
+          "exec_36l_host_us_med": 4049.8,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 6848.62,
+          "total_36l_host_5sess_minmax": [
+            6794.49,
+            6908.25
+          ],
+          "reconcile_exec_host_minus_event_us": -24.09,
+          "reconcile_total_host_minus_sum_host_us": 255.66,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 231.57,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 6587.88,
+          "ratio_vs_bitmap_gmean": 3.7542,
+          "ratio_vs_gw_gmean": 3.4887,
+          "ratio_vs_fmn_gpu_gmean": 2.4202,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.3759,
+            2.5031
+          ],
+          "ratio_vs_sdpa_gmean": 0.6469,
+          "per_session_total_host_us": [
+            6908.25,
+            6794.49,
+            6851.3,
+            6827.63,
+            6848.62
+          ]
+        },
+        "binflash_split_gqa": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 358.78,
+          "exec_36l_event_us_med": 5574.14,
+          "exec_36l_host_us_med": 5572.26,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 5966.4,
+          "total_36l_host_5sess_minmax": [
+            5811.03,
+            7405.61
+          ],
+          "reconcile_exec_host_minus_event_us": -1.88,
+          "reconcile_total_host_minus_sum_host_us": 35.36,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 33.48,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 5931.04,
+          "ratio_vs_bitmap_gmean": 3.3989,
+          "ratio_vs_gw_gmean": 3.1585,
+          "ratio_vs_fmn_gpu_gmean": 2.1911,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.0637,
+            2.5681
+          ],
+          "ratio_vs_sdpa_gmean": 0.5857,
+          "per_session_total_host_us": [
+            5966.4,
+            5888.68,
+            7405.61,
+            5811.03,
+            6049.36
+          ]
+        },
+        "rel_sdpa_cuda_mask": {
+          "prep_event_us_med": 11.76,
+          "prep_host_us_med": 16.67,
+          "exec_36l_event_us_med": 10587.12,
+          "exec_36l_host_us_med": 10584.78,
+          "total_36l_event_us_med": 10597.42,
+          "total_36l_host_us_med": 10626.96,
+          "total_36l_host_5sess_minmax": [
+            10393.14,
+            10679.09
+          ],
+          "reconcile_exec_host_minus_event_us": -2.34,
+          "reconcile_total_host_minus_sum_host_us": 25.51,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 23.17,
+          "reconcile_total_event_minus_sum_event_us": -1.46,
+          "reconcile_median_of_sum_host_us": 10601.27,
+          "ratio_vs_bitmap_gmean": 5.8036,
+          "ratio_vs_gw_gmean": 5.3931,
+          "ratio_vs_fmn_gpu_gmean": 3.7413,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            3.6923,
+            3.7658
+          ],
+          "ratio_vs_sdpa_gmean": 1.0,
+          "per_session_total_host_us": [
+            10393.14,
+            10626.96,
+            10647.41,
+            10571.19,
+            10679.09
+          ]
+        }
+      }
+    },
+    "N192_nlg": {
+      "B": 1,
+      "N": 175,
+      "real_ns": [
+        175
+      ],
+      "winner_total_36l_host": "ours_dfs_fused_v3",
+      "winner_exec_36l_event": "ours_dfs_fused_v3",
+      "winner_qattn_oracle_host": "ours_dfs_fused_v3",
+      "fmn_gpu_beats_qattn_members_host": [],
+      "diag_fm_parents_only_us": {
+        "fm2_parents_event_us_med": 14.19,
+        "fm2_parents_host_us_med": 22.41,
+        "fm1_parents_event_us_med": 14.11,
+        "fm1_parents_host_us_med": 22.26
+      },
+      "backends": {
+        "ours_orig_qattn_fused_v3": {
+          "prep_event_us_med": 31.01,
+          "prep_host_us_med": 37.88,
+          "exec_36l_event_us_med": 1633.56,
+          "exec_36l_host_us_med": 1677.25,
+          "total_36l_event_us_med": 1705.13,
+          "total_36l_host_us_med": 1737.55,
+          "total_36l_host_5sess_minmax": [
+            1720.47,
+            1754.69
+          ],
+          "reconcile_exec_host_minus_event_us": 43.69,
+          "reconcile_total_host_minus_sum_host_us": 22.42,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 66.11,
+          "reconcile_total_event_minus_sum_event_us": 40.56,
+          "reconcile_median_of_sum_host_us": 1714.59,
+          "ratio_vs_bitmap_gmean": 1.0,
+          "ratio_vs_gw_gmean": 0.9093,
+          "ratio_vs_fmn_gpu_gmean": 0.6223,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            0.6116,
+            0.652
+          ],
+          "ratio_vs_sdpa_gmean": 0.1681,
+          "per_session_total_host_us": [
+            1754.69,
+            1723.62,
+            1737.55,
+            1744.57,
+            1720.47
+          ]
+        },
+        "ours_gw_fused_v3": {
+          "prep_event_us_med": 0.0,
+          "prep_host_us_med": 0.0,
+          "exec_36l_event_us_med": 1882.79,
+          "exec_36l_host_us_med": 1923.76,
+          "total_36l_event_us_med": 1882.47,
+          "total_36l_host_us_med": 1923.32,
+          "total_36l_host_5sess_minmax": [
+            1875.86,
+            1933.87
+          ],
+          "reconcile_exec_host_minus_event_us": 40.97,
+          "reconcile_total_host_minus_sum_host_us": -0.44,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 40.53,
+          "reconcile_total_event_minus_sum_event_us": -0.32,
+          "reconcile_median_of_sum_host_us": 1923.76,
+          "ratio_vs_bitmap_gmean": 1.0998,
+          "ratio_vs_gw_gmean": 1.0,
+          "ratio_vs_fmn_gpu_gmean": 0.6844,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            0.6653,
+            0.6997
+          ],
+          "ratio_vs_sdpa_gmean": 0.1849,
+          "per_session_total_host_us": [
+            1883.14,
+            1931.34,
+            1875.86,
+            1933.87,
+            1923.32
+          ]
+        },
+        "ours_dfs_fused_v3": {
+          "prep_event_us_med": 12.5,
+          "prep_host_us_med": 17.03,
+          "exec_36l_event_us_med": 1609.14,
+          "exec_36l_host_us_med": 1658.14,
+          "total_36l_event_us_med": 1663.32,
+          "total_36l_host_us_med": 1703.73,
+          "total_36l_host_5sess_minmax": [
+            1680.22,
+            1710.82
+          ],
+          "reconcile_exec_host_minus_event_us": 49.0,
+          "reconcile_total_host_minus_sum_host_us": 28.56,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 77.56,
+          "reconcile_total_event_minus_sum_event_us": 41.68,
+          "reconcile_median_of_sum_host_us": 1674.87,
+          "ratio_vs_bitmap_gmean": 0.9791,
+          "ratio_vs_gw_gmean": 0.8903,
+          "ratio_vs_fmn_gpu_gmean": 0.6093,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            0.5973,
+            0.6357
+          ],
+          "ratio_vs_sdpa_gmean": 0.1646,
+          "per_session_total_host_us": [
+            1710.82,
+            1705.3,
+            1703.73,
+            1699.45,
+            1680.22
+          ]
+        },
+        "flashmask_fa2_native_gpu_prep": {
+          "prep_event_us_med": 7.31,
+          "prep_host_us_med": 15.65,
+          "exec_36l_event_us_med": 2779.04,
+          "exec_36l_host_us_med": 2799.24,
+          "total_36l_event_us_med": 2780.42,
+          "total_36l_host_us_med": 2813.19,
+          "total_36l_host_5sess_minmax": [
+            2691.39,
+            2819.47
+          ],
+          "reconcile_exec_host_minus_event_us": 20.2,
+          "reconcile_total_host_minus_sum_host_us": -1.7,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 18.5,
+          "reconcile_total_event_minus_sum_event_us": -5.93,
+          "reconcile_median_of_sum_host_us": 2815.1,
+          "ratio_vs_bitmap_gmean": 1.607,
+          "ratio_vs_gw_gmean": 1.4612,
+          "ratio_vs_fmn_gpu_gmean": 1.0,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            1.0,
+            1.0
+          ],
+          "ratio_vs_sdpa_gmean": 0.2702,
+          "per_session_total_host_us": [
+            2691.39,
+            2815.84,
+            2819.47,
+            2812.06,
+            2813.19
+          ]
+        },
+        "flashmask_fa2_native_cpu_prep": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 194.37,
+          "exec_36l_event_us_med": 2776.83,
+          "exec_36l_host_us_med": 2799.78,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 3049.87,
+          "total_36l_host_5sess_minmax": [
+            2977.69,
+            3073.44
+          ],
+          "reconcile_exec_host_minus_event_us": 22.95,
+          "reconcile_total_host_minus_sum_host_us": 55.72,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 78.67,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 2989.74,
+          "ratio_vs_bitmap_gmean": 1.7487,
+          "ratio_vs_gw_gmean": 1.59,
+          "ratio_vs_fmn_gpu_gmean": 1.0882,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            1.0585,
+            1.142
+          ],
+          "ratio_vs_sdpa_gmean": 0.294,
+          "per_session_total_host_us": [
+            3073.44,
+            3028.36,
+            3051.1,
+            3049.87,
+            2977.69
+          ]
+        },
+        "flashmask_fa2_split_gpu_prep": {
+          "prep_event_us_med": 7.29,
+          "prep_host_us_med": 15.55,
+          "exec_36l_event_us_med": 6316.5,
+          "exec_36l_host_us_med": 6397.93,
+          "total_36l_event_us_med": 6371.22,
+          "total_36l_host_us_med": 6499.92,
+          "total_36l_host_5sess_minmax": [
+            6241.56,
+            6583.26
+          ],
+          "reconcile_exec_host_minus_event_us": 81.43,
+          "reconcile_total_host_minus_sum_host_us": 86.44,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 167.87,
+          "reconcile_total_event_minus_sum_event_us": 47.43,
+          "reconcile_median_of_sum_host_us": 6413.25,
+          "ratio_vs_bitmap_gmean": 3.7213,
+          "ratio_vs_gw_gmean": 3.3837,
+          "ratio_vs_fmn_gpu_gmean": 2.3157,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.2851,
+            2.3349
+          ],
+          "ratio_vs_sdpa_gmean": 0.6256,
+          "per_session_total_host_us": [
+            6241.56,
+            6434.37,
+            6583.26,
+            6499.92,
+            6549.67
+          ]
+        },
+        "flashmask_fa2_split_cpu_prep": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 171.37,
+          "exec_36l_event_us_med": 6435.65,
+          "exec_36l_host_us_med": 6460.72,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 6868.13,
+          "total_36l_host_5sess_minmax": [
+            6649.36,
+            6957.17
+          ],
+          "reconcile_exec_host_minus_event_us": 25.07,
+          "reconcile_total_host_minus_sum_host_us": 236.04,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 261.11,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 6631.67,
+          "ratio_vs_bitmap_gmean": 3.9367,
+          "ratio_vs_gw_gmean": 3.5796,
+          "ratio_vs_fmn_gpu_gmean": 2.4497,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.4174,
+            2.4706
+          ],
+          "ratio_vs_sdpa_gmean": 0.6618,
+          "per_session_total_host_us": [
+            6649.36,
+            6868.13,
+            6957.17,
+            6797.77,
+            6904.99
+          ]
+        },
+        "rel_spancast_cuda_mask": {
+          "prep_event_us_med": 12.6,
+          "prep_host_us_med": 17.3,
+          "exec_36l_event_us_med": 4917.33,
+          "exec_36l_host_us_med": 4934.41,
+          "total_36l_event_us_med": 4964.82,
+          "total_36l_host_us_med": 4962.29,
+          "total_36l_host_5sess_minmax": [
+            4862.03,
+            5054.43
+          ],
+          "reconcile_exec_host_minus_event_us": 17.08,
+          "reconcile_total_host_minus_sum_host_us": 10.58,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 27.66,
+          "reconcile_total_event_minus_sum_event_us": 34.89,
+          "reconcile_median_of_sum_host_us": 4951.52,
+          "ratio_vs_bitmap_gmean": 2.8571,
+          "ratio_vs_gw_gmean": 2.5979,
+          "ratio_vs_fmn_gpu_gmean": 1.7779,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            1.729,
+            1.8624
+          ],
+          "ratio_vs_sdpa_gmean": 0.4803,
+          "per_session_total_host_us": [
+            5012.51,
+            4912.9,
+            4962.29,
+            4862.03,
+            5054.43
+          ]
+        },
+        "fasttree_split": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 2267.51,
+          "exec_36l_event_us_med": 4112.3,
+          "exec_36l_host_us_med": 4096.15,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 6600.39,
+          "total_36l_host_5sess_minmax": [
+            6567.98,
+            6633.02
+          ],
+          "reconcile_exec_host_minus_event_us": -16.15,
+          "reconcile_total_host_minus_sum_host_us": 236.73,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 220.58,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 6373.57,
+          "ratio_vs_bitmap_gmean": 3.8025,
+          "ratio_vs_gw_gmean": 3.4576,
+          "ratio_vs_fmn_gpu_gmean": 2.3662,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.3356,
+            2.4524
+          ],
+          "ratio_vs_sdpa_gmean": 0.6393,
+          "per_session_total_host_us": [
+            6600.39,
+            6606.95,
+            6600.28,
+            6567.98,
+            6633.02
+          ]
+        },
+        "binflash_split_gqa": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 305.7,
+          "exec_36l_event_us_med": 5439.52,
+          "exec_36l_host_us_med": 5409.43,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 5838.33,
+          "total_36l_host_5sess_minmax": [
+            5622.62,
+            5942.14
+          ],
+          "reconcile_exec_host_minus_event_us": -30.09,
+          "reconcile_total_host_minus_sum_host_us": 123.2,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 93.11,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 5714.6,
+          "ratio_vs_bitmap_gmean": 3.3444,
+          "ratio_vs_gw_gmean": 3.041,
+          "ratio_vs_fmn_gpu_gmean": 2.0812,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            1.9995,
+            2.1693
+          ],
+          "ratio_vs_sdpa_gmean": 0.5623,
+          "per_session_total_host_us": [
+            5838.33,
+            5792.24,
+            5841.22,
+            5622.62,
+            5942.14
+          ]
+        },
+        "rel_sdpa_cuda_mask": {
+          "prep_event_us_med": 11.74,
+          "prep_host_us_med": 16.63,
+          "exec_36l_event_us_med": 10339.3,
+          "exec_36l_host_us_med": 10316.78,
+          "total_36l_event_us_med": 10322.24,
+          "total_36l_host_us_med": 10369.64,
+          "total_36l_host_5sess_minmax": [
+            10185.84,
+            10449.1
+          ],
+          "reconcile_exec_host_minus_event_us": -22.52,
+          "reconcile_total_host_minus_sum_host_us": 36.23,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 13.71,
+          "reconcile_total_event_minus_sum_event_us": -28.8,
+          "reconcile_median_of_sum_host_us": 10333.31,
+          "ratio_vs_bitmap_gmean": 5.9482,
+          "ratio_vs_gw_gmean": 5.4086,
+          "ratio_vs_fmn_gpu_gmean": 3.7015,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            3.6397,
+            3.7846
+          ],
+          "ratio_vs_sdpa_gmean": 1.0,
+          "per_session_total_host_us": [
+            10185.84,
+            10248.8,
+            10449.1,
+            10369.64,
+            10383.37
+          ]
+        }
+      }
+    },
+    "N192_math": {
+      "B": 1,
+      "N": 173,
+      "real_ns": [
+        173
+      ],
+      "winner_total_36l_host": "ours_dfs_fused_v3",
+      "winner_exec_36l_event": "ours_dfs_fused_v3",
+      "winner_qattn_oracle_host": "ours_dfs_fused_v3",
+      "fmn_gpu_beats_qattn_members_host": [],
+      "diag_fm_parents_only_us": {
+        "fm2_parents_event_us_med": 13.96,
+        "fm2_parents_host_us_med": 22.23,
+        "fm1_parents_event_us_med": 13.92,
+        "fm1_parents_host_us_med": 21.99
+      },
+      "backends": {
+        "ours_orig_qattn_fused_v3": {
+          "prep_event_us_med": 31.49,
+          "prep_host_us_med": 37.54,
+          "exec_36l_event_us_med": 1617.24,
+          "exec_36l_host_us_med": 1668.35,
+          "total_36l_event_us_med": 1692.33,
+          "total_36l_host_us_med": 1733.23,
+          "total_36l_host_5sess_minmax": [
+            1691.01,
+            1752.14
+          ],
+          "reconcile_exec_host_minus_event_us": 51.11,
+          "reconcile_total_host_minus_sum_host_us": 27.34,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 78.45,
+          "reconcile_total_event_minus_sum_event_us": 43.6,
+          "reconcile_median_of_sum_host_us": 1705.89,
+          "ratio_vs_bitmap_gmean": 1.0,
+          "ratio_vs_gw_gmean": 0.9197,
+          "ratio_vs_fmn_gpu_gmean": 0.6184,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            0.6157,
+            0.6228
+          ],
+          "ratio_vs_sdpa_gmean": 0.1673,
+          "per_session_total_host_us": [
+            1691.01,
+            1752.14,
+            1738.56,
+            1733.23,
+            1731.61
+          ]
+        },
+        "ours_gw_fused_v3": {
+          "prep_event_us_med": 0.0,
+          "prep_host_us_med": 0.0,
+          "exec_36l_event_us_med": 1855.27,
+          "exec_36l_host_us_med": 1897.66,
+          "total_36l_event_us_med": 1854.98,
+          "total_36l_host_us_med": 1888.87,
+          "total_36l_host_5sess_minmax": [
+            1860.21,
+            1900.18
+          ],
+          "reconcile_exec_host_minus_event_us": 42.39,
+          "reconcile_total_host_minus_sum_host_us": -8.79,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 33.6,
+          "reconcile_total_event_minus_sum_event_us": -0.29,
+          "reconcile_median_of_sum_host_us": 1897.66,
+          "ratio_vs_bitmap_gmean": 1.0873,
+          "ratio_vs_gw_gmean": 1.0,
+          "ratio_vs_fmn_gpu_gmean": 0.6724,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            0.6609,
+            0.6918
+          ],
+          "ratio_vs_sdpa_gmean": 0.1819,
+          "per_session_total_host_us": [
+            1888.87,
+            1900.18,
+            1891.6,
+            1860.21,
+            1860.64
+          ]
+        },
+        "ours_dfs_fused_v3": {
+          "prep_event_us_med": 12.26,
+          "prep_host_us_med": 17.16,
+          "exec_36l_event_us_med": 1602.95,
+          "exec_36l_host_us_med": 1645.21,
+          "total_36l_event_us_med": 1641.3,
+          "total_36l_host_us_med": 1700.84,
+          "total_36l_host_5sess_minmax": [
+            1685.23,
+            1738.92
+          ],
+          "reconcile_exec_host_minus_event_us": 42.26,
+          "reconcile_total_host_minus_sum_host_us": 38.47,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 80.73,
+          "reconcile_total_event_minus_sum_event_us": 26.09,
+          "reconcile_median_of_sum_host_us": 1662.92,
+          "ratio_vs_bitmap_gmean": 0.9869,
+          "ratio_vs_gw_gmean": 0.9076,
+          "ratio_vs_fmn_gpu_gmean": 0.6103,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            0.6006,
+            0.6369
+          ],
+          "ratio_vs_sdpa_gmean": 0.1651,
+          "per_session_total_host_us": [
+            1738.92,
+            1700.84,
+            1709.4,
+            1698.97,
+            1685.23
+          ]
+        },
+        "flashmask_fa2_native_gpu_prep": {
+          "prep_event_us_med": 7.2,
+          "prep_host_us_med": 15.56,
+          "exec_36l_event_us_med": 2790.88,
+          "exec_36l_host_us_med": 2811.81,
+          "total_36l_event_us_med": 2788.1,
+          "total_36l_host_us_med": 2813.27,
+          "total_36l_host_5sess_minmax": [
+            2730.42,
+            2818.67
+          ],
+          "reconcile_exec_host_minus_event_us": 20.93,
+          "reconcile_total_host_minus_sum_host_us": -14.1,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 6.83,
+          "reconcile_total_event_minus_sum_event_us": -9.98,
+          "reconcile_median_of_sum_host_us": 2827.3,
+          "ratio_vs_bitmap_gmean": 1.6172,
+          "ratio_vs_gw_gmean": 1.4873,
+          "ratio_vs_fmn_gpu_gmean": 1.0,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            1.0,
+            1.0
+          ],
+          "ratio_vs_sdpa_gmean": 0.2705,
+          "per_session_total_host_us": [
+            2730.42,
+            2813.27,
+            2818.67,
+            2814.84,
+            2805.92
+          ]
+        },
+        "flashmask_fa2_native_cpu_prep": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 190.23,
+          "exec_36l_event_us_med": 2770.18,
+          "exec_36l_host_us_med": 2796.2,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 3036.94,
+          "total_36l_host_5sess_minmax": [
+            2954.3,
+            3061.59
+          ],
+          "reconcile_exec_host_minus_event_us": 26.02,
+          "reconcile_total_host_minus_sum_host_us": 50.51,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 76.53,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 2987.84,
+          "ratio_vs_bitmap_gmean": 1.7481,
+          "ratio_vs_gw_gmean": 1.6077,
+          "ratio_vs_fmn_gpu_gmean": 1.081,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            1.0767,
+            1.0883
+          ],
+          "ratio_vs_sdpa_gmean": 0.2924,
+          "per_session_total_host_us": [
+            2954.3,
+            3061.59,
+            3041.2,
+            3036.94,
+            3021.08
+          ]
+        },
+        "flashmask_fa2_split_gpu_prep": {
+          "prep_event_us_med": 7.19,
+          "prep_host_us_med": 15.42,
+          "exec_36l_event_us_med": 6329.86,
+          "exec_36l_host_us_med": 6357.15,
+          "total_36l_event_us_med": 6327.94,
+          "total_36l_host_us_med": 6366.26,
+          "total_36l_host_5sess_minmax": [
+            6182.55,
+            6409.59
+          ],
+          "reconcile_exec_host_minus_event_us": 27.29,
+          "reconcile_total_host_minus_sum_host_us": -6.31,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 20.98,
+          "reconcile_total_event_minus_sum_event_us": -9.11,
+          "reconcile_median_of_sum_host_us": 6372.42,
+          "ratio_vs_bitmap_gmean": 3.665,
+          "ratio_vs_gw_gmean": 3.3706,
+          "ratio_vs_fmn_gpu_gmean": 2.2663,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.2462,
+            2.2783
+          ],
+          "ratio_vs_sdpa_gmean": 0.6131,
+          "per_session_total_host_us": [
+            6182.55,
+            6409.59,
+            6331.36,
+            6400.35,
+            6366.26
+          ]
+        },
+        "flashmask_fa2_split_cpu_prep": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 168.61,
+          "exec_36l_event_us_med": 6233.65,
+          "exec_36l_host_us_med": 6379.19,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 6785.25,
+          "total_36l_host_5sess_minmax": [
+            6608.84,
+            6818.24
+          ],
+          "reconcile_exec_host_minus_event_us": 145.54,
+          "reconcile_total_host_minus_sum_host_us": 237.45,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 382.99,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 6547.8,
+          "ratio_vs_bitmap_gmean": 3.8898,
+          "ratio_vs_gw_gmean": 3.5773,
+          "ratio_vs_fmn_gpu_gmean": 2.4053,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.3553,
+            2.4264
+          ],
+          "ratio_vs_sdpa_gmean": 0.6507,
+          "per_session_total_host_us": [
+            6625.07,
+            6796.75,
+            6785.25,
+            6818.24,
+            6608.84
+          ]
+        },
+        "rel_spancast_cuda_mask": {
+          "prep_event_us_med": 12.42,
+          "prep_host_us_med": 17.3,
+          "exec_36l_event_us_med": 4886.11,
+          "exec_36l_host_us_med": 4901.07,
+          "total_36l_event_us_med": 4854.42,
+          "total_36l_host_us_med": 4882.44,
+          "total_36l_host_5sess_minmax": [
+            4791.73,
+            5052.07
+          ],
+          "reconcile_exec_host_minus_event_us": 14.96,
+          "reconcile_total_host_minus_sum_host_us": -35.93,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": -20.97,
+          "reconcile_total_event_minus_sum_event_us": -44.11,
+          "reconcile_median_of_sum_host_us": 4918.04,
+          "ratio_vs_bitmap_gmean": 2.8338,
+          "ratio_vs_gw_gmean": 2.6061,
+          "ratio_vs_fmn_gpu_gmean": 1.7523,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            1.7023,
+            1.813
+          ],
+          "ratio_vs_sdpa_gmean": 0.474,
+          "per_session_total_host_us": [
+            4950.33,
+            4882.44,
+            4828.32,
+            4791.73,
+            5052.07
+          ]
+        },
+        "fasttree_split": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 2244.23,
+          "exec_36l_event_us_med": 4023.64,
+          "exec_36l_host_us_med": 4072.19,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 6580.0,
+          "total_36l_host_5sess_minmax": [
+            6535.98,
+            6661.11
+          ],
+          "reconcile_exec_host_minus_event_us": 48.55,
+          "reconcile_total_host_minus_sum_host_us": 263.58,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 312.13,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 6288.68,
+          "ratio_vs_bitmap_gmean": 3.8063,
+          "ratio_vs_gw_gmean": 3.5006,
+          "ratio_vs_fmn_gpu_gmean": 2.3537,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.322,
+            2.4396
+          ],
+          "ratio_vs_sdpa_gmean": 0.6367,
+          "per_session_total_host_us": [
+            6661.11,
+            6544.16,
+            6580.0,
+            6535.98,
+            6588.71
+          ]
+        },
+        "binflash_split_gqa": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 325.79,
+          "exec_36l_event_us_med": 5445.66,
+          "exec_36l_host_us_med": 5439.18,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 5857.52,
+          "total_36l_host_5sess_minmax": [
+            5789.8,
+            5922.85
+          ],
+          "reconcile_exec_host_minus_event_us": -6.48,
+          "reconcile_total_host_minus_sum_host_us": 92.55,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 86.07,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 5761.99,
+          "ratio_vs_bitmap_gmean": 3.3868,
+          "ratio_vs_gw_gmean": 3.1148,
+          "ratio_vs_fmn_gpu_gmean": 2.0943,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.0569,
+            2.1692
+          ],
+          "ratio_vs_sdpa_gmean": 0.5666,
+          "per_session_total_host_us": [
+            5922.85,
+            5810.67,
+            5857.52,
+            5789.8,
+            5902.51
+          ]
+        },
+        "rel_sdpa_cuda_mask": {
+          "prep_event_us_med": 11.61,
+          "prep_host_us_med": 16.46,
+          "exec_36l_event_us_med": 10358.78,
+          "exec_36l_host_us_med": 10292.64,
+          "total_36l_event_us_med": 10246.02,
+          "total_36l_host_us_med": 10280.61,
+          "total_36l_host_5sess_minmax": [
+            10211.71,
+            10501.2
+          ],
+          "reconcile_exec_host_minus_event_us": -66.14,
+          "reconcile_total_host_minus_sum_host_us": -28.49,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": -94.63,
+          "reconcile_total_event_minus_sum_event_us": -124.37,
+          "reconcile_median_of_sum_host_us": 10308.96,
+          "ratio_vs_bitmap_gmean": 5.9778,
+          "ratio_vs_gw_gmean": 5.4976,
+          "ratio_vs_fmn_gpu_gmean": 3.6964,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            3.6412,
+            3.74
+          ],
+          "ratio_vs_sdpa_gmean": 1.0,
+          "per_session_total_host_us": [
+            10211.71,
+            10243.57,
+            10501.2,
+            10450.01,
+            10280.61
+          ]
+        }
+      }
+    },
+    "B4_N32_het": {
+      "B": 4,
+      "N": 32,
+      "real_ns": [
+        32,
+        32,
+        30,
+        26
+      ],
+      "winner_total_36l_host": "ours_dfs_fused_v3",
+      "winner_exec_36l_event": "ours_dfs_fused_v3",
+      "winner_qattn_oracle_host": "ours_dfs_fused_v3",
+      "fmn_gpu_beats_qattn_members_host": [],
+      "diag_fm_parents_only_us": {
+        "fm2_parents_event_us_med": 6.28,
+        "fm2_parents_host_us_med": 12.47,
+        "fm1_parents_event_us_med": 5.95,
+        "fm1_parents_host_us_med": 12.02
+      },
+      "backends": {
+        "ours_orig_qattn_fused_v3": {
+          "prep_event_us_med": 32.36,
+          "prep_host_us_med": 36.82,
+          "exec_36l_event_us_med": 1639.78,
+          "exec_36l_host_us_med": 1687.9,
+          "total_36l_event_us_med": 1708.03,
+          "total_36l_host_us_med": 1740.78,
+          "total_36l_host_5sess_minmax": [
+            1723.85,
+            1745.6
+          ],
+          "reconcile_exec_host_minus_event_us": 48.12,
+          "reconcile_total_host_minus_sum_host_us": 16.06,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 64.18,
+          "reconcile_total_event_minus_sum_event_us": 35.89,
+          "reconcile_median_of_sum_host_us": 1724.72,
+          "ratio_vs_bitmap_gmean": 1.0,
+          "ratio_vs_gw_gmean": 1.0176,
+          "ratio_vs_fmn_gpu_gmean": 0.7354,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            0.725,
+            0.7406
+          ],
+          "ratio_vs_sdpa_gmean": 0.0902,
+          "per_session_total_host_us": [
+            1737.11,
+            1745.6,
+            1723.85,
+            1741.45,
+            1740.78
+          ]
+        },
+        "ours_gw_fused_v3": {
+          "prep_event_us_med": 0.0,
+          "prep_host_us_med": 0.0,
+          "exec_36l_event_us_med": 1676.44,
+          "exec_36l_host_us_med": 1719.5,
+          "total_36l_event_us_med": 1678.68,
+          "total_36l_host_us_med": 1719.99,
+          "total_36l_host_5sess_minmax": [
+            1649.56,
+            1726.85
+          ],
+          "reconcile_exec_host_minus_event_us": 43.06,
+          "reconcile_total_host_minus_sum_host_us": 0.49,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 43.55,
+          "reconcile_total_event_minus_sum_event_us": 2.24,
+          "reconcile_median_of_sum_host_us": 1719.5,
+          "ratio_vs_bitmap_gmean": 0.9827,
+          "ratio_vs_gw_gmean": 1.0,
+          "ratio_vs_fmn_gpu_gmean": 0.7227,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            0.6885,
+            0.7415
+          ],
+          "ratio_vs_sdpa_gmean": 0.0887,
+          "per_session_total_host_us": [
+            1649.56,
+            1726.85,
+            1726.01,
+            1717.46,
+            1719.99
+          ]
+        },
+        "ours_dfs_fused_v3": {
+          "prep_event_us_med": 12.36,
+          "prep_host_us_med": 16.91,
+          "exec_36l_event_us_med": 1591.71,
+          "exec_36l_host_us_med": 1655.92,
+          "total_36l_event_us_med": 1646.38,
+          "total_36l_host_us_med": 1693.24,
+          "total_36l_host_5sess_minmax": [
+            1663.21,
+            1709.22
+          ],
+          "reconcile_exec_host_minus_event_us": 64.21,
+          "reconcile_total_host_minus_sum_host_us": 20.41,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 84.62,
+          "reconcile_total_event_minus_sum_event_us": 42.31,
+          "reconcile_median_of_sum_host_us": 1672.83,
+          "ratio_vs_bitmap_gmean": 0.9728,
+          "ratio_vs_gw_gmean": 0.9899,
+          "ratio_vs_fmn_gpu_gmean": 0.7154,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            0.7067,
+            0.7343
+          ],
+          "ratio_vs_sdpa_gmean": 0.0878,
+          "per_session_total_host_us": [
+            1693.24,
+            1706.02,
+            1709.22,
+            1680.78,
+            1663.21
+          ]
+        },
+        "flashmask_fa2_native_gpu_prep": {
+          "prep_event_us_med": 6.16,
+          "prep_host_us_med": 11.12,
+          "exec_36l_event_us_med": 2317.26,
+          "exec_36l_host_us_med": 2348.47,
+          "total_36l_event_us_med": 2322.63,
+          "total_36l_host_us_med": 2365.92,
+          "total_36l_host_5sess_minmax": [
+            2327.67,
+            2396.01
+          ],
+          "reconcile_exec_host_minus_event_us": 31.21,
+          "reconcile_total_host_minus_sum_host_us": 6.33,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 37.54,
+          "reconcile_total_event_minus_sum_event_us": -0.79,
+          "reconcile_median_of_sum_host_us": 2359.59,
+          "ratio_vs_bitmap_gmean": 1.3597,
+          "ratio_vs_gw_gmean": 1.3836,
+          "ratio_vs_fmn_gpu_gmean": 1.0,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            1.0,
+            1.0
+          ],
+          "ratio_vs_sdpa_gmean": 0.1227,
+          "per_session_total_host_us": [
+            2396.01,
+            2372.81,
+            2327.67,
+            2365.92,
+            2352.31
+          ]
+        },
+        "flashmask_fa2_native_cpu_prep": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 175.06,
+          "exec_36l_event_us_med": 2303.59,
+          "exec_36l_host_us_med": 2333.66,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 2566.41,
+          "total_36l_host_5sess_minmax": [
+            2478.14,
+            2575.77
+          ],
+          "reconcile_exec_host_minus_event_us": 30.07,
+          "reconcile_total_host_minus_sum_host_us": 57.69,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 87.76,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 2510.93,
+          "ratio_vs_bitmap_gmean": 1.4641,
+          "ratio_vs_gw_gmean": 1.4899,
+          "ratio_vs_fmn_gpu_gmean": 1.0768,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            1.0444,
+            1.1036
+          ],
+          "ratio_vs_sdpa_gmean": 0.1321,
+          "per_session_total_host_us": [
+            2575.77,
+            2478.14,
+            2568.84,
+            2566.41,
+            2533.58
+          ]
+        },
+        "flashmask_fa2_split_gpu_prep": {
+          "prep_event_us_med": 5.89,
+          "prep_host_us_med": 10.94,
+          "exec_36l_event_us_med": 5922.3,
+          "exec_36l_host_us_med": 5954.98,
+          "total_36l_event_us_med": 6001.33,
+          "total_36l_host_us_med": 6029.44,
+          "total_36l_host_5sess_minmax": [
+            5824.47,
+            6062.56
+          ],
+          "reconcile_exec_host_minus_event_us": 32.68,
+          "reconcile_total_host_minus_sum_host_us": 63.52,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 96.2,
+          "reconcile_total_event_minus_sum_event_us": 73.14,
+          "reconcile_median_of_sum_host_us": 5965.88,
+          "ratio_vs_bitmap_gmean": 3.4362,
+          "ratio_vs_gw_gmean": 3.4966,
+          "ratio_vs_fmn_gpu_gmean": 2.5271,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.4309,
+            2.6046
+          ],
+          "ratio_vs_sdpa_gmean": 0.3101,
+          "per_session_total_host_us": [
+            5824.47,
+            6037.07,
+            6062.56,
+            6029.44,
+            5905.72
+          ]
+        },
+        "flashmask_fa2_split_cpu_prep": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 154.62,
+          "exec_36l_event_us_med": 5963.28,
+          "exec_36l_host_us_med": 5954.42,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 6396.14,
+          "total_36l_host_5sess_minmax": [
+            6166.11,
+            6512.03
+          ],
+          "reconcile_exec_host_minus_event_us": -8.86,
+          "reconcile_total_host_minus_sum_host_us": 287.1,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 278.24,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 6105.43,
+          "ratio_vs_bitmap_gmean": 3.6639,
+          "ratio_vs_gw_gmean": 3.7283,
+          "ratio_vs_fmn_gpu_gmean": 2.6946,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.5735,
+            2.7906
+          ],
+          "ratio_vs_sdpa_gmean": 0.3306,
+          "per_session_total_host_us": [
+            6166.11,
+            6512.03,
+            6495.57,
+            6271.29,
+            6396.14
+          ]
+        },
+        "rel_spancast_cuda_mask": {
+          "prep_event_us_med": 12.46,
+          "prep_host_us_med": 16.97,
+          "exec_36l_event_us_med": 5500.83,
+          "exec_36l_host_us_med": 5507.07,
+          "total_36l_event_us_med": 5509.62,
+          "total_36l_host_us_med": 5531.45,
+          "total_36l_host_5sess_minmax": [
+            5449.01,
+            5702.33
+          ],
+          "reconcile_exec_host_minus_event_us": 6.24,
+          "reconcile_total_host_minus_sum_host_us": 7.41,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 13.65,
+          "reconcile_total_event_minus_sum_event_us": -3.67,
+          "reconcile_median_of_sum_host_us": 5523.88,
+          "ratio_vs_bitmap_gmean": 3.1958,
+          "ratio_vs_gw_gmean": 3.2519,
+          "ratio_vs_fmn_gpu_gmean": 2.3503,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.3031,
+            2.4241
+          ],
+          "ratio_vs_sdpa_gmean": 0.2884,
+          "per_session_total_host_us": [
+            5602.02,
+            5485.79,
+            5531.45,
+            5449.01,
+            5702.33
+          ]
+        },
+        "fasttree_split": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 1694.12,
+          "exec_36l_event_us_med": 4068.35,
+          "exec_36l_host_us_med": 4083.49,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 6011.12,
+          "total_36l_host_5sess_minmax": [
+            5960.83,
+            7923.17
+          ],
+          "reconcile_exec_host_minus_event_us": 15.14,
+          "reconcile_total_host_minus_sum_host_us": 233.51,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 248.65,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 5763.2,
+          "ratio_vs_bitmap_gmean": 3.6465,
+          "ratio_vs_gw_gmean": 3.7106,
+          "ratio_vs_fmn_gpu_gmean": 2.6818,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.5133,
+            3.4039
+          ],
+          "ratio_vs_sdpa_gmean": 0.329,
+          "per_session_total_host_us": [
+            6034.54,
+            5963.66,
+            7923.17,
+            5960.83,
+            6011.12
+          ]
+        },
+        "binflash_split_gqa": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 658.43,
+          "exec_36l_event_us_med": 15369.73,
+          "exec_36l_host_us_med": 15447.21,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 16331.42,
+          "total_36l_host_5sess_minmax": [
+            16077.26,
+            17818.57
+          ],
+          "reconcile_exec_host_minus_event_us": 77.48,
+          "reconcile_total_host_minus_sum_host_us": 225.78,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 303.26,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 16086.78,
+          "ratio_vs_bitmap_gmean": 9.5609,
+          "ratio_vs_gw_gmean": 9.729,
+          "ratio_vs_fmn_gpu_gmean": 7.0315,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            6.7954,
+            7.6551
+          ],
+          "ratio_vs_sdpa_gmean": 0.8627,
+          "per_session_total_host_us": [
+            16331.42,
+            16275.62,
+            17818.57,
+            16077.26,
+            16625.51
+          ]
+        },
+        "rel_sdpa_cuda_mask": {
+          "prep_event_us_med": 11.69,
+          "prep_host_us_med": 16.4,
+          "exec_36l_event_us_med": 19513.86,
+          "exec_36l_host_us_med": 19221.51,
+          "total_36l_event_us_med": 19206.66,
+          "total_36l_host_us_med": 19239.62,
+          "total_36l_host_5sess_minmax": [
+            19199.65,
+            19390.8
+          ],
+          "reconcile_exec_host_minus_event_us": -292.35,
+          "reconcile_total_host_minus_sum_host_us": 1.71,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": -290.64,
+          "reconcile_total_event_minus_sum_event_us": -318.89,
+          "reconcile_median_of_sum_host_us": 19238.09,
+          "ratio_vs_bitmap_gmean": 11.0822,
+          "ratio_vs_gw_gmean": 11.277,
+          "ratio_vs_fmn_gpu_gmean": 8.1504,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            8.0132,
+            8.2538
+          ],
+          "ratio_vs_sdpa_gmean": 1.0,
+          "per_session_total_host_us": [
+            19199.65,
+            19248.28,
+            19212.14,
+            19390.8,
+            19239.62
+          ]
+        }
+      }
+    },
+    "B4_N96_het": {
+      "B": 4,
+      "N": 96,
+      "real_ns": [
+        96,
+        96,
+        93,
+        85
+      ],
+      "winner_total_36l_host": "ours_orig_qattn_fused_v3",
+      "winner_exec_36l_event": "ours_orig_qattn_fused_v3",
+      "winner_qattn_oracle_host": "ours_orig_qattn_fused_v3",
+      "fmn_gpu_beats_qattn_members_host": [
+        "ours_gw_fused_v3",
+        "ours_dfs_fused_v3"
+      ],
+      "diag_fm_parents_only_us": {
+        "fm2_parents_event_us_med": 8.54,
+        "fm2_parents_host_us_med": 16.8,
+        "fm1_parents_event_us_med": 8.52,
+        "fm1_parents_host_us_med": 16.63
+      },
+      "backends": {
+        "ours_orig_qattn_fused_v3": {
+          "prep_event_us_med": 31.04,
+          "prep_host_us_med": 37.12,
+          "exec_36l_event_us_med": 2493.18,
+          "exec_36l_host_us_med": 2535.37,
+          "total_36l_event_us_med": 2510.08,
+          "total_36l_host_us_med": 2586.06,
+          "total_36l_host_5sess_minmax": [
+            2559.45,
+            2601.46
+          ],
+          "reconcile_exec_host_minus_event_us": 42.19,
+          "reconcile_total_host_minus_sum_host_us": 13.57,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 55.76,
+          "reconcile_total_event_minus_sum_event_us": -14.14,
+          "reconcile_median_of_sum_host_us": 2572.11,
+          "ratio_vs_bitmap_gmean": 1.0,
+          "ratio_vs_gw_gmean": 0.797,
+          "ratio_vs_fmn_gpu_gmean": 0.9621,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            0.9354,
+            0.9936
+          ],
+          "ratio_vs_sdpa_gmean": 0.0939,
+          "per_session_total_host_us": [
+            2586.06,
+            2585.72,
+            2601.46,
+            2586.48,
+            2559.45
+          ]
+        },
+        "ours_gw_fused_v3": {
+          "prep_event_us_med": 0.0,
+          "prep_host_us_med": 0.0,
+          "exec_36l_event_us_med": 3218.43,
+          "exec_36l_host_us_med": 3255.68,
+          "total_36l_event_us_med": 3214.59,
+          "total_36l_host_us_med": 3249.14,
+          "total_36l_host_5sess_minmax": [
+            3199.73,
+            3256.6
+          ],
+          "reconcile_exec_host_minus_event_us": 37.25,
+          "reconcile_total_host_minus_sum_host_us": -6.54,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 30.71,
+          "reconcile_total_event_minus_sum_event_us": -3.84,
+          "reconcile_median_of_sum_host_us": 3255.68,
+          "ratio_vs_bitmap_gmean": 1.2546,
+          "ratio_vs_gw_gmean": 1.0,
+          "ratio_vs_fmn_gpu_gmean": 1.2071,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            1.1875,
+            1.2434
+          ],
+          "ratio_vs_sdpa_gmean": 0.1179,
+          "per_session_total_host_us": [
+            3199.73,
+            3248.0,
+            3255.43,
+            3256.6,
+            3249.14
+          ]
+        },
+        "ours_dfs_fused_v3": {
+          "prep_event_us_med": 12.31,
+          "prep_host_us_med": 16.98,
+          "exec_36l_event_us_med": 2777.09,
+          "exec_36l_host_us_med": 2814.74,
+          "total_36l_event_us_med": 2778.34,
+          "total_36l_host_us_med": 2830.36,
+          "total_36l_host_5sess_minmax": [
+            2773.17,
+            2846.42
+          ],
+          "reconcile_exec_host_minus_event_us": 37.65,
+          "reconcile_total_host_minus_sum_host_us": -1.36,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 36.29,
+          "reconcile_total_event_minus_sum_event_us": -11.06,
+          "reconcile_median_of_sum_host_us": 2831.72,
+          "ratio_vs_bitmap_gmean": 1.0921,
+          "ratio_vs_gw_gmean": 0.8705,
+          "ratio_vs_fmn_gpu_gmean": 1.0508,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            1.0135,
+            1.0811
+          ],
+          "ratio_vs_sdpa_gmean": 0.1026,
+          "per_session_total_host_us": [
+            2828.37,
+            2846.42,
+            2830.36,
+            2831.67,
+            2773.17
+          ]
+        },
+        "flashmask_fa2_native_gpu_prep": {
+          "prep_event_us_med": 6.17,
+          "prep_host_us_med": 12.95,
+          "exec_36l_event_us_med": 2680.15,
+          "exec_36l_host_us_med": 2709.11,
+          "total_36l_event_us_med": 2687.23,
+          "total_36l_host_us_med": 2676.5,
+          "total_36l_host_5sess_minmax": [
+            2618.15,
+            2736.16
+          ],
+          "reconcile_exec_host_minus_event_us": 28.96,
+          "reconcile_total_host_minus_sum_host_us": -45.56,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": -16.6,
+          "reconcile_total_event_minus_sum_event_us": 0.91,
+          "reconcile_median_of_sum_host_us": 2722.0,
+          "ratio_vs_bitmap_gmean": 1.0394,
+          "ratio_vs_gw_gmean": 0.8284,
+          "ratio_vs_fmn_gpu_gmean": 1.0,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            1.0,
+            1.0
+          ],
+          "ratio_vs_sdpa_gmean": 0.0976,
+          "per_session_total_host_us": [
+            2675.47,
+            2722.72,
+            2618.15,
+            2676.5,
+            2736.16
+          ]
+        },
+        "flashmask_fa2_native_cpu_prep": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 352.66,
+          "exec_36l_event_us_med": 2629.38,
+          "exec_36l_host_us_med": 2658.54,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 3066.8,
+          "total_36l_host_5sess_minmax": [
+            3032.15,
+            3146.33
+          ],
+          "reconcile_exec_host_minus_event_us": 29.16,
+          "reconcile_total_host_minus_sum_host_us": 55.6,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 84.76,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 3011.2,
+          "ratio_vs_bitmap_gmean": 1.1918,
+          "ratio_vs_gw_gmean": 0.9499,
+          "ratio_vs_fmn_gpu_gmean": 1.1467,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            1.1136,
+            1.184
+          ],
+          "ratio_vs_sdpa_gmean": 0.112,
+          "per_session_total_host_us": [
+            3146.33,
+            3032.15,
+            3099.86,
+            3066.8,
+            3052.82
+          ]
+        },
+        "flashmask_fa2_split_gpu_prep": {
+          "prep_event_us_med": 5.92,
+          "prep_host_us_med": 12.74,
+          "exec_36l_event_us_med": 5940.74,
+          "exec_36l_host_us_med": 5951.14,
+          "total_36l_event_us_med": 5940.74,
+          "total_36l_host_us_med": 5953.79,
+          "total_36l_host_5sess_minmax": [
+            5837.25,
+            6017.03
+          ],
+          "reconcile_exec_host_minus_event_us": 10.4,
+          "reconcile_total_host_minus_sum_host_us": -10.09,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 0.31,
+          "reconcile_total_event_minus_sum_event_us": -5.92,
+          "reconcile_median_of_sum_host_us": 5963.7,
+          "ratio_vs_bitmap_gmean": 2.2989,
+          "ratio_vs_gw_gmean": 1.8323,
+          "ratio_vs_fmn_gpu_gmean": 2.2118,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.15,
+            2.274
+          ],
+          "ratio_vs_sdpa_gmean": 0.216,
+          "per_session_total_host_us": [
+            5837.25,
+            6010.59,
+            5953.79,
+            6017.03,
+            5882.73
+          ]
+        },
+        "flashmask_fa2_split_cpu_prep": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 306.99,
+          "exec_36l_event_us_med": 5903.87,
+          "exec_36l_host_us_med": 5985.04,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 6540.37,
+          "total_36l_host_5sess_minmax": [
+            6400.0,
+            6693.19
+          ],
+          "reconcile_exec_host_minus_event_us": 81.17,
+          "reconcile_total_host_minus_sum_host_us": 248.34,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 329.51,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 6292.72,
+          "ratio_vs_bitmap_gmean": 2.5378,
+          "ratio_vs_gw_gmean": 2.0228,
+          "ratio_vs_fmn_gpu_gmean": 2.4417,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.3885,
+            2.5007
+          ],
+          "ratio_vs_sdpa_gmean": 0.2384,
+          "per_session_total_host_us": [
+            6400.0,
+            6620.79,
+            6540.37,
+            6693.19,
+            6535.24
+          ]
+        },
+        "rel_spancast_cuda_mask": {
+          "prep_event_us_med": 12.56,
+          "prep_host_us_med": 17.37,
+          "exec_36l_event_us_med": 5576.03,
+          "exec_36l_host_us_med": 5553.59,
+          "total_36l_event_us_med": 5626.37,
+          "total_36l_host_us_med": 5574.56,
+          "total_36l_host_5sess_minmax": [
+            5529.69,
+            5685.69
+          ],
+          "reconcile_exec_host_minus_event_us": -22.44,
+          "reconcile_total_host_minus_sum_host_us": 3.6,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": -18.84,
+          "reconcile_total_event_minus_sum_event_us": 37.78,
+          "reconcile_median_of_sum_host_us": 5570.96,
+          "ratio_vs_bitmap_gmean": 2.1636,
+          "ratio_vs_gw_gmean": 1.7245,
+          "ratio_vs_fmn_gpu_gmean": 2.0817,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            2.0438,
+            2.1292
+          ],
+          "ratio_vs_sdpa_gmean": 0.2033,
+          "per_session_total_host_us": [
+            5685.69,
+            5564.82,
+            5574.56,
+            5529.69,
+            5598.08
+          ]
+        },
+        "fasttree_split": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 4923.47,
+          "exec_36l_event_us_med": 4436.57,
+          "exec_36l_host_us_med": 4461.5,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 9553.28,
+          "total_36l_host_5sess_minmax": [
+            9540.39,
+            9622.06
+          ],
+          "reconcile_exec_host_minus_event_us": 24.93,
+          "reconcile_total_host_minus_sum_host_us": 168.31,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 193.24,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 9358.0,
+          "ratio_vs_bitmap_gmean": 3.7061,
+          "ratio_vs_gw_gmean": 2.954,
+          "ratio_vs_fmn_gpu_gmean": 3.5658,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            3.504,
+            3.6489
+          ],
+          "ratio_vs_sdpa_gmean": 0.3482,
+          "per_session_total_host_us": [
+            9613.28,
+            9540.39,
+            9553.28,
+            9550.94,
+            9622.06
+          ]
+        },
+        "binflash_split_gqa": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 856.71,
+          "exec_36l_event_us_med": 15442.96,
+          "exec_36l_host_us_med": 15460.89,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 16478.47,
+          "total_36l_host_5sess_minmax": [
+            16384.69,
+            16747.61
+          ],
+          "reconcile_exec_host_minus_event_us": 17.93,
+          "reconcile_total_host_minus_sum_host_us": 160.87,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 178.8,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 16278.29,
+          "ratio_vs_bitmap_gmean": 6.3943,
+          "ratio_vs_gw_gmean": 5.0966,
+          "ratio_vs_fmn_gpu_gmean": 6.1522,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            6.0522,
+            6.2745
+          ],
+          "ratio_vs_sdpa_gmean": 0.6007,
+          "per_session_total_host_us": [
+            16572.57,
+            16478.47,
+            16427.59,
+            16384.69,
+            16747.61
+          ]
+        },
+        "rel_sdpa_cuda_mask": {
+          "prep_event_us_med": 11.63,
+          "prep_host_us_med": 16.38,
+          "exec_36l_event_us_med": 27534.34,
+          "exec_36l_host_us_med": 27524.71,
+          "total_36l_event_us_med": 27526.14,
+          "total_36l_host_us_med": 27560.46,
+          "total_36l_host_5sess_minmax": [
+            27300.37,
+            27616.13
+          ],
+          "reconcile_exec_host_minus_event_us": -9.63,
+          "reconcile_total_host_minus_sum_host_us": 19.37,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 9.74,
+          "reconcile_total_event_minus_sum_event_us": -19.83,
+          "reconcile_median_of_sum_host_us": 27541.25,
+          "ratio_vs_bitmap_gmean": 10.6445,
+          "ratio_vs_gw_gmean": 8.4842,
+          "ratio_vs_fmn_gpu_gmean": 10.2415,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            10.0734,
+            10.5469
+          ],
+          "ratio_vs_sdpa_gmean": 1.0,
+          "per_session_total_host_us": [
+            27300.37,
+            27426.98,
+            27613.42,
+            27560.46,
+            27616.13
+          ]
+        }
+      }
+    },
+    "B4_N192_het": {
+      "B": 4,
+      "N": 192,
+      "real_ns": [
+        192,
+        180,
+        175,
+        173
+      ],
+      "winner_total_36l_host": "flashmask_fa2_native_gpu_prep",
+      "winner_exec_36l_event": "flashmask_fa2_native_cpu_prep",
+      "winner_qattn_oracle_host": "ours_orig_qattn_fused_v3",
+      "fmn_gpu_beats_qattn_members_host": [
+        "ours_gw_fused_v3",
+        "ours_dfs_fused_v3",
+        "ours_orig_qattn_fused_v3"
+      ],
+      "diag_fm_parents_only_us": {
+        "fm2_parents_event_us_med": 15.36,
+        "fm2_parents_host_us_med": 23.58,
+        "fm1_parents_event_us_med": 15.29,
+        "fm1_parents_host_us_med": 23.45
+      },
+      "backends": {
+        "ours_orig_qattn_fused_v3": {
+          "prep_event_us_med": 31.55,
+          "prep_host_us_med": 38.03,
+          "exec_36l_event_us_med": 4570.92,
+          "exec_36l_host_us_med": 4660.96,
+          "total_36l_event_us_med": 4643.79,
+          "total_36l_host_us_med": 4636.12,
+          "total_36l_host_5sess_minmax": [
+            4612.6,
+            4711.24
+          ],
+          "reconcile_exec_host_minus_event_us": 90.04,
+          "reconcile_total_host_minus_sum_host_us": -62.87,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 27.17,
+          "reconcile_total_event_minus_sum_event_us": 41.32,
+          "reconcile_median_of_sum_host_us": 4698.99,
+          "ratio_vs_bitmap_gmean": 1.0,
+          "ratio_vs_gw_gmean": 0.7589,
+          "ratio_vs_fmn_gpu_gmean": 1.0441,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            1.0368,
+            1.0617
+          ],
+          "ratio_vs_sdpa_gmean": 0.0725,
+          "per_session_total_host_us": [
+            4612.6,
+            4636.12,
+            4711.24,
+            4618.17,
+            4637.52
+          ]
+        },
+        "ours_gw_fused_v3": {
+          "prep_event_us_med": 0.0,
+          "prep_host_us_med": 0.0,
+          "exec_36l_event_us_med": 6302.72,
+          "exec_36l_host_us_med": 6329.51,
+          "total_36l_event_us_med": 6138.32,
+          "total_36l_host_us_med": 6121.53,
+          "total_36l_host_5sess_minmax": [
+            6096.61,
+            6145.49
+          ],
+          "reconcile_exec_host_minus_event_us": 26.79,
+          "reconcile_total_host_minus_sum_host_us": -207.98,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": -181.19,
+          "reconcile_total_event_minus_sum_event_us": -164.4,
+          "reconcile_median_of_sum_host_us": 6329.51,
+          "ratio_vs_bitmap_gmean": 1.3177,
+          "ratio_vs_gw_gmean": 1.0,
+          "ratio_vs_fmn_gpu_gmean": 1.3758,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            1.3721,
+            1.385
+          ],
+          "ratio_vs_sdpa_gmean": 0.0956,
+          "per_session_total_host_us": [
+            6096.61,
+            6103.86,
+            6145.49,
+            6122.28,
+            6121.53
+          ]
+        },
+        "ours_dfs_fused_v3": {
+          "prep_event_us_med": 12.3,
+          "prep_host_us_med": 17.05,
+          "exec_36l_event_us_med": 5124.1,
+          "exec_36l_host_us_med": 5212.42,
+          "total_36l_event_us_med": 5197.65,
+          "total_36l_host_us_med": 5125.23,
+          "total_36l_host_5sess_minmax": [
+            5118.03,
+            5319.06
+          ],
+          "reconcile_exec_host_minus_event_us": 88.32,
+          "reconcile_total_host_minus_sum_host_us": -104.24,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": -15.92,
+          "reconcile_total_event_minus_sum_event_us": 61.25,
+          "reconcile_median_of_sum_host_us": 5229.29,
+          "ratio_vs_bitmap_gmean": 1.1193,
+          "ratio_vs_gw_gmean": 0.8494,
+          "ratio_vs_fmn_gpu_gmean": 1.1686,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            1.1499,
+            1.1942
+          ],
+          "ratio_vs_sdpa_gmean": 0.0812,
+          "per_session_total_host_us": [
+            5118.03,
+            5303.29,
+            5125.23,
+            5319.06,
+            5122.29
+          ]
+        },
+        "flashmask_fa2_native_gpu_prep": {
+          "prep_event_us_med": 7.83,
+          "prep_host_us_med": 16.26,
+          "exec_36l_event_us_med": 4404.91,
+          "exec_36l_host_us_med": 4435.97,
+          "total_36l_event_us_med": 4422.36,
+          "total_36l_host_us_med": 4445.29,
+          "total_36l_host_5sess_minmax": [
+            4437.26,
+            4454.68
+          ],
+          "reconcile_exec_host_minus_event_us": 31.06,
+          "reconcile_total_host_minus_sum_host_us": -6.94,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 24.12,
+          "reconcile_total_event_minus_sum_event_us": 9.62,
+          "reconcile_median_of_sum_host_us": 4451.71,
+          "ratio_vs_bitmap_gmean": 0.9578,
+          "ratio_vs_gw_gmean": 0.7269,
+          "ratio_vs_fmn_gpu_gmean": 1.0,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            1.0,
+            1.0
+          ],
+          "ratio_vs_sdpa_gmean": 0.0695,
+          "per_session_total_host_us": [
+            4443.4,
+            4445.29,
+            4437.26,
+            4454.26,
+            4454.68
+          ]
+        },
+        "flashmask_fa2_native_cpu_prep": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 603.8,
+          "exec_36l_event_us_med": 4397.4,
+          "exec_36l_host_us_med": 4451.75,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 5125.19,
+          "total_36l_host_5sess_minmax": [
+            5113.79,
+            5208.2
+          ],
+          "reconcile_exec_host_minus_event_us": 54.35,
+          "reconcile_total_host_minus_sum_host_us": 69.64,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 123.99,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 5051.55,
+          "ratio_vs_bitmap_gmean": 1.1081,
+          "ratio_vs_gw_gmean": 0.841,
+          "ratio_vs_fmn_gpu_gmean": 1.157,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            1.1506,
+            1.1716
+          ],
+          "ratio_vs_sdpa_gmean": 0.0804,
+          "per_session_total_host_us": [
+            5113.79,
+            5208.2,
+            5118.35,
+            5125.19,
+            5160.68
+          ]
+        },
+        "flashmask_fa2_split_gpu_prep": {
+          "prep_event_us_med": 7.54,
+          "prep_host_us_med": 15.94,
+          "exec_36l_event_us_med": 6572.94,
+          "exec_36l_host_us_med": 6600.91,
+          "total_36l_event_us_med": 6575.95,
+          "total_36l_host_us_med": 6581.5,
+          "total_36l_host_5sess_minmax": [
+            6508.75,
+            6632.28
+          ],
+          "reconcile_exec_host_minus_event_us": 27.97,
+          "reconcile_total_host_minus_sum_host_us": -35.35,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": -7.38,
+          "reconcile_total_event_minus_sum_event_us": -4.53,
+          "reconcile_median_of_sum_host_us": 6616.68,
+          "ratio_vs_bitmap_gmean": 1.4159,
+          "ratio_vs_gw_gmean": 1.0746,
+          "ratio_vs_fmn_gpu_gmean": 1.4783,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            1.4648,
+            1.489
+          ],
+          "ratio_vs_sdpa_gmean": 0.1027,
+          "per_session_total_host_us": [
+            6508.75,
+            6581.5,
+            6552.1,
+            6632.28,
+            6596.67
+          ]
+        },
+        "flashmask_fa2_split_cpu_prep": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 523.28,
+          "exec_36l_event_us_med": 6558.0,
+          "exec_36l_host_us_med": 6596.75,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 7235.2,
+          "total_36l_host_5sess_minmax": [
+            7164.3,
+            7438.73
+          ],
+          "reconcile_exec_host_minus_event_us": 38.75,
+          "reconcile_total_host_minus_sum_host_us": 115.17,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 153.92,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 7118.04,
+          "ratio_vs_bitmap_gmean": 1.5667,
+          "ratio_vs_gw_gmean": 1.189,
+          "ratio_vs_fmn_gpu_gmean": 1.6358,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            1.6146,
+            1.6741
+          ],
+          "ratio_vs_sdpa_gmean": 0.1136,
+          "per_session_total_host_us": [
+            7438.73,
+            7302.61,
+            7164.3,
+            7235.2,
+            7233.8
+          ]
+        },
+        "rel_spancast_cuda_mask": {
+          "prep_event_us_med": 12.72,
+          "prep_host_us_med": 17.56,
+          "exec_36l_event_us_med": 7871.38,
+          "exec_36l_host_us_med": 7905.81,
+          "total_36l_event_us_med": 7904.13,
+          "total_36l_host_us_med": 7919.33,
+          "total_36l_host_5sess_minmax": [
+            7894.56,
+            7945.73
+          ],
+          "reconcile_exec_host_minus_event_us": 34.43,
+          "reconcile_total_host_minus_sum_host_us": -4.04,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 30.39,
+          "reconcile_total_event_minus_sum_event_us": 20.03,
+          "reconcile_median_of_sum_host_us": 7923.32,
+          "ratio_vs_bitmap_gmean": 1.706,
+          "ratio_vs_gw_gmean": 1.2947,
+          "ratio_vs_fmn_gpu_gmean": 1.7812,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            1.7767,
+            1.7837
+          ],
+          "ratio_vs_sdpa_gmean": 0.1238,
+          "per_session_total_host_us": [
+            7894.56,
+            7919.33,
+            7913.81,
+            7932.03,
+            7945.73
+          ]
+        },
+        "fasttree_split": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 9846.61,
+          "exec_36l_event_us_med": 8393.73,
+          "exec_36l_host_us_med": 8452.89,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 18441.03,
+          "total_36l_host_5sess_minmax": [
+            18418.33,
+            18691.31
+          ],
+          "reconcile_exec_host_minus_event_us": 59.16,
+          "reconcile_total_host_minus_sum_host_us": 141.53,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": 200.69,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 18299.5,
+          "ratio_vs_bitmap_gmean": 3.9824,
+          "ratio_vs_gw_gmean": 3.0223,
+          "ratio_vs_fmn_gpu_gmean": 4.158,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            4.1401,
+            4.1959
+          ],
+          "ratio_vs_sdpa_gmean": 0.2889,
+          "per_session_total_host_us": [
+            18481.33,
+            18421.47,
+            18418.33,
+            18441.03,
+            18691.31
+          ]
+        },
+        "binflash_split_gqa": {
+          "prep_event_us_med": null,
+          "prep_host_us_med": 1291.33,
+          "exec_36l_event_us_med": 15537.04,
+          "exec_36l_host_us_med": 15464.39,
+          "total_36l_event_us_med": null,
+          "total_36l_host_us_med": 16768.81,
+          "total_36l_host_5sess_minmax": [
+            16438.88,
+            17320.71
+          ],
+          "reconcile_exec_host_minus_event_us": -72.65,
+          "reconcile_total_host_minus_sum_host_us": 13.09,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": -59.56,
+          "reconcile_total_event_minus_sum_event_us": null,
+          "reconcile_median_of_sum_host_us": 16798.28,
+          "ratio_vs_bitmap_gmean": 3.6234,
+          "ratio_vs_gw_gmean": 2.7498,
+          "ratio_vs_fmn_gpu_gmean": 3.7831,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            3.698,
+            3.8882
+          ],
+          "ratio_vs_sdpa_gmean": 0.2628,
+          "per_session_total_host_us": [
+            16666.23,
+            16438.88,
+            16934.97,
+            16768.81,
+            17320.71
+          ]
+        },
+        "rel_sdpa_cuda_mask": {
+          "prep_event_us_med": 11.95,
+          "prep_host_us_med": 17.6,
+          "exec_36l_event_us_med": 63964.66,
+          "exec_36l_host_us_med": 63912.19,
+          "total_36l_event_us_med": 63935.02,
+          "total_36l_host_us_med": 63953.38,
+          "total_36l_host_5sess_minmax": [
+            63763.3,
+            64263.15
+          ],
+          "reconcile_exec_host_minus_event_us": -52.47,
+          "reconcile_total_host_minus_sum_host_us": 23.59,
+          "reconcile_total_host_minus_prep_host_plus_exec_event_us": -28.88,
+          "reconcile_total_event_minus_sum_event_us": -41.59,
+          "reconcile_median_of_sum_host_us": 63929.6,
+          "ratio_vs_bitmap_gmean": 13.7856,
+          "ratio_vs_gw_gmean": 10.4621,
+          "ratio_vs_fmn_gpu_gmean": 14.3933,
+          "ratio_vs_fmn_gpu_5sess_minmax": [
+            14.3151,
+            14.4626
+          ],
+          "ratio_vs_sdpa_gmean": 1.0,
+          "per_session_total_host_us": [
+            64263.15,
+            63953.38,
+            63919.13,
+            63763.3,
+            64135.13
+          ]
+        }
+      }
+    }
+  },
+  "fixed_vs_oracle_p512_12configs": {
+    "ours_gw_fused_v3": {
+      "is_oracle_upper_bound": false,
+      "overall_wins_of_12": 4,
+      "wins_vs_fmn_gpu_of_12": 10,
+      "wins_5of5_sessions_vs_fmn_gpu_of_12": 10,
+      "speedup_vs_fmn_gpu_gmean": 1.3111,
+      "speedup_vs_fmn_gpu_minmax": [
+        0.7262,
+        1.5671
+      ],
+      "speedup_vs_fmn_cpu_gmean": 1.4253,
+      "speedup_vs_fmn_cpu_minmax": [
+        0.8372,
+        1.6781
+      ],
+      "speedup_vs_sdpa_gmean": 5.2838,
+      "speedup_vs_sdpa_minmax": [
+        3.465,
+        11.1859
+      ]
+    },
+    "ours_dfs_fused_v3": {
+      "is_oracle_upper_bound": false,
+      "overall_wins_of_12": 6,
+      "wins_vs_fmn_gpu_of_12": 10,
+      "wins_5of5_sessions_vs_fmn_gpu_of_12": 9,
+      "speedup_vs_fmn_gpu_gmean": 1.3665,
+      "speedup_vs_fmn_gpu_minmax": [
+        0.8673,
+        1.654
+      ],
+      "speedup_vs_fmn_cpu_gmean": 1.4855,
+      "speedup_vs_fmn_cpu_minmax": [
+        1.0,
+        1.8041
+      ],
+      "speedup_vs_sdpa_gmean": 5.507,
+      "speedup_vs_sdpa_minmax": [
+        3.3174,
+        12.4781
+      ]
+    },
+    "ours_orig_qattn_fused_v3": {
+      "is_oracle_upper_bound": false,
+      "overall_wins_of_12": 1,
+      "wins_vs_fmn_gpu_of_12": 11,
+      "wins_5of5_sessions_vs_fmn_gpu_of_12": 10,
+      "speedup_vs_fmn_gpu_gmean": 1.3622,
+      "speedup_vs_fmn_gpu_minmax": [
+        0.9588,
+        1.6231
+      ],
+      "speedup_vs_fmn_cpu_gmean": 1.4809,
+      "speedup_vs_fmn_cpu_minmax": [
+        1.1055,
+        1.7767
+      ],
+      "speedup_vs_sdpa_gmean": 5.4899,
+      "speedup_vs_sdpa_minmax": [
+        3.1958,
+        13.7946
+      ]
+    },
+    "qattn_family_oracle": {
+      "is_oracle_upper_bound": true,
+      "overall_wins_of_12": 11,
+      "wins_vs_fmn_gpu_of_12": 11,
+      "wins_5of5_sessions_vs_fmn_gpu_of_12": 11,
+      "speedup_vs_fmn_gpu_gmean": 1.4126,
+      "speedup_vs_fmn_gpu_minmax": [
+        0.9588,
+        1.654
+      ],
+      "speedup_vs_fmn_cpu_gmean": 1.5357,
+      "speedup_vs_fmn_cpu_minmax": [
+        1.1055,
+        1.8041
+      ],
+      "speedup_vs_sdpa_gmean": 5.6931,
+      "speedup_vs_sdpa_minmax": [
+        3.465,
+        13.7946
+      ]
+    },
+    "flashmask_fa2_native_gpu_prep": {
+      "is_oracle_upper_bound": false,
+      "overall_wins_of_12": 1,
+      "wins_vs_fmn_gpu_of_12": 0,
+      "wins_5of5_sessions_vs_fmn_gpu_of_12": 0,
+      "speedup_vs_fmn_gpu_gmean": 1.0,
+      "speedup_vs_fmn_gpu_minmax": [
+        1.0,
+        1.0
+      ],
+      "speedup_vs_fmn_cpu_gmean": 1.0871,
+      "speedup_vs_fmn_cpu_minmax": [
+        1.0582,
+        1.1529
+      ],
+      "speedup_vs_sdpa_gmean": 4.0301,
+      "speedup_vs_sdpa_minmax": [
+        2.458,
+        14.3868
+      ]
+    },
+    "flashmask_fa2_native_cpu_prep": {
+      "is_oracle_upper_bound": false,
+      "overall_wins_of_12": 0,
+      "wins_vs_fmn_gpu_of_12": 0,
+      "wins_5of5_sessions_vs_fmn_gpu_of_12": 0,
+      "speedup_vs_fmn_gpu_gmean": 0.9199,
+      "speedup_vs_fmn_gpu_minmax": [
+        0.8673,
+        0.945
+      ],
+      "speedup_vs_fmn_cpu_gmean": 1.0,
+      "speedup_vs_fmn_cpu_minmax": [
+        1.0,
+        1.0
+      ],
+      "speedup_vs_sdpa_gmean": 3.7071,
+      "speedup_vs_sdpa_minmax": [
+        2.3215,
+        12.4782
+      ]
+    },
+    "rel_spancast_cuda_mask": {
+      "is_oracle_upper_bound": false,
+      "overall_wins_of_12": 0,
+      "wins_vs_fmn_gpu_of_12": 0,
+      "wins_5of5_sessions_vs_fmn_gpu_of_12": 0,
+      "speedup_vs_fmn_gpu_gmean": 0.5093,
+      "speedup_vs_fmn_gpu_minmax": [
+        0.4277,
+        0.5765
+      ],
+      "speedup_vs_fmn_cpu_gmean": 0.5536,
+      "speedup_vs_fmn_cpu_minmax": [
+        0.464,
+        0.6472
+      ],
+      "speedup_vs_sdpa_gmean": 2.0524,
+      "speedup_vs_sdpa_minmax": [
+        1.1453,
+        8.0756
+      ]
+    },
+    "rel_sdpa_cuda_mask": {
+      "is_oracle_upper_bound": false,
+      "overall_wins_of_12": 0,
+      "wins_vs_fmn_gpu_of_12": 0,
+      "wins_5of5_sessions_vs_fmn_gpu_of_12": 0,
+      "speedup_vs_fmn_gpu_gmean": 0.2481,
+      "speedup_vs_fmn_gpu_minmax": [
+        0.0695,
+        0.4068
+      ],
+      "speedup_vs_fmn_cpu_gmean": 0.2698,
+      "speedup_vs_fmn_cpu_minmax": [
+        0.0801,
+        0.4308
+      ],
+      "speedup_vs_sdpa_gmean": 1.0,
+      "speedup_vs_sdpa_minmax": [
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "smollm3_full_model_verification": {
+    "ours_orig_qattn_fused_v3": {
+      "prep_event_ms_mean": 0.0336,
+      "prep_host_ms_mean": 0.0416,
+      "verify_event_ms_mean": 26.1907,
+      "verify_host_ms_mean": 26.1849,
+      "total_step_event_ms_mean": 26.2801,
+      "total_step_host_ms_mean": 26.2623,
+      "total_step_host_5sess_means": [
+        26.2403,
+        26.2886,
+        26.2388,
+        26.2718,
+        26.2718
+      ],
+      "total_step_host_5sess_minmax": [
+        26.2388,
+        26.2886
+      ],
+      "attn_36L_event_ms_mean": 0.5534,
+      "ratio_bk_over_bitmap_total_twoway": {
+        "gmean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "ratio_bk_over_fmn_gpu_total_twoway": {
+        "gmean": 0.9574,
+        "ci95": [
+          0.9563,
+          0.9583
+        ]
+      },
+      "speedup_sdpa_over_bk_total_twoway": {
+        "gmean": 1.1362,
+        "ci95": [
+          1.1331,
+          1.1395
+        ]
+      },
+      "ratio_bk_over_bitmap_verify_event_twoway": {
+        "gmean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "ratio_bk_over_bitmap_attn_event_twoway": {
+        "gmean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "reconcile_verify_host_minus_event_ms": -0.0058,
+      "reconcile_total_host_minus_sum_host_ms": 0.0358,
+      "reconcile_total_host_minus_prep_host_plus_verify_event_ms": 0.03,
+      "argmax_agree_n": 2631,
+      "argmax_total_nodes": 2701,
+      "argmax_agree_pct": 97.41,
+      "max_logit_diff_med": 0.9688,
+      "max_logit_diff_max": 2.125
+    },
+    "ours_gw_fused_v3": {
+      "prep_event_ms_mean": 0.0,
+      "prep_host_ms_mean": 0.0,
+      "verify_event_ms_mean": 26.5336,
+      "verify_host_ms_mean": 26.5228,
+      "total_step_event_ms_mean": 26.5275,
+      "total_step_host_ms_mean": 26.5153,
+      "total_step_host_5sess_means": [
+        26.4867,
+        26.5261,
+        26.5032,
+        26.5332,
+        26.5275
+      ],
+      "total_step_host_5sess_minmax": [
+        26.4867,
+        26.5332
+      ],
+      "attn_36L_event_ms_mean": 0.8952,
+      "ratio_bk_over_bitmap_total_twoway": {
+        "gmean": 1.0096,
+        "ci95": [
+          1.0078,
+          1.0116
+        ]
+      },
+      "ratio_bk_over_fmn_gpu_total_twoway": {
+        "gmean": 0.9666,
+        "ci95": [
+          0.9648,
+          0.9685
+        ]
+      },
+      "speedup_sdpa_over_bk_total_twoway": {
+        "gmean": 1.1254,
+        "ci95": [
+          1.1224,
+          1.1284
+        ]
+      },
+      "ratio_bk_over_bitmap_verify_event_twoway": {
+        "gmean": 1.0131,
+        "ci95": [
+          1.011,
+          1.0153
+        ]
+      },
+      "ratio_bk_over_bitmap_attn_event_twoway": {
+        "gmean": 1.601,
+        "ci95": [
+          1.521,
+          1.6879
+        ]
+      },
+      "reconcile_verify_host_minus_event_ms": -0.0108,
+      "reconcile_total_host_minus_sum_host_ms": -0.0075,
+      "reconcile_total_host_minus_prep_host_plus_verify_event_ms": -0.0183,
+      "argmax_agree_n": 2629,
+      "argmax_total_nodes": 2701,
+      "argmax_agree_pct": 97.33,
+      "max_logit_diff_med": 0.9531,
+      "max_logit_diff_max": 1.75
+    },
+    "ours_dfs_fused_v3": {
+      "prep_event_ms_mean": 0.0139,
+      "prep_host_ms_mean": 0.0208,
+      "verify_event_ms_mean": 26.4489,
+      "verify_host_ms_mean": 26.4307,
+      "total_step_event_ms_mean": 26.4936,
+      "total_step_host_ms_mean": 26.4751,
+      "total_step_host_5sess_means": [
+        26.446,
+        26.4923,
+        26.472,
+        26.4684,
+        26.497
+      ],
+      "total_step_host_5sess_minmax": [
+        26.446,
+        26.497
+      ],
+      "attn_36L_event_ms_mean": 0.6605,
+      "ratio_bk_over_bitmap_total_twoway": {
+        "gmean": 1.0081,
+        "ci95": [
+          1.0073,
+          1.0089
+        ]
+      },
+      "ratio_bk_over_fmn_gpu_total_twoway": {
+        "gmean": 0.9651,
+        "ci95": [
+          0.964,
+          0.9659
+        ]
+      },
+      "speedup_sdpa_over_bk_total_twoway": {
+        "gmean": 1.1271,
+        "ci95": [
+          1.1241,
+          1.1302
+        ]
+      },
+      "ratio_bk_over_bitmap_verify_event_twoway": {
+        "gmean": 1.0099,
+        "ci95": [
+          1.0089,
+          1.0109
+        ]
+      },
+      "ratio_bk_over_bitmap_attn_event_twoway": {
+        "gmean": 1.1967,
+        "ci95": [
+          1.1763,
+          1.2123
+        ]
+      },
+      "reconcile_verify_host_minus_event_ms": -0.0182,
+      "reconcile_total_host_minus_sum_host_ms": 0.0236,
+      "reconcile_total_host_minus_prep_host_plus_verify_event_ms": 0.0054,
+      "argmax_agree_n": 2634,
+      "argmax_total_nodes": 2701,
+      "argmax_agree_pct": 97.52,
+      "max_logit_diff_med": 0.9688,
+      "max_logit_diff_max": 1.625
+    },
+    "flashmask_fa2_native_gpu_prep": {
+      "prep_event_ms_mean": 0.0171,
+      "prep_host_ms_mean": 0.0246,
+      "verify_event_ms_mean": 27.3853,
+      "verify_host_ms_mean": 27.3974,
+      "total_step_event_ms_mean": 27.4385,
+      "total_step_host_ms_mean": 27.432,
+      "total_step_host_5sess_means": [
+        27.3905,
+        27.4465,
+        27.4297,
+        27.4609,
+        27.4327
+      ],
+      "total_step_host_5sess_minmax": [
+        27.3905,
+        27.4609
+      ],
+      "attn_36L_event_ms_mean": 1.5691,
+      "ratio_bk_over_bitmap_total_twoway": {
+        "gmean": 1.0445,
+        "ci95": [
+          1.0436,
+          1.0456
+        ]
+      },
+      "ratio_bk_over_fmn_gpu_total_twoway": {
+        "gmean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "speedup_sdpa_over_bk_total_twoway": {
+        "gmean": 1.0878,
+        "ci95": [
+          1.0851,
+          1.0907
+        ]
+      },
+      "ratio_bk_over_bitmap_verify_event_twoway": {
+        "gmean": 1.0456,
+        "ci95": [
+          1.0444,
+          1.047
+        ]
+      },
+      "ratio_bk_over_bitmap_attn_event_twoway": {
+        "gmean": 2.8567,
+        "ci95": [
+          2.7735,
+          2.9376
+        ]
+      },
+      "reconcile_verify_host_minus_event_ms": 0.0121,
+      "reconcile_total_host_minus_sum_host_ms": 0.0101,
+      "reconcile_total_host_minus_prep_host_plus_verify_event_ms": 0.0222,
+      "argmax_agree_n": 2639,
+      "argmax_total_nodes": 2701,
+      "argmax_agree_pct": 97.7,
+      "max_logit_diff_med": 1.0,
+      "max_logit_diff_max": 1.5312
+    },
+    "flashmask_fa2_native_cpu_prep": {
+      "prep_event_ms_mean": null,
+      "prep_host_ms_mean": 0.1664,
+      "verify_event_ms_mean": 27.3898,
+      "verify_host_ms_mean": 27.3762,
+      "total_step_event_ms_mean": null,
+      "total_step_host_ms_mean": 27.6698,
+      "total_step_host_5sess_means": [
+        27.6428,
+        27.6958,
+        27.65,
+        27.6716,
+        27.6889
+      ],
+      "total_step_host_5sess_minmax": [
+        27.6428,
+        27.6958
+      ],
+      "attn_36L_event_ms_mean": 1.5739,
+      "ratio_bk_over_bitmap_total_twoway": {
+        "gmean": 1.0536,
+        "ci95": [
+          1.0528,
+          1.0544
+        ]
+      },
+      "ratio_bk_over_fmn_gpu_total_twoway": {
+        "gmean": 1.0087,
+        "ci95": [
+          1.0078,
+          1.0094
+        ]
+      },
+      "speedup_sdpa_over_bk_total_twoway": {
+        "gmean": 1.0784,
+        "ci95": [
+          1.076,
+          1.0811
+        ]
+      },
+      "ratio_bk_over_bitmap_verify_event_twoway": {
+        "gmean": 1.0458,
+        "ci95": [
+          1.0447,
+          1.0472
+        ]
+      },
+      "ratio_bk_over_bitmap_attn_event_twoway": {
+        "gmean": 2.8646,
+        "ci95": [
+          2.7808,
+          2.9447
+        ]
+      },
+      "reconcile_verify_host_minus_event_ms": -0.0136,
+      "reconcile_total_host_minus_sum_host_ms": 0.1272,
+      "reconcile_total_host_minus_prep_host_plus_verify_event_ms": 0.1136,
+      "argmax_agree_n": 2639,
+      "argmax_total_nodes": 2701,
+      "argmax_agree_pct": 97.7,
+      "max_logit_diff_med": 1.0,
+      "max_logit_diff_max": 1.5312
+    },
+    "flashmask_fa2_split_gpu_prep": {
+      "prep_event_ms_mean": 0.0171,
+      "prep_host_ms_mean": 0.0245,
+      "verify_event_ms_mean": 27.7971,
+      "verify_host_ms_mean": 27.772,
+      "total_step_event_ms_mean": 27.8494,
+      "total_step_host_ms_mean": 27.902,
+      "total_step_host_5sess_means": [
+        27.8189,
+        27.6556,
+        28.4644,
+        27.9046,
+        27.6667
+      ],
+      "total_step_host_5sess_minmax": [
+        27.6556,
+        28.4644
+      ],
+      "attn_36L_event_ms_mean": 1.8759,
+      "ratio_bk_over_bitmap_total_twoway": {
+        "gmean": 1.0611,
+        "ci95": [
+          1.0525,
+          1.0781
+        ]
+      },
+      "ratio_bk_over_fmn_gpu_total_twoway": {
+        "gmean": 1.0159,
+        "ci95": [
+          1.0078,
+          1.0313
+        ]
+      },
+      "speedup_sdpa_over_bk_total_twoway": {
+        "gmean": 1.0708,
+        "ci95": [
+          1.0542,
+          1.08
+        ]
+      },
+      "ratio_bk_over_bitmap_verify_event_twoway": {
+        "gmean": 1.0608,
+        "ci95": [
+          1.0539,
+          1.0704
+        ]
+      },
+      "ratio_bk_over_bitmap_attn_event_twoway": {
+        "gmean": 3.2522,
+        "ci95": [
+          3.0956,
+          3.4938
+        ]
+      },
+      "reconcile_verify_host_minus_event_ms": -0.0251,
+      "reconcile_total_host_minus_sum_host_ms": 0.1055,
+      "reconcile_total_host_minus_prep_host_plus_verify_event_ms": 0.0804,
+      "argmax_agree_n": 2631,
+      "argmax_total_nodes": 2701,
+      "argmax_agree_pct": 97.41,
+      "max_logit_diff_med": 0.9932,
+      "max_logit_diff_max": 1.875
+    },
+    "flashmask_fa2_split_cpu_prep": {
+      "prep_event_ms_mean": null,
+      "prep_host_ms_mean": 0.153,
+      "verify_event_ms_mean": 27.6981,
+      "verify_host_ms_mean": 27.6654,
+      "total_step_event_ms_mean": null,
+      "total_step_host_ms_mean": 27.973,
+      "total_step_host_5sess_means": [
+        27.85,
+        27.8917,
+        28.1087,
+        28.085,
+        27.9295
+      ],
+      "total_step_host_5sess_minmax": [
+        27.85,
+        28.1087
+      ],
+      "attn_36L_event_ms_mean": 2.0234,
+      "ratio_bk_over_bitmap_total_twoway": {
+        "gmean": 1.0649,
+        "ci95": [
+          1.0612,
+          1.0715
+        ]
+      },
+      "ratio_bk_over_fmn_gpu_total_twoway": {
+        "gmean": 1.0195,
+        "ci95": [
+          1.0163,
+          1.0252
+        ]
+      },
+      "speedup_sdpa_over_bk_total_twoway": {
+        "gmean": 1.0669,
+        "ci95": [
+          1.0606,
+          1.0722
+        ]
+      },
+      "ratio_bk_over_bitmap_verify_event_twoway": {
+        "gmean": 1.0573,
+        "ci95": [
+          1.0527,
+          1.065
+        ]
+      },
+      "ratio_bk_over_bitmap_attn_event_twoway": {
+        "gmean": 3.4083,
+        "ci95": [
+          3.1631,
+          3.7487
+        ]
+      },
+      "reconcile_verify_host_minus_event_ms": -0.0327,
+      "reconcile_total_host_minus_sum_host_ms": 0.1546,
+      "reconcile_total_host_minus_prep_host_plus_verify_event_ms": 0.1219,
+      "argmax_agree_n": 2631,
+      "argmax_total_nodes": 2701,
+      "argmax_agree_pct": 97.41,
+      "max_logit_diff_med": 0.9932,
+      "max_logit_diff_max": 1.875
+    },
+    "rel_spancast_cuda_mask": {
+      "prep_event_ms_mean": 0.0141,
+      "prep_host_ms_mean": 0.0208,
+      "verify_event_ms_mean": 26.9597,
+      "verify_host_ms_mean": 26.9622,
+      "total_step_event_ms_mean": 27.0048,
+      "total_step_host_ms_mean": 27.0007,
+      "total_step_host_5sess_means": [
+        26.9757,
+        27.0112,
+        26.9685,
+        27.0469,
+        27.001
+      ],
+      "total_step_host_5sess_minmax": [
+        26.9685,
+        27.0469
+      ],
+      "attn_36L_event_ms_mean": 1.2493,
+      "ratio_bk_over_bitmap_total_twoway": {
+        "gmean": 1.0281,
+        "ci95": [
+          1.0271,
+          1.03
+        ]
+      },
+      "ratio_bk_over_fmn_gpu_total_twoway": {
+        "gmean": 0.9843,
+        "ci95": [
+          0.983,
+          0.9859
+        ]
+      },
+      "speedup_sdpa_over_bk_total_twoway": {
+        "gmean": 1.1052,
+        "ci95": [
+          1.1016,
+          1.1086
+        ]
+      },
+      "ratio_bk_over_bitmap_verify_event_twoway": {
+        "gmean": 1.0294,
+        "ci95": [
+          1.0284,
+          1.0302
+        ]
+      },
+      "ratio_bk_over_bitmap_attn_event_twoway": {
+        "gmean": 2.2758,
+        "ci95": [
+          2.1963,
+          2.3512
+        ]
+      },
+      "reconcile_verify_host_minus_event_ms": 0.0025,
+      "reconcile_total_host_minus_sum_host_ms": 0.0177,
+      "reconcile_total_host_minus_prep_host_plus_verify_event_ms": 0.0202,
+      "argmax_agree_n": 2634,
+      "argmax_total_nodes": 2701,
+      "argmax_agree_pct": 97.52,
+      "max_logit_diff_med": 1.0312,
+      "max_logit_diff_max": 1.875
+    },
+    "fasttree_split": {
+      "prep_event_ms_mean": null,
+      "prep_host_ms_mean": 1.2925,
+      "verify_event_ms_mean": 26.9282,
+      "verify_host_ms_mean": 26.9526,
+      "total_step_event_ms_mean": null,
+      "total_step_host_ms_mean": 28.4012,
+      "total_step_host_5sess_means": [
+        28.3288,
+        28.3558,
+        28.3655,
+        28.3692,
+        28.5866
+      ],
+      "total_step_host_5sess_minmax": [
+        28.3288,
+        28.5866
+      ],
+      "attn_36L_event_ms_mean": 1.1566,
+      "ratio_bk_over_bitmap_total_twoway": {
+        "gmean": 1.0813,
+        "ci95": [
+          1.078,
+          1.0879
+        ]
+      },
+      "ratio_bk_over_fmn_gpu_total_twoway": {
+        "gmean": 1.0352,
+        "ci95": [
+          1.0323,
+          1.0418
+        ]
+      },
+      "speedup_sdpa_over_bk_total_twoway": {
+        "gmean": 1.0508,
+        "ci95": [
+          1.0441,
+          1.0547
+        ]
+      },
+      "ratio_bk_over_bitmap_verify_event_twoway": {
+        "gmean": 1.0282,
+        "ci95": [
+          1.0271,
+          1.0294
+        ]
+      },
+      "ratio_bk_over_bitmap_attn_event_twoway": {
+        "gmean": 2.0268,
+        "ci95": [
+          1.9295,
+          2.1882
+        ]
+      },
+      "reconcile_verify_host_minus_event_ms": 0.0244,
+      "reconcile_total_host_minus_sum_host_ms": 0.1561,
+      "reconcile_total_host_minus_prep_host_plus_verify_event_ms": 0.1805,
+      "argmax_agree_n": 2636,
+      "argmax_total_nodes": 2701,
+      "argmax_agree_pct": 97.59,
+      "max_logit_diff_med": 1.0,
+      "max_logit_diff_max": 3.1562
+    },
+    "binflash_split_gqa": {
+      "prep_event_ms_mean": null,
+      "prep_host_ms_mean": 0.2499,
+      "verify_event_ms_mean": 27.9971,
+      "verify_host_ms_mean": 27.9982,
+      "total_step_event_ms_mean": null,
+      "total_step_host_ms_mean": 28.3299,
+      "total_step_host_5sess_means": [
+        28.304,
+        28.3375,
+        28.3115,
+        28.3662,
+        28.3305
+      ],
+      "total_step_host_5sess_minmax": [
+        28.304,
+        28.3662
+      ],
+      "attn_36L_event_ms_mean": 2.0394,
+      "ratio_bk_over_bitmap_total_twoway": {
+        "gmean": 1.0787,
+        "ci95": [
+          1.0776,
+          1.0801
+        ]
+      },
+      "ratio_bk_over_fmn_gpu_total_twoway": {
+        "gmean": 1.0327,
+        "ci95": [
+          1.0317,
+          1.0339
+        ]
+      },
+      "speedup_sdpa_over_bk_total_twoway": {
+        "gmean": 1.0533,
+        "ci95": [
+          1.0506,
+          1.0562
+        ]
+      },
+      "ratio_bk_over_bitmap_verify_event_twoway": {
+        "gmean": 1.069,
+        "ci95": [
+          1.0679,
+          1.07
+        ]
+      },
+      "ratio_bk_over_bitmap_attn_event_twoway": {
+        "gmean": 3.7176,
+        "ci95": [
+          3.5804,
+          3.8529
+        ]
+      },
+      "reconcile_verify_host_minus_event_ms": 0.0011,
+      "reconcile_total_host_minus_sum_host_ms": 0.0819,
+      "reconcile_total_host_minus_prep_host_plus_verify_event_ms": 0.0829,
+      "argmax_agree_n": 2624,
+      "argmax_total_nodes": 2701,
+      "argmax_agree_pct": 97.15,
+      "max_logit_diff_med": 1.0625,
+      "max_logit_diff_max": 2.125
+    },
+    "rel_sdpa_cuda_mask": {
+      "prep_event_ms_mean": 0.0132,
+      "prep_host_ms_mean": 0.0199,
+      "verify_event_ms_mean": 29.8125,
+      "verify_host_ms_mean": 29.7935,
+      "total_step_event_ms_mean": 29.8418,
+      "total_step_host_ms_mean": 29.8414,
+      "total_step_host_5sess_means": [
+        29.8718,
+        29.8445,
+        29.808,
+        29.8351,
+        29.8477
+      ],
+      "total_step_host_5sess_minmax": [
+        29.808,
+        29.8718
+      ],
+      "attn_36L_event_ms_mean": 3.4822,
+      "ratio_bk_over_bitmap_total_twoway": {
+        "gmean": 1.1362,
+        "ci95": [
+          1.1332,
+          1.1395
+        ]
+      },
+      "ratio_bk_over_fmn_gpu_total_twoway": {
+        "gmean": 1.0878,
+        "ci95": [
+          1.0851,
+          1.0907
+        ]
+      },
+      "speedup_sdpa_over_bk_total_twoway": {
+        "gmean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "ratio_bk_over_bitmap_verify_event_twoway": {
+        "gmean": 1.1382,
+        "ci95": [
+          1.1351,
+          1.1413
+        ]
+      },
+      "ratio_bk_over_bitmap_attn_event_twoway": {
+        "gmean": 6.3416,
+        "ci95": [
+          6.1414,
+          6.536
+        ]
+      },
+      "reconcile_verify_host_minus_event_ms": -0.019,
+      "reconcile_total_host_minus_sum_host_ms": 0.028,
+      "reconcile_total_host_minus_prep_host_plus_verify_event_ms": 0.009,
+      "argmax_agree_n": 2701,
+      "argmax_total_nodes": 2701,
+      "argmax_agree_pct": 100.0,
+      "max_logit_diff_med": 0.0,
+      "max_logit_diff_max": 0.0
+    }
+  }
+}

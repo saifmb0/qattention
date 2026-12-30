@@ -1,0 +1,79 @@
+{
+  "protocol_id": "qattention_r8_cross_arch_validation_v1",
+  "status": "frozen_pre_datacenter",
+  "created_utc": "2026-12-25T11:10:00Z",
+  "title": "QAttention Cross-Architecture Validation Campaign (Ada / H100 / B200)",
+  "architectures": [
+    {"name": "RTX 4000 Ada", "arch": "sm_89", "allocation": "local_workstation"},
+    {"name": "H100 80GB", "arch": "sm_90", "allocation": "modal_single_allocation_1_of_2"},
+    {"name": "B200", "arch": "sm_100", "allocation": "modal_single_allocation_2_of_2"}
+  ],
+  "modal_infrastructure": {
+    "app_name": "qattention-journal-v2-h100",
+    "model_cache_volume": "qattention-pivot-model-cache",
+    "evidence_volume": "qattention-h100-evidence",
+    "policy": "Exactly one H100 allocation followed sequentially (after termination and pre-launch gate) by exactly one B200 allocation; zero retries; zero concurrent GPUs; durable run_id guard against container rescheduling."
+  },
+  "kernel_freeze_policy": "All QAttention v3 Triton kernels (src/journal_v2/kernels_v3.py) and CUDA C++ metadata builders (src/journal_v2/meta_cuda.cu) are strictly frozen; recompiled automatically for sm_90 and sm_100 without architecture-specific performance tuning.",
+  "experiments": {
+    "exp_a": {
+      "priority": "highest",
+      "name": "Prefix length x execution context replication",
+      "model": "HuggingFaceTB/SmolLM3-3B (rev fcdab600285a1a9288ed2b08a38e2499bb9cca79)",
+      "geometry": {"B": 1, "N_range": [77, 96], "P": [32, 64, 128, 256, 512, 1024], "L": 36, "Hq": 16, "Hkv": 4, "r": 4, "Gh": 4, "D": 128, "dtype": "bfloat16"},
+      "traces": "Identical 30 held-out real trees from R7 (10 code, 10 nlg, 10 math; strided 1-of-3 from smollm3_fixed_steps.json)",
+      "backends": ["ours_gw_fused_v3", "ours_dfs_fused_v3", "ours_orig_qattn_fused_v3"],
+      "contexts": ["standalone_36l", "interleaved_model"],
+      "sessions": 5,
+      "primary_metrics": ["standalone_total_36l_ev_us", "standalone_total_36l_hw_us", "interleaved_attn_36l_ev_ms", "interleaved_total_step_hw_ms", "I_exec_P64_P512", "I_incl_P64_P512", "I_exec_P32_P1024", "I_incl_P32_P1024"],
+      "correctness_gate": "Session 0: FP64 dense attention reference on traces (0,10,20) x 6 P x layers (0,35) x 3 backends (max_abs <= 0.025) + bit-exact (0.0) layer-0 standalone-vs-interleaved parity + argmax parity vs SDPA."
+    },
+    "exp_b": {
+      "priority": "high",
+      "name": "CUDA Graph launch-overhead isolation",
+      "model": "HuggingFaceTB/SmolLM3-3B",
+      "geometry": {"B": 1, "N_range": [92, 96], "P": [64, 512, 1024], "L": 36, "Hq": 16, "Hkv": 4, "D": 128, "Gh": 4, "dtype": "bfloat16"},
+      "preselected_traces": [0, 7, 16, 19, 20, 27],
+      "backends": ["ours_gw_fused_v3", "ours_dfs_fused_v3", "ours_orig_qattn_fused_v3"],
+      "modes": ["eager_exec", "eager_total", "graph_exec", "graph_total"],
+      "sessions": 5,
+      "correctness_gate": "Session 0: capture prep-inclusive graph on trace 0 (N=96), mutate ALL 36 layers Q/K/V and tree parents/depths in-place to trace 16 (N=96, depth 22 vs 14), replay graph, assert bit-exact (0.0) agreement vs fresh eager on trace 16 and <= 0.025 vs FP64 dense reference."
+    },
+    "exp_c": {
+      "priority": "high",
+      "name": "Specialized external baseline generalization",
+      "part_c1_configs": ["N32_code", "N96_code", "N192_code", "B4_N32_het", "B4_N96_het", "B4_N192_het"],
+      "part_c1_geometry": {"P": 512, "L": 36, "Hq": 16, "Hkv": 4, "D": 128, "dtype": "bfloat16", "inputs": "36 distinct model-derived SmolLM3-3B layers"},
+      "part_c2_workload": "30 naturally captured SmolLM3-3B verification steps (P_natural in [31, 159], strictly separate from counterfactual Exp A)",
+      "backends": ["ours_gw_fused_v3", "ours_dfs_fused_v3", "ours_orig_qattn_fused_v3", "rel_sdpa_cuda_mask", "rel_spancast_cuda_mask", "flashmask_v4_native_gpu_prep", "flashmask_v4_native_cpu_prep", "fasttree_split", "binflash_split_gqa"],
+      "external_revisions": {
+        "flashmask_v4": "THVFLM/FlashMask@5b1d0dcafd2d12e1b7df665223530fcbe140c270 (CuTe DSL PyTorch SM90/SM100)",
+        "fasttree": "167928b56513d8ac4ae4948da70b9f6ef07d8f5f",
+        "binflash": "247831741f7956f8963e6a0c3d179adeccbc6d20"
+      },
+      "sessions": 5,
+      "correctness_gate": "Session 0: FP64 dense attention reference (max_abs <= 0.05, rel_l2 <= 0.015) + bit-exact (0.0) GPU-vs-CPU FlashMask index parity; incompatible baselines cleanly logged and skipped."
+    },
+    "exp_d": {
+      "priority": "secondary",
+      "name": "Minimal 6-checkpoint certified retrieval confirmation",
+      "checkpoints": ["beauty_seed1", "beauty_seed2", "beauty_seed3", "sports_seed1", "sports_seed2", "sports_seed3"],
+      "geometry": {"B": 64, "N_draft": 500, "K": 10, "dtype": "float32_ieee", "boundary": "online", "n_batches": 16, "n_users": 1024},
+      "backends": ["ours_gw_fused_v3", "ours_dfs_fused_v3", "ours_orig_qattn_fused_v3", "rel_sdpa_cuda_mask", "rel_flex"],
+      "sessions": 5
+    },
+    "exp_e": {
+      "priority": "secondary",
+      "name": "Minimal architectural negative controls",
+      "configs": ["D128_GQA1 (B=4,P=256,N=192,L=36)", "D128_GQA4 (B=4,P=256,N=192,L=36)", "D512_GQA2 (B=2,P=256,N=64,L=35)"],
+      "backends": ["ours_gw_fused_v3", "ours_dfs_fused_v3", "ours_orig_qattn_fused_v3", "rel_sdpa_cuda_mask", "rel_flex"],
+      "diagnostics": ["cuobjdump_sass_regs_spills_smem", "ncu_permission_probe"],
+      "sessions": 5
+    }
+  },
+  "statistical_protocol": {
+    "sampling_hierarchy_disclosure": "Five OS subprocess sessions within one cloud GPU allocation measure within-allocation process repeatability, NOT five independent cloud allocations. Each architecture is analyzed independently and never pooled across architectures.",
+    "ci_method": "Paired cluster-aware bootstrap (10,000 resamples, fixed seed) resampling prompts/batches and sessions, accompanied by exact 5-session [min, max] ranges and directional win counts.",
+    "speedup_convention": "S = T_reference / T_tested (values > 1.0 favor the named tested implementation)."
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "run_name": "sports_seed2",
+  "seed": 202605,
+  "encoder": "sentence-transformers/sentence-t5-base",
+  "rqvae": {
+    "method": "Trained RQ-VAE (MLP 768->512->256->128->32, 3x256 codebooks, k-means init, beta=0.25, straight-through VQ, sqrt(d_in) input scaling)",
+    "seed": 202605,
+    "epochs": 400,
+    "beta": 0.25,
+    "input_scale": 27.7128,
+    "dead_code_revivals": 263,
+    "train_time_s": 15.17,
+    "final_recon_mse_scaled": 0.177734,
+    "final_recon_mse_unit": 0.000231,
+    "final_vq_loss_scaled": 0.017876,
+    "unique_3code_prefixes": 17564,
+    "collision_rate_pct": 4.32,
+    "max_collision_code": 13,
+    "c0_used": 256,
+    "c1_used": 256,
+    "c2_used": 256
+  },
+  "catalog_trie": {
+    "num_items": 18357,
+    "num_internal_nodes_incl_root": 28475,
+    "num_internal_nodes_excl_root": 28474,
+    "depth1_nodes": 256,
+    "depth2_nodes": 10654,
+    "depth3_nodes": 17564,
+    "depth2_single_item_pct": 65.96,
+    "depth3_single_item_pct": 96.36,
+    "catalog_skeleton_nodes": 4524,
+    "catalog_skeleton_excl_root": 4523
+  },
+  "model": {
+    "n_params": 1132672,
+    "pos_emb": "learned",
+    "epochs": 25,
+    "train_time_s": 435.82,
+    "epoch_losses": [
+      4.15298,
+      3.72791,
+      3.358,
+      2.97154,
+      2.6805,
+      2.50846,
+      2.40837,
+      2.34501,
+      2.29958,
+      2.26544,
+      2.23652,
+      2.21129,
+      2.1878,
+      2.16485,
+      2.14235,
+      2.11897,
+      2.09585,
+      2.07298,
+      2.05019,
+      2.02853,
+      2.0088,
+      1.99137,
+      1.97725,
+      1.96668,
+      1.95949
+    ],
+    "best_val_ndcg10": 0.02289
+  },
+  "test_confirm_1024_exact_fp32": {
+    "hit@5": 0.01172,
+    "hit@10": 0.02344,
+    "ndcg@10": 0.01117,
+    "n_eval": 1024
+  },
+  "als_fit_time_s": 2.91,
+  "draft_gen_time_s": 22.13,
+  "svd_256_control_saved": false,
+  "cohorts_meta": {
+    "n_algo_10k": 10000,
+    "n_val": 512,
+    "n_confirm_test": 1024,
+    "excluded_prior_stage4_overlap": 37
+  },
+  "hashes": {
+    "item_sids_sha256": "33d92d6b87d27ad709dde4144be5e6096091a9ff18f2137e3d154e015c8e0a57",
+    "needed_users_sha256": "803d23cb5801e8ff7e6a1af1c9a304831b7b31511af9edbadbbee7cbe3bbe6fe",
+    "draft_model_1old_500_sha256": "109b97c8541ac7349c649afec327ce29e27d5d31d2f14fc09295fc3fcf8d129a",
+    "draft_als_500_sha256": "1c386b22879169f809bb9819094eee98ee9e7f95e6d1b9c756db402993209b76",
+    "confirm_test_cohort_sha256": "b561e0e4519901185026bbd5b5d86318e085193966b5beacdf3546b161841fae",
+    "stale_extra": {}
+  },
+  "spot_checks": [
+    {
+      "user_idx": 29771,
+      "reviewerID": "ADWXLAKKZP2JC",
+      "total_len": 31,
+      "draft_history_len": 29,
+      "online_history_len": 30,
+      "target_item": 6553,
+      "latest_obs_item_not_in_draft_hist": 13182,
+      "target_in_draft500": true,
+      "latest_obs_in_draft500": true,
+      "draft500_top5": [
+        14655,
+        8178,
+        9689,
+        9047,
+        10081
+      ]
+    },
+    {
+      "user_idx": 11925,
+      "reviewerID": "A299CQPVWT0HIZ",
+      "total_len": 6,
+      "draft_history_len": 4,
+      "online_history_len": 5,
+      "target_item": 4145,
+      "latest_obs_item_not_in_draft_hist": 569,
+      "target_in_draft500": false,
+      "latest_obs_in_draft500": false,
+      "draft500_top5": [
+        10758,
+        4424,
+        6223,
+        4786,
+        12981
+      ]
+    },
+    {
+      "user_idx": 30308,
+      "reviewerID": "AG2EVZQFAE37M",
+      "total_len": 5,
+      "draft_history_len": 3,
+      "online_history_len": 4,
+      "target_item": 7319,
+      "latest_obs_item_not_in_draft_hist": 4700,
+      "target_in_draft500": true,
+      "latest_obs_in_draft500": false,
+      "draft500_top5": [
+        11933,
+        7101,
+        6207,
+        8623,
+        500
+      ]
+    }
+  ]
+}

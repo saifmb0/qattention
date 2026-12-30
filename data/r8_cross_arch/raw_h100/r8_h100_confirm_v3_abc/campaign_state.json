@@ -1,0 +1,91 @@
+{
+  "run_id": "r8_h100_confirm_v3_abc",
+  "manifest_id": "r8_h100_confirm_v3_abc",
+  "target_gpu": "H100",
+  "started_utc": "2026-12-25T12:10:21Z",
+  "restart_count": 0,
+  "restart_timestamps_utc": [],
+  "blocks": {
+    "exp_a": {
+      "priority": "highest",
+      "n_sessions_target": 5,
+      "completed_sessions": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "failed_sessions": [],
+      "status": "completed",
+      "session_elapsed_s": {
+        "0": 177.36,
+        "1": 164.88,
+        "2": 164.47,
+        "3": 159.49,
+        "4": 158.73
+      },
+      "elapsed_s": 835.42
+    },
+    "exp_b": {
+      "priority": "high",
+      "n_sessions_target": 5,
+      "completed_sessions": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "failed_sessions": [],
+      "status": "completed",
+      "session_elapsed_s": {
+        "0": 36.28,
+        "1": 34.77,
+        "2": 35.06,
+        "3": 34.31,
+        "4": 35.33
+      },
+      "elapsed_s": 185.12
+    },
+    "exp_c": {
+      "priority": "high",
+      "n_sessions_target": 5,
+      "completed_sessions": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "failed_sessions": [],
+      "status": "completed",
+      "session_elapsed_s": {
+        "0": 117.69,
+        "1": 91.14,
+        "2": 90.37,
+        "3": 90.31,
+        "4": 91.19
+      },
+      "elapsed_s": 490.11
+    }
+  },
+  "status": "completed",
+  "asset_verification": {
+    "verified_assets": 635,
+    "verified_smollm3_files": 7,
+    "quick": true
+  },
+  "runtime_env": {
+    "gpu_name": "NVIDIA H100 80GB HBM3",
+    "compute_capability": "9.0",
+    "torch": "2.8.0+cu128",
+    "cuda_runtime": "12.8",
+    "python": "3.12.1",
+    "pid": 2,
+    "hostname": "modal",
+    "cpu_count": 24
+  },
+  "total_elapsed_s": 1554.61,
+  "finished_utc": "2026-12-25T12:36:15Z"
+}

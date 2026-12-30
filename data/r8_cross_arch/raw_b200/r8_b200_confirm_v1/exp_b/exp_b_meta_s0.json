@@ -1,0 +1,157 @@
+{
+  "protocol_id": "r8_exp_b_cuda_graph_v1",
+  "session_id": 0,
+  "seed": 98101,
+  "smoke": false,
+  "elapsed_s": 25.96,
+  "provenance": {
+    "timestamp_utc": "2026-12-25T12:51:41Z",
+    "python": "3.12.1",
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.35",
+    "git": {
+      "commit_sha": "unknown",
+      "error": "Command '['git', 'rev-parse', 'HEAD']' returned non-zero exit status 128."
+    },
+    "env_overrides": {
+      "TMPDIR": "/workspace/.cache/work_tmp/tmp",
+      "TRITON_CACHE_DIR": "/workspace/.cache/work_tmp/triton",
+      "TORCH_EXTENSIONS_DIR": "/workspace/.cache/work_tmp/torch_ext",
+      "HF_HOME": "",
+      "CUDA_VISIBLE_DEVICES": ""
+    },
+    "torch": "2.8.0+cu128",
+    "cuda_runtime": "12.8",
+    "cuda_available": true,
+    "gpu": {
+      "name": "NVIDIA B200",
+      "compute_capability": "10.0",
+      "total_memory_bytes": 191512838144,
+      "multi_processor_count": 148,
+      "driver_version": "620.70.10"
+    },
+    "triton": "3.4.0",
+    "transformers": "5.23.0",
+    "flashinfer": null,
+    "numpy": "2.2.6",
+    "datasets": null
+  },
+  "telemetry_pre": {
+    "gpu_state": {
+      "name": "NVIDIA B200",
+      "clock_gr_mhz": "120",
+      "clock_mem_mhz": "3996",
+      "temp_c": "28.88",
+      "power_w": "196.79",
+      "mem_used_mib": "4",
+      "mem_total_mib": "183359",
+      "util_gpu_pct": "0",
+      "pstate": "P0"
+    },
+    "compute_processes": []
+  },
+  "telemetry_post": {
+    "gpu_state": {
+      "name": "NVIDIA B200",
+      "clock_gr_mhz": "1965",
+      "clock_mem_mhz": "3996",
+      "temp_c": "29.81",
+      "power_w": "263.78",
+      "mem_used_mib": "7250",
+      "mem_total_mib": "183359",
+      "util_gpu_pct": "2",
+      "pstate": "P0"
+    },
+    "compute_processes": [
+      "1, /bin/dumb-init, 7238 MiB"
+    ]
+  },
+  "dynamic_mutation_gate": {
+    "passed": true,
+    "n_checks": 9,
+    "max_mutated_graph_vs_eager": 0.0,
+    "max_mutated_vs_fp64": 0.002206,
+    "checks": [
+      {
+        "P": 64,
+        "backend": "ours_gw_fused_v3",
+        "capture_ms": 141.717,
+        "trace_a_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_vs_a_max_abs": 0.79688,
+        "mutated_b_vs_fp64_max_abs": 0.0017
+      },
+      {
+        "P": 64,
+        "backend": "ours_dfs_fused_v3",
+        "capture_ms": 139.953,
+        "trace_a_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_vs_a_max_abs": 0.79688,
+        "mutated_b_vs_fp64_max_abs": 0.002206
+      },
+      {
+        "P": 64,
+        "backend": "ours_orig_qattn_fused_v3",
+        "capture_ms": 122.118,
+        "trace_a_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_vs_a_max_abs": 0.79688,
+        "mutated_b_vs_fp64_max_abs": 0.002206
+      },
+      {
+        "P": 512,
+        "backend": "ours_gw_fused_v3",
+        "capture_ms": 129.842,
+        "trace_a_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_vs_a_max_abs": 0.92188,
+        "mutated_b_vs_fp64_max_abs": 0.001799
+      },
+      {
+        "P": 512,
+        "backend": "ours_dfs_fused_v3",
+        "capture_ms": 111.608,
+        "trace_a_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_vs_a_max_abs": 0.92188,
+        "mutated_b_vs_fp64_max_abs": 0.001799
+      },
+      {
+        "P": 512,
+        "backend": "ours_orig_qattn_fused_v3",
+        "capture_ms": 102.065,
+        "trace_a_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_vs_a_max_abs": 0.92188,
+        "mutated_b_vs_fp64_max_abs": 0.001799
+      },
+      {
+        "P": 1024,
+        "backend": "ours_gw_fused_v3",
+        "capture_ms": 122.917,
+        "trace_a_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_vs_a_max_abs": 1.28125,
+        "mutated_b_vs_fp64_max_abs": 0.001956
+      },
+      {
+        "P": 1024,
+        "backend": "ours_dfs_fused_v3",
+        "capture_ms": 108.489,
+        "trace_a_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_vs_a_max_abs": 1.28125,
+        "mutated_b_vs_fp64_max_abs": 0.001956
+      },
+      {
+        "P": 1024,
+        "backend": "ours_orig_qattn_fused_v3",
+        "capture_ms": 101.031,
+        "trace_a_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_vs_a_max_abs": 1.28125,
+        "mutated_b_vs_fp64_max_abs": 0.001956
+      }
+    ]
+  }
+}

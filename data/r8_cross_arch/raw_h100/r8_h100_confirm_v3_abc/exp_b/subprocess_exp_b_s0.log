@@ -1,0 +1,12 @@
+Loading weights:   0%|          | 0/326 [00:00<?, ?it/s]Loading weights:  10%|▉         | 31/326 [00:00<00:00, 303.10it/s]Loading weights:  24%|██▎       | 77/326 [00:00<00:00, 383.95it/s]Loading weights:  37%|███▋      | 122/326 [00:00<00:00, 409.55it/s]Loading weights:  53%|█████▎    | 174/326 [00:00<00:00, 449.38it/s]Loading weights:  67%|██████▋   | 220/326 [00:00<00:00, 452.17it/s]Loading weights:  82%|████████▏ | 266/326 [00:00<00:00, 434.57it/s]Loading weights:  96%|█████████▋| 314/326 [00:00<00:00, 448.41it/s]Loading weights: 100%|██████████| 326/326 [00:00<00:00, 436.34it/s]
+[exp_b s0] Warming kernels across P=[64, 512, 1024]...
+[exp_b s0] Running dynamic CUDA Graph mutation gate (swap trace 0 -> trace 16, both N=96)...
+[exp_b s0] PASS dynamic mutation gate: 9 checks, mutated_graph_vs_eager=0.0, mutated_vs_fp64=0.003681
+[exp_b s0] trace 1/6 (idx=0, code, N=96) elapsed=4.7s
+[exp_b s0] trace 2/6 (idx=7, code, N=96) elapsed=9.4s
+[exp_b s0] trace 3/6 (idx=16, nlg, N=96) elapsed=14.1s
+[exp_b s0] trace 4/6 (idx=19, nlg, N=96) elapsed=18.7s
+[exp_b s0] trace 5/6 (idx=20, math, N=96) elapsed=23.4s
+[exp_b s0] trace 6/6 (idx=27, math, N=92) elapsed=28.0s
+fatal: not a git repository (or any of the parent directories): .git
+[exp_b s0] DONE in 28.0s -> /evidence/r8_h100_confirm_v3_abc/exp_b/exp_b_s0.jsonl

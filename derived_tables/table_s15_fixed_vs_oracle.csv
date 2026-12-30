@@ -1,0 +1,9 @@
+implementation,is_oracle_upper_bound,overall_wins_of_12,wins_vs_fmn_gpu_of_12,wins_5of5_vs_fmn_gpu_of_12,sp_vs_fmn_gpu_gmean,sp_vs_fmn_gpu_min,sp_vs_fmn_gpu_max,sp_vs_fmn_cpu_gmean,sp_vs_sdpa_gmean
+ours_gw_fused_v3,False,4,10,10,1.3111,0.7262,1.5671,1.4253,5.2838
+ours_dfs_fused_v3,False,6,10,9,1.3665,0.8673,1.654,1.4855,5.507
+ours_orig_qattn_fused_v3,False,1,11,10,1.3622,0.9588,1.6231,1.4809,5.4899
+qattn_family_oracle,True,11,11,11,1.4126,0.9588,1.654,1.5357,5.6931
+flashmask_fa2_native_gpu_prep,False,1,0,0,1.0,1.0,1.0,1.0871,4.0301
+flashmask_fa2_native_cpu_prep,False,0,0,0,0.9199,0.8673,0.945,1.0,3.7071
+rel_spancast_cuda_mask,False,0,0,0,0.5093,0.4277,0.5765,0.5536,2.0524
+rel_sdpa_cuda_mask,False,0,0,0,0.2481,0.0695,0.4068,0.2698,1.0

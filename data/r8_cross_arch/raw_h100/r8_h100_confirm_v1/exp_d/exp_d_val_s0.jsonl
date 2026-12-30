@@ -1,0 +1,12 @@
+{"ckpt": "beauty_seed1", "dataset": "beauty", "B": 64, "backend": "rel_sdpa_cuda_mask", "ok": true, "val_median_ms": 14.784, "n_val_batches": 4}
+{"ckpt": "beauty_seed1", "dataset": "beauty", "B": 64, "backend": "rel_flex", "ok": true, "val_median_ms": 14.2585, "n_val_batches": 4}
+{"ckpt": "beauty_seed2", "dataset": "beauty", "B": 64, "backend": "rel_sdpa_cuda_mask", "ok": true, "val_median_ms": 16.2688, "n_val_batches": 4}
+{"ckpt": "beauty_seed2", "dataset": "beauty", "B": 64, "backend": "rel_flex", "ok": true, "val_median_ms": 16.4922, "n_val_batches": 4}
+{"ckpt": "beauty_seed3", "dataset": "beauty", "B": 64, "backend": "rel_sdpa_cuda_mask", "ok": true, "val_median_ms": 14.0411, "n_val_batches": 4}
+{"ckpt": "beauty_seed3", "dataset": "beauty", "B": 64, "backend": "rel_flex", "ok": true, "val_median_ms": 14.3323, "n_val_batches": 4}
+{"ckpt": "sports_seed1", "dataset": "sports", "B": 64, "backend": "rel_sdpa_cuda_mask", "ok": true, "val_median_ms": 17.3328, "n_val_batches": 4}
+{"ckpt": "sports_seed1", "dataset": "sports", "B": 64, "backend": "rel_flex", "ok": true, "val_median_ms": 17.2143, "n_val_batches": 4}
+{"ckpt": "sports_seed2", "dataset": "sports", "B": 64, "backend": "rel_sdpa_cuda_mask", "ok": true, "val_median_ms": 17.1832, "n_val_batches": 4}
+{"ckpt": "sports_seed2", "dataset": "sports", "B": 64, "backend": "rel_flex", "ok": true, "val_median_ms": 17.0848, "n_val_batches": 4}
+{"ckpt": "sports_seed3", "dataset": "sports", "B": 64, "backend": "rel_sdpa_cuda_mask", "ok": true, "val_median_ms": 16.7824, "n_val_batches": 4}
+{"ckpt": "sports_seed3", "dataset": "sports", "B": 64, "backend": "rel_flex", "ok": true, "val_median_ms": 15.9452, "n_val_batches": 4}

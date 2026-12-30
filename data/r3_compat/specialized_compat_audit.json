@@ -1,0 +1,855 @@
+{
+  "provenance": {
+    "timestamp_utc": "2026-12-23T23:04:21Z",
+    "python": "3.12.13",
+    "platform": "Linux-6.17.0-1017-oem-x86_64-with-glibc2.39",
+    "git": {
+      "commit_sha": "1cdb57d7cb338db96972ef0d86b6a42e42243d17",
+      "dirty": true
+    },
+    "env_overrides": {
+      "TMPDIR": "<redacted_local_path>",
+      "TRITON_CACHE_DIR": "<redacted_local_path>",
+      "TORCH_EXTENSIONS_DIR": "<redacted_local_path>",
+      "HF_HOME": "<redacted_local_path>",
+      "CUDA_VISIBLE_DEVICES": ""
+    },
+    "torch": "2.8.0+cu128",
+    "cuda_runtime": "12.8",
+    "cuda_available": true,
+    "gpu": {
+      "name": "NVIDIA RTX 4000 Ada Generation",
+      "compute_capability": "8.9",
+      "total_memory_bytes": 20980629504,
+      "multi_processor_count": 48,
+      "driver_version": "580.126.09"
+    },
+    "triton": "3.4.0",
+    "transformers": "5.23.0",
+    "flashinfer": "0.6.8.post1",
+    "numpy": "2.2.6",
+    "datasets": "4.8.4"
+  },
+  "paddle_version": "3.3.1",
+  "paddle_fa_flag": {
+    "FLAGS_flash_attn_version": 2
+  },
+  "adapter_sha256": {
+    "src/journal_v2/kernels_v3.py": "926268bf5bb7faae1666a20cfef966c3460595d9d1d973ba9e750cf262e9a10b",
+    "src/journal_v2/meta_cuda.cu": "0adabb2054c6c5e759cc3058fec94420e122169650090145402e78d37d0c64f4",
+    "src/journal_v2/meta_cuda.py": "aec9c364eba8c4de4a08ccaff72de16ce08bb384171ff4e5d043b057d3ccc222",
+    "src/mlsys_fasttree_control_v2.py": "313914d5db2ab07f93e1f4c313972908d3b6f7011b3e064794cd22f7f6043696",
+    "src/mlsys_fasttree_forest_control_v2.py": "1ef86118d74141e699079e569364a7218b8563b3ab89e6459f816b26fa383cb0",
+    "src/mlsys_flashmask_control.py": "0d55a3b1b7649f8646552a2270636f92330eae223cb1b1e1568a19b950f98a02",
+    "src/mlsys_binflash_control_v6.py": "a9d21dc44e22c161ce6d16a15d312b596a5d1077934b5a130eadf65a3cc84903"
+  },
+  "sidecar_fp32_d32_compat": {
+    "paddle_flashmask_fa2": {
+      "supported": false,
+      "error_type": "RuntimeError",
+      "error": "(NotFound) The kernel with key (GPU, Undefined(AnyLayout), float32) of kernel `flashmask_attention` is not registered and fail to fallback to CPU one. Selected wrong DataType `float32`. Paddle support following DataTypes: float16, bfloat16."
+    },
+    "fasttree": {
+      "supported": false,
+      "error_type": "CompilationError",
+      "error": "        k = tl.load(K + off_k, mask=kv_entries[None, :] >= 0, other=0.0)         qk = tl.dot(q, k)              ^"
+    },
+    "binflash": {
+      "supported": false,
+      "error_type": "ValueError",
+      "error": "layout"
+    }
+  },
+  "smollm3_bf16_d128_p512_correctness": [
+    {
+      "label": "B1_N32_code",
+      "B": 1,
+      "N": 32,
+      "P": 512,
+      "shared_stream": true,
+      "backends": {
+        "ours_gw_fused_v3": {
+          "out_max_abs": 0.001087,
+          "out_mean_abs": 0.00012,
+          "out_rel_l2": 0.002188,
+          "finite": true,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "ours_orig_qattn_fused_v3": {
+          "out_max_abs": 0.001151,
+          "out_mean_abs": 0.000121,
+          "out_rel_l2": 0.002195,
+          "finite": true,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "ours_dfs_fused_v3": {
+          "out_max_abs": 0.001151,
+          "out_mean_abs": 0.000121,
+          "out_rel_l2": 0.002194,
+          "finite": true,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "rel_sdpa_cuda_mask": {
+          "out_max_abs": 0.000964,
+          "out_mean_abs": 8.1e-05,
+          "out_rel_l2": 0.001662,
+          "finite": true,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "rel_spancast_cuda_mask": {
+          "out_max_abs": 0.001724,
+          "out_mean_abs": 0.000144,
+          "out_rel_l2": 0.00274,
+          "finite": true,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "flashmask_fa2_split": {
+          "out_max_abs": 0.001724,
+          "out_mean_abs": 0.000145,
+          "out_rel_l2": 0.002746,
+          "finite": true,
+          "lse_max_abs": 1e-06,
+          "lse_mean_abs": 0.0,
+          "lse_finite": true,
+          "tree_lse_max_abs": 1e-06,
+          "shared_stream": true,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "flashmask_fa2_native": {
+          "out_max_abs": 0.001241,
+          "out_mean_abs": 0.00012,
+          "out_rel_l2": 0.002182,
+          "finite": true,
+          "lse_max_abs": 1e-06,
+          "lse_mean_abs": 0.0,
+          "lse_finite": true,
+          "shared_stream": true,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "fasttree_split_small_static": {
+          "out_max_abs": 0.001724,
+          "out_mean_abs": 0.000145,
+          "out_rel_l2": 0.002745,
+          "finite": true,
+          "lse_max_abs": 1e-06,
+          "lse_mean_abs": 0.0,
+          "lse_finite": true,
+          "tree_lse_max_abs": 1e-06,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "fasttree_split_small_adaptive": {
+          "out_max_abs": 0.001724,
+          "out_mean_abs": 0.000145,
+          "out_rel_l2": 0.002745,
+          "finite": true,
+          "lse_max_abs": 1e-06,
+          "lse_mean_abs": 0.0,
+          "lse_finite": true,
+          "tree_lse_max_abs": 1e-06,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "fasttree_split_author_default": {
+          "out_max_abs": 0.001724,
+          "out_mean_abs": 0.000145,
+          "out_rel_l2": 0.002747,
+          "finite": true,
+          "lse_max_abs": 1e-06,
+          "lse_mean_abs": 0.0,
+          "lse_finite": true,
+          "tree_lse_max_abs": 1e-06,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "binflash_split_gqa_natural_t16x32": {
+          "out_max_abs": 0.001724,
+          "out_mean_abs": 0.000145,
+          "out_rel_l2": 0.002751,
+          "finite": true,
+          "lse_max_abs": 0.000107,
+          "lse_mean_abs": 8e-06,
+          "lse_finite": true,
+          "tree_lse_max_abs": 0.005329,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "binflash_split_gqa_natural_auto": {
+          "out_max_abs": 0.001724,
+          "out_mean_abs": 0.000145,
+          "out_rel_l2": 0.002751,
+          "finite": true,
+          "lse_max_abs": 0.000107,
+          "lse_mean_abs": 8e-06,
+          "lse_finite": true,
+          "tree_lse_max_abs": 0.005329,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "binflash_split_released_replicated_t16x32": {
+          "out_max_abs": 0.001724,
+          "out_mean_abs": 0.000145,
+          "out_rel_l2": 0.002751,
+          "finite": true,
+          "lse_max_abs": 0.000107,
+          "lse_mean_abs": 8e-06,
+          "lse_finite": true,
+          "tree_lse_max_abs": 0.005329,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "binflash_split_released_replicated_auto": {
+          "out_max_abs": 0.001724,
+          "out_mean_abs": 0.000145,
+          "out_rel_l2": 0.002751,
+          "finite": true,
+          "lse_max_abs": 0.000107,
+          "lse_mean_abs": 8e-06,
+          "lse_finite": true,
+          "tree_lse_max_abs": 0.005329,
+          "pass_output": true,
+          "pass_lse": true
+        }
+      }
+    },
+    {
+      "label": "B1_N96_code",
+      "B": 1,
+      "N": 96,
+      "P": 512,
+      "shared_stream": true,
+      "backends": {
+        "ours_gw_fused_v3": {
+          "out_max_abs": 0.00137,
+          "out_mean_abs": 0.000118,
+          "out_rel_l2": 0.002204,
+          "finite": true,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "ours_orig_qattn_fused_v3": {
+          "out_max_abs": 0.00137,
+          "out_mean_abs": 0.000119,
+          "out_rel_l2": 0.00221,
+          "finite": true,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "ours_dfs_fused_v3": {
+          "out_max_abs": 0.00137,
+          "out_mean_abs": 0.000119,
+          "out_rel_l2": 0.00221,
+          "finite": true,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "rel_sdpa_cuda_mask": {
+          "out_max_abs": 0.00137,
+          "out_mean_abs": 7.8e-05,
+          "out_rel_l2": 0.001657,
+          "finite": true,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "rel_spancast_cuda_mask": {
+          "out_max_abs": 0.001902,
+          "out_mean_abs": 0.000141,
+          "out_rel_l2": 0.002758,
+          "finite": true,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "flashmask_fa2_split": {
+          "out_max_abs": 0.001902,
+          "out_mean_abs": 0.000142,
+          "out_rel_l2": 0.002767,
+          "finite": true,
+          "lse_max_abs": 1e-06,
+          "lse_mean_abs": 0.0,
+          "lse_finite": true,
+          "tree_lse_max_abs": 1e-06,
+          "shared_stream": true,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "flashmask_fa2_native": {
+          "out_max_abs": 0.00137,
+          "out_mean_abs": 0.000118,
+          "out_rel_l2": 0.0022,
+          "finite": true,
+          "lse_max_abs": 1e-06,
+          "lse_mean_abs": 0.0,
+          "lse_finite": true,
+          "shared_stream": true,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "fasttree_split_small_static": {
+          "out_max_abs": 0.001902,
+          "out_mean_abs": 0.000142,
+          "out_rel_l2": 0.002767,
+          "finite": true,
+          "lse_max_abs": 1e-06,
+          "lse_mean_abs": 0.0,
+          "lse_finite": true,
+          "tree_lse_max_abs": 1e-06,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "fasttree_split_small_adaptive": {
+          "out_max_abs": 0.001902,
+          "out_mean_abs": 0.000142,
+          "out_rel_l2": 0.002767,
+          "finite": true,
+          "lse_max_abs": 1e-06,
+          "lse_mean_abs": 0.0,
+          "lse_finite": true,
+          "tree_lse_max_abs": 1e-06,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "fasttree_split_author_default": {
+          "out_max_abs": 0.001902,
+          "out_mean_abs": 0.000142,
+          "out_rel_l2": 0.002767,
+          "finite": true,
+          "lse_max_abs": 1e-06,
+          "lse_mean_abs": 0.0,
+          "lse_finite": true,
+          "tree_lse_max_abs": 1e-06,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "binflash_split_gqa_natural_t16x32": {
+          "out_max_abs": 0.001996,
+          "out_mean_abs": 0.000142,
+          "out_rel_l2": 0.002774,
+          "finite": true,
+          "lse_max_abs": 0.000168,
+          "lse_mean_abs": 1e-05,
+          "lse_finite": true,
+          "tree_lse_max_abs": 0.004769,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "binflash_split_gqa_natural_auto": {
+          "out_max_abs": 0.001996,
+          "out_mean_abs": 0.000142,
+          "out_rel_l2": 0.002774,
+          "finite": true,
+          "lse_max_abs": 0.000168,
+          "lse_mean_abs": 1e-05,
+          "lse_finite": true,
+          "tree_lse_max_abs": 0.004769,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "binflash_split_released_replicated_t16x32": {
+          "out_max_abs": 0.001996,
+          "out_mean_abs": 0.000142,
+          "out_rel_l2": 0.002774,
+          "finite": true,
+          "lse_max_abs": 0.000168,
+          "lse_mean_abs": 1e-05,
+          "lse_finite": true,
+          "tree_lse_max_abs": 0.004769,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "binflash_split_released_replicated_auto": {
+          "out_max_abs": 0.001996,
+          "out_mean_abs": 0.000142,
+          "out_rel_l2": 0.002774,
+          "finite": true,
+          "lse_max_abs": 0.000168,
+          "lse_mean_abs": 1e-05,
+          "lse_finite": true,
+          "tree_lse_max_abs": 0.004769,
+          "pass_output": true,
+          "pass_lse": true
+        }
+      }
+    },
+    {
+      "label": "B1_N192_code",
+      "B": 1,
+      "N": 192,
+      "P": 512,
+      "shared_stream": true,
+      "backends": {
+        "ours_gw_fused_v3": {
+          "out_max_abs": 0.001765,
+          "out_mean_abs": 0.000121,
+          "out_rel_l2": 0.002184,
+          "finite": true,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "ours_orig_qattn_fused_v3": {
+          "out_max_abs": 0.001765,
+          "out_mean_abs": 0.000121,
+          "out_rel_l2": 0.002191,
+          "finite": true,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "ours_dfs_fused_v3": {
+          "out_max_abs": 0.001765,
+          "out_mean_abs": 0.000121,
+          "out_rel_l2": 0.002191,
+          "finite": true,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "rel_sdpa_cuda_mask": {
+          "out_max_abs": 0.001765,
+          "out_mean_abs": 8.1e-05,
+          "out_rel_l2": 0.001661,
+          "finite": true,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "rel_spancast_cuda_mask": {
+          "out_max_abs": 0.002142,
+          "out_mean_abs": 0.000144,
+          "out_rel_l2": 0.00274,
+          "finite": true,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "flashmask_fa2_split": {
+          "out_max_abs": 0.002142,
+          "out_mean_abs": 0.000145,
+          "out_rel_l2": 0.002747,
+          "finite": true,
+          "lse_max_abs": 1e-06,
+          "lse_mean_abs": 0.0,
+          "lse_finite": true,
+          "tree_lse_max_abs": 1e-06,
+          "shared_stream": true,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "flashmask_fa2_native": {
+          "out_max_abs": 0.001765,
+          "out_mean_abs": 0.00012,
+          "out_rel_l2": 0.002178,
+          "finite": true,
+          "lse_max_abs": 1e-06,
+          "lse_mean_abs": 0.0,
+          "lse_finite": true,
+          "shared_stream": true,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "fasttree_split_small_static": {
+          "out_max_abs": 0.002142,
+          "out_mean_abs": 0.000145,
+          "out_rel_l2": 0.002747,
+          "finite": true,
+          "lse_max_abs": 1e-06,
+          "lse_mean_abs": 0.0,
+          "lse_finite": true,
+          "tree_lse_max_abs": 1e-06,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "fasttree_split_small_adaptive": {
+          "out_max_abs": 0.002142,
+          "out_mean_abs": 0.000145,
+          "out_rel_l2": 0.002747,
+          "finite": true,
+          "lse_max_abs": 1e-06,
+          "lse_mean_abs": 0.0,
+          "lse_finite": true,
+          "tree_lse_max_abs": 1e-06,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "fasttree_split_author_default": {
+          "out_max_abs": 0.002142,
+          "out_mean_abs": 0.000145,
+          "out_rel_l2": 0.002745,
+          "finite": true,
+          "lse_max_abs": 1e-06,
+          "lse_mean_abs": 0.0,
+          "lse_finite": true,
+          "tree_lse_max_abs": 1e-06,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "binflash_split_gqa_natural_t16x32": {
+          "out_max_abs": 0.002142,
+          "out_mean_abs": 0.000145,
+          "out_rel_l2": 0.002751,
+          "finite": true,
+          "lse_max_abs": 0.00016,
+          "lse_mean_abs": 1e-05,
+          "lse_finite": true,
+          "tree_lse_max_abs": 0.003613,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "binflash_split_gqa_natural_auto": {
+          "out_max_abs": 0.002142,
+          "out_mean_abs": 0.000145,
+          "out_rel_l2": 0.002751,
+          "finite": true,
+          "lse_max_abs": 0.00016,
+          "lse_mean_abs": 1e-05,
+          "lse_finite": true,
+          "tree_lse_max_abs": 0.003613,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "binflash_split_released_replicated_t16x32": {
+          "out_max_abs": 0.002142,
+          "out_mean_abs": 0.000145,
+          "out_rel_l2": 0.002751,
+          "finite": true,
+          "lse_max_abs": 0.00016,
+          "lse_mean_abs": 1e-05,
+          "lse_finite": true,
+          "tree_lse_max_abs": 0.003613,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "binflash_split_released_replicated_auto": {
+          "out_max_abs": 0.002142,
+          "out_mean_abs": 0.000145,
+          "out_rel_l2": 0.002751,
+          "finite": true,
+          "lse_max_abs": 0.00016,
+          "lse_mean_abs": 1e-05,
+          "lse_finite": true,
+          "tree_lse_max_abs": 0.003613,
+          "pass_output": true,
+          "pass_lse": true
+        }
+      }
+    },
+    {
+      "label": "B4_N96_het",
+      "B": 4,
+      "N": 96,
+      "P": 512,
+      "shared_stream": true,
+      "backends": {
+        "ours_gw_fused_v3": {
+          "out_max_abs": 0.001266,
+          "out_mean_abs": 0.000121,
+          "out_rel_l2": 0.002184,
+          "finite": true,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "ours_orig_qattn_fused_v3": {
+          "out_max_abs": 0.001266,
+          "out_mean_abs": 0.000121,
+          "out_rel_l2": 0.002189,
+          "finite": true,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "ours_dfs_fused_v3": {
+          "out_max_abs": 0.001266,
+          "out_mean_abs": 0.000121,
+          "out_rel_l2": 0.002189,
+          "finite": true,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "rel_sdpa_cuda_mask": {
+          "out_max_abs": 0.001266,
+          "out_mean_abs": 8.1e-05,
+          "out_rel_l2": 0.001657,
+          "finite": true,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "rel_spancast_cuda_mask": {
+          "out_max_abs": 0.002154,
+          "out_mean_abs": 0.000144,
+          "out_rel_l2": 0.002738,
+          "finite": true,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "flashmask_fa2_split": {
+          "out_max_abs": 0.002154,
+          "out_mean_abs": 0.000144,
+          "out_rel_l2": 0.002742,
+          "finite": true,
+          "lse_max_abs": 1e-06,
+          "lse_mean_abs": 0.0,
+          "lse_finite": true,
+          "tree_lse_max_abs": 1e-06,
+          "shared_stream": true,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "flashmask_fa2_native": {
+          "out_max_abs": 0.001266,
+          "out_mean_abs": 0.00012,
+          "out_rel_l2": 0.002174,
+          "finite": true,
+          "lse_max_abs": 1e-06,
+          "lse_mean_abs": 0.0,
+          "lse_finite": true,
+          "shared_stream": true,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "fasttree_forest_split_small_static": {
+          "out_max_abs": 0.002154,
+          "out_mean_abs": 0.000144,
+          "out_rel_l2": 0.002742,
+          "finite": true,
+          "lse_max_abs": 1e-06,
+          "lse_mean_abs": 0.0,
+          "lse_finite": true,
+          "tree_lse_max_abs": 1e-06,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "fasttree_forest_split_small_adaptive": {
+          "out_max_abs": 0.002154,
+          "out_mean_abs": 0.000144,
+          "out_rel_l2": 0.002742,
+          "finite": true,
+          "lse_max_abs": 1e-06,
+          "lse_mean_abs": 0.0,
+          "lse_finite": true,
+          "tree_lse_max_abs": 1e-06,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "fasttree_forest_split_author_default": {
+          "out_max_abs": 0.002154,
+          "out_mean_abs": 0.000144,
+          "out_rel_l2": 0.002742,
+          "finite": true,
+          "lse_max_abs": 1e-06,
+          "lse_mean_abs": 0.0,
+          "lse_finite": true,
+          "tree_lse_max_abs": 1e-06,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "binflash_split_gqa_natural_t16x32": {
+          "out_max_abs": 0.002154,
+          "out_mean_abs": 0.000145,
+          "out_rel_l2": 0.002746,
+          "finite": true,
+          "lse_max_abs": 0.000152,
+          "lse_mean_abs": 8e-06,
+          "lse_finite": true,
+          "tree_lse_max_abs": 0.00627,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "binflash_split_gqa_natural_auto": {
+          "out_max_abs": 0.002154,
+          "out_mean_abs": 0.000145,
+          "out_rel_l2": 0.002746,
+          "finite": true,
+          "lse_max_abs": 0.000152,
+          "lse_mean_abs": 8e-06,
+          "lse_finite": true,
+          "tree_lse_max_abs": 0.00627,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "binflash_split_released_replicated_t16x32": {
+          "out_max_abs": 0.002154,
+          "out_mean_abs": 0.000145,
+          "out_rel_l2": 0.002746,
+          "finite": true,
+          "lse_max_abs": 0.000152,
+          "lse_mean_abs": 8e-06,
+          "lse_finite": true,
+          "tree_lse_max_abs": 0.00627,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "binflash_split_released_replicated_auto": {
+          "out_max_abs": 0.002154,
+          "out_mean_abs": 0.000145,
+          "out_rel_l2": 0.002746,
+          "finite": true,
+          "lse_max_abs": 0.000152,
+          "lse_mean_abs": 8e-06,
+          "lse_finite": true,
+          "tree_lse_max_abs": 0.00627,
+          "pass_output": true,
+          "pass_lse": true
+        }
+      }
+    },
+    {
+      "label": "B4_N96_hom",
+      "B": 4,
+      "N": 96,
+      "P": 512,
+      "shared_stream": true,
+      "backends": {
+        "ours_gw_fused_v3": {
+          "out_max_abs": 0.001511,
+          "out_mean_abs": 0.00012,
+          "out_rel_l2": 0.002189,
+          "finite": true,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "ours_orig_qattn_fused_v3": {
+          "out_max_abs": 0.001511,
+          "out_mean_abs": 0.000121,
+          "out_rel_l2": 0.002197,
+          "finite": true,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "ours_dfs_fused_v3": {
+          "out_max_abs": 0.001511,
+          "out_mean_abs": 0.000121,
+          "out_rel_l2": 0.002196,
+          "finite": true,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "rel_sdpa_cuda_mask": {
+          "out_max_abs": 0.001511,
+          "out_mean_abs": 8.1e-05,
+          "out_rel_l2": 0.001662,
+          "finite": true,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "rel_spancast_cuda_mask": {
+          "out_max_abs": 0.002395,
+          "out_mean_abs": 0.000144,
+          "out_rel_l2": 0.002743,
+          "finite": true,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "flashmask_fa2_split": {
+          "out_max_abs": 0.002395,
+          "out_mean_abs": 0.000144,
+          "out_rel_l2": 0.002748,
+          "finite": true,
+          "lse_max_abs": 1e-06,
+          "lse_mean_abs": 0.0,
+          "lse_finite": true,
+          "tree_lse_max_abs": 1e-06,
+          "shared_stream": true,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "flashmask_fa2_native": {
+          "out_max_abs": 0.001511,
+          "out_mean_abs": 0.00012,
+          "out_rel_l2": 0.002186,
+          "finite": true,
+          "lse_max_abs": 1e-06,
+          "lse_mean_abs": 0.0,
+          "lse_finite": true,
+          "shared_stream": true,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "fasttree_forest_split_small_static": {
+          "out_max_abs": 0.002395,
+          "out_mean_abs": 0.000144,
+          "out_rel_l2": 0.002748,
+          "finite": true,
+          "lse_max_abs": 1e-06,
+          "lse_mean_abs": 0.0,
+          "lse_finite": true,
+          "tree_lse_max_abs": 1e-06,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "fasttree_forest_split_small_adaptive": {
+          "out_max_abs": 0.002395,
+          "out_mean_abs": 0.000144,
+          "out_rel_l2": 0.002748,
+          "finite": true,
+          "lse_max_abs": 1e-06,
+          "lse_mean_abs": 0.0,
+          "lse_finite": true,
+          "tree_lse_max_abs": 1e-06,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "fasttree_forest_split_author_default": {
+          "out_max_abs": 0.002395,
+          "out_mean_abs": 0.000144,
+          "out_rel_l2": 0.002748,
+          "finite": true,
+          "lse_max_abs": 1e-06,
+          "lse_mean_abs": 0.0,
+          "lse_finite": true,
+          "tree_lse_max_abs": 1e-06,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "binflash_split_gqa_natural_t16x32": {
+          "out_max_abs": 0.002395,
+          "out_mean_abs": 0.000144,
+          "out_rel_l2": 0.002753,
+          "finite": true,
+          "lse_max_abs": 0.000207,
+          "lse_mean_abs": 9e-06,
+          "lse_finite": true,
+          "tree_lse_max_abs": 0.00473,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "binflash_split_gqa_natural_auto": {
+          "out_max_abs": 0.002395,
+          "out_mean_abs": 0.000144,
+          "out_rel_l2": 0.002753,
+          "finite": true,
+          "lse_max_abs": 0.000207,
+          "lse_mean_abs": 9e-06,
+          "lse_finite": true,
+          "tree_lse_max_abs": 0.00473,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "binflash_split_released_replicated_t16x32": {
+          "out_max_abs": 0.002395,
+          "out_mean_abs": 0.000144,
+          "out_rel_l2": 0.002753,
+          "finite": true,
+          "lse_max_abs": 0.000207,
+          "lse_mean_abs": 9e-06,
+          "lse_finite": true,
+          "tree_lse_max_abs": 0.00473,
+          "pass_output": true,
+          "pass_lse": true
+        },
+        "binflash_split_released_replicated_auto": {
+          "out_max_abs": 0.002395,
+          "out_mean_abs": 0.000144,
+          "out_rel_l2": 0.002753,
+          "finite": true,
+          "lse_max_abs": 0.000207,
+          "lse_mean_abs": 9e-06,
+          "lse_finite": true,
+          "tree_lse_max_abs": 0.00473,
+          "pass_output": true,
+          "pass_lse": true
+        }
+      }
+    }
+  ]
+}

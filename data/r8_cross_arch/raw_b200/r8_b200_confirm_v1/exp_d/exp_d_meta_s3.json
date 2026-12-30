@@ -1,0 +1,382 @@
+{
+  "protocol_id": "r8_exp_d_sidecar_confirm_v1",
+  "session_id": 3,
+  "seed": 98404,
+  "smoke": false,
+  "elapsed_s": 12.79,
+  "provenance": {
+    "timestamp_utc": "2026-12-25T13:01:36Z",
+    "python": "3.12.1",
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.35",
+    "git": {
+      "commit_sha": "unknown",
+      "error": "Command '['git', 'rev-parse', 'HEAD']' returned non-zero exit status 128."
+    },
+    "env_overrides": {
+      "TMPDIR": "/workspace/.cache/work_tmp/tmp",
+      "TRITON_CACHE_DIR": "/workspace/.cache/work_tmp/triton",
+      "TORCH_EXTENSIONS_DIR": "/workspace/.cache/work_tmp/torch_ext",
+      "HF_HOME": "",
+      "CUDA_VISIBLE_DEVICES": ""
+    },
+    "torch": "2.8.0+cu128",
+    "cuda_runtime": "12.8",
+    "cuda_available": true,
+    "gpu": {
+      "name": "NVIDIA B200",
+      "compute_capability": "10.0",
+      "total_memory_bytes": 191512838144,
+      "multi_processor_count": 148,
+      "driver_version": "620.70.10"
+    },
+    "triton": "3.4.0",
+    "transformers": "5.23.0",
+    "flashinfer": null,
+    "numpy": "2.2.6",
+    "datasets": null
+  },
+  "telemetry_pre": {
+    "gpu_state": {
+      "name": "NVIDIA B200",
+      "clock_gr_mhz": "652",
+      "clock_mem_mhz": "3996",
+      "temp_c": "28.97",
+      "power_w": "203.94",
+      "mem_used_mib": "4",
+      "mem_total_mib": "183359",
+      "util_gpu_pct": "0",
+      "pstate": "P0"
+    },
+    "compute_processes": []
+  },
+  "telemetry_post": {
+    "gpu_state": {
+      "name": "NVIDIA B200",
+      "clock_gr_mhz": "1965",
+      "clock_mem_mhz": "3996",
+      "temp_c": "32.19",
+      "power_w": "412.04",
+      "mem_used_mib": "820",
+      "mem_total_mib": "183359",
+      "util_gpu_pct": "11",
+      "pstate": "P0"
+    },
+    "compute_processes": [
+      "1, /bin/dumb-init, 808 MiB"
+    ]
+  },
+  "summary": {
+    "beauty_seed1": {
+      "ours_dfs_fused_v3": {
+        "ok": true,
+        "median_ms": 10.8364,
+        "qps_median": 5906.0,
+        "n_users": 1024,
+        "certified_pct": 100.0,
+        "fallback_pct": 70.312,
+        "fp64_set_agree_pct": 100.0,
+        "fp64_ord_agree_pct": 100.0
+      },
+      "ours_orig_qattn_fused_v3": {
+        "ok": true,
+        "median_ms": 10.7708,
+        "qps_median": 5942.0,
+        "n_users": 1024,
+        "certified_pct": 100.0,
+        "fallback_pct": 70.312,
+        "fp64_set_agree_pct": 100.0,
+        "fp64_ord_agree_pct": 100.0
+      },
+      "ours_gw_fused_v3": {
+        "ok": true,
+        "median_ms": 10.5224,
+        "qps_median": 6082.3,
+        "n_users": 1024,
+        "certified_pct": 100.0,
+        "fallback_pct": 70.312,
+        "fp64_set_agree_pct": 100.0,
+        "fp64_ord_agree_pct": 100.0
+      },
+      "rel_sdpa_cuda_mask": {
+        "ok": true,
+        "median_ms": 11.9396,
+        "qps_median": 5360.3,
+        "n_users": 1024,
+        "certified_pct": 100.0,
+        "fallback_pct": 70.312,
+        "fp64_set_agree_pct": 100.0,
+        "fp64_ord_agree_pct": 99.902
+      },
+      "rel_flex": {
+        "ok": true,
+        "median_ms": 12.1684,
+        "qps_median": 5259.5,
+        "n_users": 1024,
+        "certified_pct": 100.0,
+        "fallback_pct": 70.312,
+        "fp64_set_agree_pct": 100.0,
+        "fp64_ord_agree_pct": 100.0
+      }
+    },
+    "beauty_seed2": {
+      "ours_dfs_fused_v3": {
+        "ok": true,
+        "median_ms": 10.5468,
+        "qps_median": 6068.2,
+        "n_users": 1024,
+        "certified_pct": 100.0,
+        "fallback_pct": 69.922,
+        "fp64_set_agree_pct": 100.0,
+        "fp64_ord_agree_pct": 100.0
+      },
+      "rel_sdpa_cuda_mask": {
+        "ok": true,
+        "median_ms": 12.1155,
+        "qps_median": 5282.5,
+        "n_users": 1024,
+        "certified_pct": 100.0,
+        "fallback_pct": 69.922,
+        "fp64_set_agree_pct": 100.0,
+        "fp64_ord_agree_pct": 99.902
+      },
+      "rel_flex": {
+        "ok": true,
+        "median_ms": 12.3518,
+        "qps_median": 5181.4,
+        "n_users": 1024,
+        "certified_pct": 100.0,
+        "fallback_pct": 69.922,
+        "fp64_set_agree_pct": 100.0,
+        "fp64_ord_agree_pct": 100.0
+      },
+      "ours_gw_fused_v3": {
+        "ok": true,
+        "median_ms": 10.5541,
+        "qps_median": 6064.0,
+        "n_users": 1024,
+        "certified_pct": 100.0,
+        "fallback_pct": 69.922,
+        "fp64_set_agree_pct": 100.0,
+        "fp64_ord_agree_pct": 100.0
+      },
+      "ours_orig_qattn_fused_v3": {
+        "ok": true,
+        "median_ms": 10.7329,
+        "qps_median": 5962.9,
+        "n_users": 1024,
+        "certified_pct": 100.0,
+        "fallback_pct": 69.922,
+        "fp64_set_agree_pct": 100.0,
+        "fp64_ord_agree_pct": 100.0
+      }
+    },
+    "beauty_seed3": {
+      "ours_orig_qattn_fused_v3": {
+        "ok": true,
+        "median_ms": 10.6861,
+        "qps_median": 5989.1,
+        "n_users": 1024,
+        "certified_pct": 100.0,
+        "fallback_pct": 71.094,
+        "fp64_set_agree_pct": 100.0,
+        "fp64_ord_agree_pct": 100.0
+      },
+      "rel_flex": {
+        "ok": true,
+        "median_ms": 12.2747,
+        "qps_median": 5214.0,
+        "n_users": 1024,
+        "certified_pct": 100.0,
+        "fallback_pct": 71.191,
+        "fp64_set_agree_pct": 100.0,
+        "fp64_ord_agree_pct": 100.0
+      },
+      "rel_sdpa_cuda_mask": {
+        "ok": true,
+        "median_ms": 11.5986,
+        "qps_median": 5517.9,
+        "n_users": 1024,
+        "certified_pct": 100.0,
+        "fallback_pct": 71.094,
+        "fp64_set_agree_pct": 100.0,
+        "fp64_ord_agree_pct": 100.0
+      },
+      "ours_dfs_fused_v3": {
+        "ok": true,
+        "median_ms": 10.2636,
+        "qps_median": 6235.6,
+        "n_users": 1024,
+        "certified_pct": 100.0,
+        "fallback_pct": 71.191,
+        "fp64_set_agree_pct": 100.0,
+        "fp64_ord_agree_pct": 100.0
+      },
+      "ours_gw_fused_v3": {
+        "ok": true,
+        "median_ms": 10.0023,
+        "qps_median": 6398.6,
+        "n_users": 1024,
+        "certified_pct": 100.0,
+        "fallback_pct": 71.094,
+        "fp64_set_agree_pct": 100.0,
+        "fp64_ord_agree_pct": 100.0
+      }
+    },
+    "sports_seed1": {
+      "rel_sdpa_cuda_mask": {
+        "ok": true,
+        "median_ms": 12.7367,
+        "qps_median": 5024.9,
+        "n_users": 1024,
+        "certified_pct": 100.0,
+        "fallback_pct": 78.906,
+        "fp64_set_agree_pct": 100.0,
+        "fp64_ord_agree_pct": 99.902
+      },
+      "rel_flex": {
+        "ok": true,
+        "median_ms": 12.5994,
+        "qps_median": 5079.6,
+        "n_users": 1024,
+        "certified_pct": 100.0,
+        "fallback_pct": 78.906,
+        "fp64_set_agree_pct": 100.0,
+        "fp64_ord_agree_pct": 99.805
+      },
+      "ours_dfs_fused_v3": {
+        "ok": true,
+        "median_ms": 11.0641,
+        "qps_median": 5784.5,
+        "n_users": 1024,
+        "certified_pct": 100.0,
+        "fallback_pct": 78.906,
+        "fp64_set_agree_pct": 100.0,
+        "fp64_ord_agree_pct": 99.902
+      },
+      "ours_gw_fused_v3": {
+        "ok": true,
+        "median_ms": 10.7901,
+        "qps_median": 5931.4,
+        "n_users": 1024,
+        "certified_pct": 100.0,
+        "fallback_pct": 78.906,
+        "fp64_set_agree_pct": 100.0,
+        "fp64_ord_agree_pct": 99.805
+      },
+      "ours_orig_qattn_fused_v3": {
+        "ok": true,
+        "median_ms": 11.4257,
+        "qps_median": 5601.4,
+        "n_users": 1024,
+        "certified_pct": 100.0,
+        "fallback_pct": 78.906,
+        "fp64_set_agree_pct": 100.0,
+        "fp64_ord_agree_pct": 99.902
+      }
+    },
+    "sports_seed2": {
+      "ours_dfs_fused_v3": {
+        "ok": true,
+        "median_ms": 11.0635,
+        "qps_median": 5784.8,
+        "n_users": 1024,
+        "certified_pct": 100.0,
+        "fallback_pct": 80.859,
+        "fp64_set_agree_pct": 100.0,
+        "fp64_ord_agree_pct": 100.0
+      },
+      "rel_sdpa_cuda_mask": {
+        "ok": true,
+        "median_ms": 12.197,
+        "qps_median": 5247.2,
+        "n_users": 1024,
+        "certified_pct": 100.0,
+        "fallback_pct": 80.859,
+        "fp64_set_agree_pct": 100.0,
+        "fp64_ord_agree_pct": 100.0
+      },
+      "rel_flex": {
+        "ok": true,
+        "median_ms": 12.8945,
+        "qps_median": 4963.3,
+        "n_users": 1024,
+        "certified_pct": 100.0,
+        "fallback_pct": 80.859,
+        "fp64_set_agree_pct": 100.0,
+        "fp64_ord_agree_pct": 100.0
+      },
+      "ours_gw_fused_v3": {
+        "ok": true,
+        "median_ms": 10.813,
+        "qps_median": 5918.8,
+        "n_users": 1024,
+        "certified_pct": 100.0,
+        "fallback_pct": 80.859,
+        "fp64_set_agree_pct": 100.0,
+        "fp64_ord_agree_pct": 100.0
+      },
+      "ours_orig_qattn_fused_v3": {
+        "ok": true,
+        "median_ms": 11.0683,
+        "qps_median": 5782.3,
+        "n_users": 1024,
+        "certified_pct": 100.0,
+        "fallback_pct": 80.859,
+        "fp64_set_agree_pct": 100.0,
+        "fp64_ord_agree_pct": 100.0
+      }
+    },
+    "sports_seed3": {
+      "ours_gw_fused_v3": {
+        "ok": true,
+        "median_ms": 11.2487,
+        "qps_median": 5689.6,
+        "n_users": 1024,
+        "certified_pct": 100.0,
+        "fallback_pct": 85.742,
+        "fp64_set_agree_pct": 100.0,
+        "fp64_ord_agree_pct": 100.0
+      },
+      "rel_sdpa_cuda_mask": {
+        "ok": true,
+        "median_ms": 13.1771,
+        "qps_median": 4856.9,
+        "n_users": 1024,
+        "certified_pct": 100.0,
+        "fallback_pct": 85.742,
+        "fp64_set_agree_pct": 100.0,
+        "fp64_ord_agree_pct": 100.0
+      },
+      "ours_orig_qattn_fused_v3": {
+        "ok": true,
+        "median_ms": 11.4212,
+        "qps_median": 5603.6,
+        "n_users": 1024,
+        "certified_pct": 100.0,
+        "fallback_pct": 85.742,
+        "fp64_set_agree_pct": 100.0,
+        "fp64_ord_agree_pct": 100.0
+      },
+      "rel_flex": {
+        "ok": true,
+        "median_ms": 12.8914,
+        "qps_median": 4964.5,
+        "n_users": 1024,
+        "certified_pct": 100.0,
+        "fallback_pct": 85.742,
+        "fp64_set_agree_pct": 100.0,
+        "fp64_ord_agree_pct": 100.0
+      },
+      "ours_dfs_fused_v3": {
+        "ok": true,
+        "median_ms": 11.3484,
+        "qps_median": 5639.6,
+        "n_users": 1024,
+        "certified_pct": 100.0,
+        "fallback_pct": 85.742,
+        "fp64_set_agree_pct": 100.0,
+        "fp64_ord_agree_pct": 100.0
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "provenance": {
+    "timestamp_utc": "2026-12-23T13:08:16Z",
+    "python": "3.12.13",
+    "platform": "Linux-6.17.0-1017-oem-x86_64-with-glibc2.39",
+    "git": {
+      "commit_sha": "1cdb57d7cb338db96972ef0d86b6a42e42243d17",
+      "dirty": true
+    },
+    "env_overrides": {
+      "TMPDIR": "<redacted_local_path>",
+      "TRITON_CACHE_DIR": "<redacted_local_path>",
+      "TORCH_EXTENSIONS_DIR": "<redacted_local_path>",
+      "HF_HOME": "<redacted_local_path>",
+      "CUDA_VISIBLE_DEVICES": ""
+    },
+    "torch": "2.8.0+cu128",
+    "cuda_runtime": "12.8",
+    "cuda_available": true,
+    "gpu": {
+      "name": "NVIDIA RTX 4000 Ada Generation",
+      "compute_capability": "8.9",
+      "total_memory_bytes": 20980629504,
+      "multi_processor_count": 48,
+      "driver_version": "580.126.09"
+    },
+    "triton": "3.4.0",
+    "transformers": "5.23.0",
+    "flashinfer": "0.6.8.post1",
+    "numpy": "2.2.6",
+    "datasets": "4.8.4"
+  },
+  "frozen_at": "end_of_phase_1",
+  "source_sha256": {
+    "src/journal_v2/__init__.py": "adde90d52ba9e34fc48fa8e53c8739fc24c6a0cebb11917f00c2b011b8d730b0",
+    "src/journal_v2/kernels_v3.py": "926268bf5bb7faae1666a20cfef966c3460595d9d1d973ba9e750cf262e9a10b",
+    "src/journal_v2/meta_cuda.cu": "0adabb2054c6c5e759cc3058fec94420e122169650090145402e78d37d0c64f4",
+    "src/journal_v2/meta_cuda.py": "aec9c364eba8c4de4a08ccaff72de16ce08bb384171ff4e5d043b057d3ccc222",
+    "src/journal_v2/stats_and_telemetry.py": "39af6127154b3f54210e75bd9f3da595aabaaadd164b2afd6a6f92d2be1902f8",
+    "src/journal_v2/synthetic_trees.py": "629150032921c366ec244ce1d6ea23fed969c552d2dad07485433be7f86c61ff"
+  },
+  "notes": "Frozen before Phase 2-7 confirmatory runs; any post-freeze edit requires an explicit protocol amendment."
+}

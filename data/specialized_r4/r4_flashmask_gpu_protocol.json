@@ -1,0 +1,88 @@
+{
+  "protocol_id": "qattention_r4_flashmask_gpu_prep_v1",
+  "purpose": "Resolve the FlashMask preparation asymmetry uncovered in Revision 3 by implementing a symmetric single-launch GPU-resident CUDA C++ index builder for Paddle FlashMask FA2 (2-channel native and 1-channel split) directly from the same GPU-resident tree representation available to QAttention, while preserving CPU-built FlashMask as an explicit control and reporting fixed QAttention members alongside the per-configuration oracle.",
+  "hardware": "Local NVIDIA RTX 4000 Ada Generation (sm_89, 20 GB VRAM). Zero Modal spend. Zero optimization of QAttention. Zero model training.",
+  "source_protocol": "paper/clustercomputing_r3/data/specialized_baseline_protocol.json",
+  "provenance_commits": {
+    "fasttree": "167928b56513d8ac4ae4948da70b9f6ef07d8f5f",
+    "paddle_flashmask": "7688495538f4d6c1893f084dd238a402e8f68ab6 (Paddle 3.3.1, FA2 dispatch)",
+    "binflash": "247831741f7956f8963e6a0c3d179adeccbc6d20"
+  },
+  "smollm3_attention_benchmark": {
+    "HQ": 16, "HKV": 4, "GQA": 4, "D": 128, "dtype": "bfloat16", "P": 512, "L": 36,
+    "b1_tree_ids": {
+      "N32_code": 0, "N32_nlg": 60, "N32_math": 120,
+      "N96_code": 2, "N96_nlg": 62, "N96_math": 122,
+      "N192_code": 4, "N192_nlg": 64, "N192_math": 124
+    },
+    "b4_heterogeneous_batches": {
+      "B4_N32_het": [0, 5, 60, 120],
+      "B4_N96_het": [2, 7, 62, 122],
+      "B4_N192_het": [4, 9, 64, 124]
+    },
+    "n_sessions": 5,
+    "backends": [
+      "ours_orig_qattn_fused_v3",
+      "ours_gw_fused_v3",
+      "ours_dfs_fused_v3",
+      "flashmask_fa2_native_gpu_prep",
+      "flashmask_fa2_native_cpu_prep",
+      "flashmask_fa2_split_gpu_prep",
+      "flashmask_fa2_split_cpu_prep",
+      "rel_spancast_cuda_mask",
+      "fasttree_split",
+      "binflash_split_gqa",
+      "rel_sdpa_cuda_mask"
+    ],
+    "timing_metrics": [
+      "prep_event_us",
+      "prep_host_us",
+      "exec_36l_event_us",
+      "exec_36l_host_us",
+      "total_36l_event_us",
+      "total_36l_host_us"
+    ],
+    "primary_metric": "total_36l_host_us",
+    "note": "CUDA-event and synchronized host-wall metrics are measured directly and separately; never assume cross-boundary additivity. GPU-resident builders emit both event and host totals; CPU-resident builders emit null for event prep/total metrics. Pre-wrapped zero-copy Paddle DLPack workspaces are allocated once outside timed loops on the shared Paddle+Torch CUDA stream."
+  },
+  "smollm3_full_model_verification": {
+    "model": "HuggingFaceTB/SmolLM3-3B",
+    "dtype": "bfloat16",
+    "n_steps": 30,
+    "step_selection": "Strided 1-of-3 across all 30 prompts (10 code, 10 nlg, 10 math) in .cache/artifacts/final_confirmation/smollm3_fixed_steps.json (indices 0,3,6,...,87).",
+    "n_sessions": 5,
+    "backends": [
+      "ours_orig_qattn_fused_v3",
+      "ours_gw_fused_v3",
+      "ours_dfs_fused_v3",
+      "flashmask_fa2_native_gpu_prep",
+      "flashmask_fa2_native_cpu_prep",
+      "flashmask_fa2_split_gpu_prep",
+      "flashmask_fa2_split_cpu_prep",
+      "rel_spancast_cuda_mask",
+      "fasttree_split",
+      "binflash_split_gqa",
+      "rel_sdpa_cuda_mask"
+    ],
+    "order_policy": "Randomized backend order per session.",
+    "timing_metrics": [
+      "prep_event_ms",
+      "prep_host_ms",
+      "verify_event_ms",
+      "verify_host_ms",
+      "total_step_event_ms",
+      "total_step_host_ms",
+      "attn_36L_event_ms"
+    ],
+    "primary_metric": "total_step_host_ms",
+    "uncertainty": "Two-way cluster bootstrap (10,000 resamples, RNG seed 20260401) simultaneously resampling the 5 fresh OS sessions and 30 prompts with replacement, plus strict 5-session [min, max] ranges."
+  },
+  "bf16_correctness_tolerances": {
+    "output_max_abs": 0.05,
+    "output_mean_abs": 0.005,
+    "output_rel_l2": 0.015,
+    "lse_max_abs": 0.05,
+    "gpu_vs_cpu_flashmask_max_abs": 0.0
+  },
+  "non_optimization_policy": "All QAttention V3 kernels and CUDA builders are strictly frozen. Every external baseline victory (including GPU-prepared FlashMask FA2 Native) is preserved and reported candidly."
+}

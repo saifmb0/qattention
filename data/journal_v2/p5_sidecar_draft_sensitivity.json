@@ -1,0 +1,383 @@
+{
+  "provenance": {
+    "timestamp_utc": "2026-12-23T13:57:17Z",
+    "python": "3.12.13",
+    "platform": "Linux-6.17.0-1017-oem-x86_64-with-glibc2.39",
+    "git": {
+      "commit_sha": "1cdb57d7cb338db96972ef0d86b6a42e42243d17",
+      "dirty": true
+    },
+    "env_overrides": {
+      "TMPDIR": "<redacted_local_path>",
+      "TRITON_CACHE_DIR": "<redacted_local_path>",
+      "TORCH_EXTENSIONS_DIR": "<redacted_local_path>",
+      "HF_HOME": "<redacted_local_path>",
+      "CUDA_VISIBLE_DEVICES": ""
+    },
+    "torch": "2.8.0+cu128",
+    "cuda_runtime": "12.8",
+    "cuda_available": true,
+    "gpu": {
+      "name": "NVIDIA RTX 4000 Ada Generation",
+      "compute_capability": "8.9",
+      "total_memory_bytes": 20980629504,
+      "multi_processor_count": 48,
+      "driver_version": "580.126.09"
+    },
+    "triton": "3.4.0",
+    "transformers": "5.23.0",
+    "flashinfer": "0.6.8.post1",
+    "numpy": "2.2.6",
+    "datasets": "4.8.4"
+  },
+  "telemetry_pre": {
+    "gpu_state": {
+      "name": "NVIDIA RTX 4000 Ada Generation",
+      "clock_gr_mhz": "210",
+      "clock_mem_mhz": "405",
+      "temp_c": "50",
+      "power_w": "13.36",
+      "mem_used_mib": "579",
+      "mem_total_mib": "20475",
+      "util_gpu_pct": "0",
+      "pstate": "P8"
+    },
+    "compute_processes": []
+  },
+  "datasets": {
+    "beauty_seed1": {
+      "draft_cardinality_sweep_B64": {
+        "100": {
+          "mean_tree_nodes": 90.7,
+          "max_tree_nodes": 133,
+          "backends": {
+            "ours_gw_fused_v3": {
+              "median_ms": 20.437,
+              "qps": 3131.6,
+              "mean_passes": 2.344,
+              "pass1_cert_frac": 0.096
+            },
+            "ours_orig_qattn_fused_v3": {
+              "median_ms": 19.039,
+              "qps": 3361.6,
+              "mean_passes": 2.344,
+              "pass1_cert_frac": 0.096
+            },
+            "ours_dfs_fused_v3": {
+              "median_ms": 19.031,
+              "qps": 3363.0,
+              "mean_passes": 2.344,
+              "pass1_cert_frac": 0.096
+            },
+            "rel_sdpa_cuda_mask": {
+              "median_ms": 19.809,
+              "qps": 3230.8,
+              "mean_passes": 2.344,
+              "pass1_cert_frac": 0.096
+            },
+            "rel_flex": {
+              "median_ms": 21.93,
+              "qps": 2918.4,
+              "mean_passes": 2.344,
+              "pass1_cert_frac": 0.096
+            }
+          }
+        },
+        "250": {
+          "mean_tree_nodes": 189.8,
+          "max_tree_nodes": 262,
+          "backends": {
+            "ours_gw_fused_v3": {
+              "median_ms": 21.307,
+              "qps": 3003.7,
+              "mean_passes": 2.021,
+              "pass1_cert_frac": 0.184
+            },
+            "ours_orig_qattn_fused_v3": {
+              "median_ms": 21.607,
+              "qps": 2962.0,
+              "mean_passes": 2.021,
+              "pass1_cert_frac": 0.184
+            },
+            "ours_dfs_fused_v3": {
+              "median_ms": 21.591,
+              "qps": 2964.2,
+              "mean_passes": 2.021,
+              "pass1_cert_frac": 0.184
+            },
+            "rel_sdpa_cuda_mask": {
+              "median_ms": 25.001,
+              "qps": 2559.9,
+              "mean_passes": 2.021,
+              "pass1_cert_frac": 0.184
+            },
+            "rel_flex": {
+              "median_ms": 25.949,
+              "qps": 2466.4,
+              "mean_passes": 2.021,
+              "pass1_cert_frac": 0.184
+            }
+          }
+        },
+        "500": {
+          "mean_tree_nodes": 326.3,
+          "max_tree_nodes": 413,
+          "backends": {
+            "ours_gw_fused_v3": {
+              "median_ms": 26.312,
+              "qps": 2432.4,
+              "mean_passes": 1.826,
+              "pass1_cert_frac": 0.279
+            },
+            "ours_orig_qattn_fused_v3": {
+              "median_ms": 26.763,
+              "qps": 2391.4,
+              "mean_passes": 1.826,
+              "pass1_cert_frac": 0.279
+            },
+            "ours_dfs_fused_v3": {
+              "median_ms": 26.829,
+              "qps": 2385.4,
+              "mean_passes": 1.826,
+              "pass1_cert_frac": 0.279
+            },
+            "rel_sdpa_cuda_mask": {
+              "median_ms": 33.912,
+              "qps": 1887.3,
+              "mean_passes": 1.826,
+              "pass1_cert_frac": 0.279
+            },
+            "rel_flex": {
+              "median_ms": 31.948,
+              "qps": 2003.2,
+              "mean_passes": 1.826,
+              "pass1_cert_frac": 0.279
+            }
+          }
+        },
+        "1000": {
+          "mean_tree_nodes": 544.6,
+          "max_tree_nodes": 678,
+          "backends": {
+            "ours_gw_fused_v3": {
+              "median_ms": 33.969,
+              "qps": 1884.1,
+              "mean_passes": 1.641,
+              "pass1_cert_frac": 0.4
+            },
+            "ours_orig_qattn_fused_v3": {
+              "median_ms": 34.608,
+              "qps": 1849.3,
+              "mean_passes": 1.641,
+              "pass1_cert_frac": 0.4
+            },
+            "ours_dfs_fused_v3": {
+              "median_ms": 34.199,
+              "qps": 1871.4,
+              "mean_passes": 1.641,
+              "pass1_cert_frac": 0.4
+            },
+            "rel_sdpa_cuda_mask": {
+              "median_ms": 51.757,
+              "qps": 1236.6,
+              "mean_passes": 1.641,
+              "pass1_cert_frac": 0.4
+            },
+            "rel_flex": {
+              "median_ms": 41.926,
+              "qps": 1526.5,
+              "mean_passes": 1.641,
+              "pass1_cert_frac": 0.4
+            }
+          }
+        }
+      },
+      "matched_n500_offline_gen_b64": {
+        "exact_static_skeleton_ms_per_user": 11.1886,
+        "approx_beam_triton_W500_K500": {
+          "status": "ok",
+          "cardinality": 500,
+          "ms_per_user": 0.8133,
+          "recall_at_500_vs_exact": 0.9587
+        },
+        "als_500_total_amort_ms_per_user": 0.0934,
+        "als_fit_total_s": 2.036
+      }
+    },
+    "sports_seed1": {
+      "draft_cardinality_sweep_B64": {
+        "100": {
+          "mean_tree_nodes": 95.5,
+          "max_tree_nodes": 129,
+          "backends": {
+            "ours_gw_fused_v3": {
+              "median_ms": 18.439,
+              "qps": 3470.8,
+              "mean_passes": 2.658,
+              "pass1_cert_frac": 0.01
+            },
+            "ours_orig_qattn_fused_v3": {
+              "median_ms": 19.491,
+              "qps": 3283.5,
+              "mean_passes": 2.658,
+              "pass1_cert_frac": 0.01
+            },
+            "ours_dfs_fused_v3": {
+              "median_ms": 18.938,
+              "qps": 3379.4,
+              "mean_passes": 2.658,
+              "pass1_cert_frac": 0.01
+            },
+            "rel_sdpa_cuda_mask": {
+              "median_ms": 19.173,
+              "qps": 3338.0,
+              "mean_passes": 2.658,
+              "pass1_cert_frac": 0.01
+            },
+            "rel_flex": {
+              "median_ms": 20.682,
+              "qps": 3094.4,
+              "mean_passes": 2.658,
+              "pass1_cert_frac": 0.01
+            }
+          }
+        },
+        "250": {
+          "mean_tree_nodes": 202.8,
+          "max_tree_nodes": 268,
+          "backends": {
+            "ours_gw_fused_v3": {
+              "median_ms": 22.303,
+              "qps": 2869.5,
+              "mean_passes": 2.307,
+              "pass1_cert_frac": 0.051
+            },
+            "ours_orig_qattn_fused_v3": {
+              "median_ms": 22.576,
+              "qps": 2834.9,
+              "mean_passes": 2.307,
+              "pass1_cert_frac": 0.051
+            },
+            "ours_dfs_fused_v3": {
+              "median_ms": 22.572,
+              "qps": 2835.3,
+              "mean_passes": 2.307,
+              "pass1_cert_frac": 0.051
+            },
+            "rel_sdpa_cuda_mask": {
+              "median_ms": 25.765,
+              "qps": 2484.0,
+              "mean_passes": 2.307,
+              "pass1_cert_frac": 0.051
+            },
+            "rel_flex": {
+              "median_ms": 26.396,
+              "qps": 2424.6,
+              "mean_passes": 2.307,
+              "pass1_cert_frac": 0.051
+            }
+          }
+        },
+        "500": {
+          "mean_tree_nodes": 357.9,
+          "max_tree_nodes": 448,
+          "backends": {
+            "ours_gw_fused_v3": {
+              "median_ms": 27.475,
+              "qps": 2329.4,
+              "mean_passes": 2.0,
+              "pass1_cert_frac": 0.211
+            },
+            "ours_orig_qattn_fused_v3": {
+              "median_ms": 27.808,
+              "qps": 2301.5,
+              "mean_passes": 2.0,
+              "pass1_cert_frac": 0.211
+            },
+            "ours_dfs_fused_v3": {
+              "median_ms": 28.187,
+              "qps": 2270.6,
+              "mean_passes": 2.0,
+              "pass1_cert_frac": 0.211
+            },
+            "rel_sdpa_cuda_mask": {
+              "median_ms": 35.587,
+              "qps": 1798.4,
+              "mean_passes": 2.0,
+              "pass1_cert_frac": 0.211
+            },
+            "rel_flex": {
+              "median_ms": 33.844,
+              "qps": 1891.0,
+              "mean_passes": 2.0,
+              "pass1_cert_frac": 0.211
+            }
+          }
+        },
+        "1000": {
+          "mean_tree_nodes": 622.2,
+          "max_tree_nodes": 780,
+          "backends": {
+            "ours_gw_fused_v3": {
+              "median_ms": 38.416,
+              "qps": 1666.0,
+              "mean_passes": 1.605,
+              "pass1_cert_frac": 0.5
+            },
+            "ours_orig_qattn_fused_v3": {
+              "median_ms": 38.874,
+              "qps": 1646.4,
+              "mean_passes": 1.605,
+              "pass1_cert_frac": 0.5
+            },
+            "ours_dfs_fused_v3": {
+              "median_ms": 39.028,
+              "qps": 1639.9,
+              "mean_passes": 1.605,
+              "pass1_cert_frac": 0.5
+            },
+            "rel_sdpa_cuda_mask": {
+              "median_ms": 63.418,
+              "qps": 1009.2,
+              "mean_passes": 1.605,
+              "pass1_cert_frac": 0.5
+            },
+            "rel_flex": {
+              "median_ms": 48.855,
+              "qps": 1310.0,
+              "mean_passes": 1.605,
+              "pass1_cert_frac": 0.5
+            }
+          }
+        }
+      },
+      "matched_n500_offline_gen_b64": {
+        "exact_static_skeleton_ms_per_user": 17.5859,
+        "approx_beam_triton_W500_K500": {
+          "status": "ok",
+          "cardinality": 500,
+          "ms_per_user": 0.8106,
+          "recall_at_500_vs_exact": 0.9719
+        },
+        "als_500_total_amort_ms_per_user": 0.085,
+        "als_fit_total_s": 2.93
+      }
+    }
+  },
+  "telemetry_post": {
+    "gpu_state": {
+      "name": "NVIDIA RTX 4000 Ada Generation",
+      "clock_gr_mhz": "2175",
+      "clock_mem_mhz": "8551",
+      "temp_c": "55",
+      "power_w": "83.37",
+      "mem_used_mib": "1226",
+      "mem_total_mib": "20475",
+      "util_gpu_pct": "90",
+      "pstate": "P2"
+    },
+    "compute_processes": [
+      "162058, python3, 642 MiB"
+    ]
+  }
+}

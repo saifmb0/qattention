@@ -1,0 +1,81 @@
+{
+  "protocol_id": "r8_exp_e_negative_controls_v1",
+  "session_id": 0,
+  "seed": 98501,
+  "smoke": false,
+  "elapsed_s": 23.82,
+  "provenance": {
+    "timestamp_utc": "2026-12-25T11:23:01Z",
+    "python": "3.12.1",
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.35",
+    "git": {
+      "commit_sha": "unknown",
+      "error": "Command '['git', 'rev-parse', 'HEAD']' returned non-zero exit status 128."
+    },
+    "env_overrides": {
+      "TMPDIR": "/workspace/.cache/work_tmp/tmp",
+      "TRITON_CACHE_DIR": "/workspace/.cache/work_tmp/triton",
+      "TORCH_EXTENSIONS_DIR": "/workspace/.cache/work_tmp/torch_ext",
+      "HF_HOME": "",
+      "CUDA_VISIBLE_DEVICES": ""
+    },
+    "torch": "2.8.0+cu128",
+    "cuda_runtime": "12.8",
+    "cuda_available": true,
+    "gpu": {
+      "name": "NVIDIA H100 80GB HBM3",
+      "compute_capability": "9.0",
+      "total_memory_bytes": 85031190528,
+      "multi_processor_count": 132,
+      "driver_version": "620.70.10"
+    },
+    "triton": "3.4.0",
+    "transformers": "5.27.1",
+    "flashinfer": null,
+    "numpy": "2.2.6",
+    "datasets": null
+  },
+  "telemetry_pre": {
+    "gpu_state": {
+      "name": "NVIDIA H100 80GB HBM3",
+      "clock_gr_mhz": "345",
+      "clock_mem_mhz": "2619",
+      "temp_c": "32.38",
+      "power_w": "73.45",
+      "mem_used_mib": "4",
+      "mem_total_mib": "81559",
+      "util_gpu_pct": "0",
+      "pstate": "P0"
+    },
+    "compute_processes": []
+  },
+  "telemetry_post": {
+    "gpu_state": {
+      "name": "NVIDIA H100 80GB HBM3",
+      "clock_gr_mhz": "1980",
+      "clock_mem_mhz": "2619",
+      "temp_c": "32.62",
+      "power_w": "122.09",
+      "mem_used_mib": "745",
+      "mem_total_mib": "81559",
+      "util_gpu_pct": "0",
+      "pstate": "P0"
+    },
+    "compute_processes": [
+      "1, /bin/dumb-init, 736 MiB"
+    ]
+  },
+  "ncu_probe": {
+    "ncu_found": true,
+    "returncode": 9,
+    "permitted": false,
+    "output_tail": [
+      "==PROF== Connected to process 535 (/usr/local/bin/python3)",
+      "",
+      "==ERROR== An error was reported by the counter measurement library:",
+      "==ERROR== Failed to initialize the profiler: LibraryNotLoaded. Check that a compatible driver library is loaded.",
+      "==PROF== Trying to shutdown target application",
+      "==ERROR== The application returned an error code (9)."
+    ]
+  }
+}

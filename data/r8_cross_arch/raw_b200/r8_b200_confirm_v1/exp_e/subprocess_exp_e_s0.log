@@ -1,0 +1,6 @@
+[exp_e s0 D128_GQA1] ours_gw_fused_v3=1047.24 rel_flex=2181.27 rel_sdpa_cuda_mask=1191.17 ours_orig_qattn_fused_v3=1190.51 ours_dfs_fused_v3=1087.66
+[exp_e s0 D128_GQA4] rel_flex=2228.46 ours_gw_fused_v3=1100.2 rel_sdpa_cuda_mask=7693.31 ours_dfs_fused_v3=1090.94 ours_orig_qattn_fused_v3=1138.17
+W1225 13:02:14.055000 1850 site-packages/torch/fx/experimental/symbolic_shapes.py:6823] [0/2] _maybe_guard_rel() was called on non-relation expression Eq(s4, 1) | Eq(s5, s4)
+[exp_e s0 D512_GQA2] ours_gw_fused_v3=1612.62 rel_sdpa_cuda_mask=3436.58 rel_flex=ERR ours_orig_qattn_fused_v3=1160.15 ours_dfs_fused_v3=1150.85
+fatal: not a git repository (or any of the parent directories): .git
+[exp_e s0] DONE in 16.4s

@@ -1,0 +1,10 @@
+Loading weights:   0%|          | 0/326 [00:00<?, ?it/s]Loading weights:  10%|▉         | 32/326 [00:00<00:00, 316.78it/s]Loading weights:  21%|██        | 67/326 [00:00<00:00, 322.31it/s]Loading weights:  31%|███▏      | 102/326 [00:00<00:00, 333.30it/s]Loading weights:  46%|████▌     | 149/326 [00:00<00:00, 380.49it/s]Loading weights:  62%|██████▏   | 201/326 [00:00<00:00, 423.52it/s]Loading weights:  76%|███████▌  | 247/326 [00:00<00:00, 429.48it/s]Loading weights:  89%|████████▉ | 290/326 [00:00<00:00, 312.20it/s]Loading weights: 100%|██████████| 326/326 [00:00<00:00, 357.86it/s]
+[exp_a s3] Warming all 3 kernels across P=[32, 64, 128, 256, 512, 1024] and both contexts...
+[exp_a s3] trace 1/30 (code, N=96) in 5.1s
+[exp_a s3] trace 6/30 (code, N=96) in 30.9s
+[exp_a s3] trace 12/30 (nlg, N=89) in 61.5s
+[exp_a s3] trace 18/30 (nlg, N=87) in 91.3s
+[exp_a s3] trace 24/30 (math, N=80) in 121.3s
+[exp_a s3] trace 30/30 (math, N=81) in 151.4s
+fatal: not a git repository (or any of the parent directories): .git
+[exp_a s3] DONE in 151.4s -> /evidence/r8_h100_confirm_v3_abc/exp_a/exp_a_s3.jsonl

@@ -1,0 +1,148 @@
+{
+  "run_name": "beauty_seed2",
+  "seed": 202602,
+  "encoder": "sentence-transformers/sentence-t5-base",
+  "rqvae": {
+    "method": "Trained RQ-VAE (MLP 768->512->256->128->32, 3x256 codebooks, k-means init, beta=0.25, straight-through VQ, sqrt(d_in) input scaling)",
+    "seed": 202602,
+    "epochs": 400,
+    "beta": 0.25,
+    "input_scale": 27.7128,
+    "dead_code_revivals": 422,
+    "train_time_s": 10.1,
+    "final_recon_mse_scaled": 0.170465,
+    "final_recon_mse_unit": 0.000222,
+    "final_vq_loss_scaled": 0.014523,
+    "unique_3code_prefixes": 11842,
+    "collision_rate_pct": 2.14,
+    "max_collision_code": 7,
+    "c0_used": 256,
+    "c1_used": 256,
+    "c2_used": 256
+  },
+  "catalog_trie": {
+    "num_items": 12101,
+    "num_internal_nodes_incl_root": 20637,
+    "num_internal_nodes_excl_root": 20636,
+    "depth1_nodes": 256,
+    "depth2_nodes": 8538,
+    "depth3_nodes": 11842,
+    "depth2_single_item_pct": 75.57,
+    "depth3_single_item_pct": 98.15,
+    "catalog_skeleton_nodes": 2562,
+    "catalog_skeleton_excl_root": 2561
+  },
+  "model": {
+    "n_params": 1132672,
+    "pos_emb": "learned",
+    "epochs": 25,
+    "train_time_s": 288.67,
+    "epoch_losses": [
+      4.26315,
+      3.67718,
+      3.32733,
+      3.05431,
+      2.81377,
+      2.60527,
+      2.43344,
+      2.30794,
+      2.21014,
+      2.13741,
+      2.0798,
+      2.0363,
+      1.99837,
+      1.96647,
+      1.93651,
+      1.90922,
+      1.88307,
+      1.85831,
+      1.83424,
+      1.81223,
+      1.79207,
+      1.77495,
+      1.76108,
+      1.75036,
+      1.74355
+    ],
+    "best_val_ndcg10": 0.03526
+  },
+  "test_confirm_1024_exact_fp32": {
+    "hit@5": 0.03223,
+    "hit@10": 0.04395,
+    "ndcg@10": 0.02546,
+    "n_eval": 1024
+  },
+  "als_fit_time_s": 2.0,
+  "draft_gen_time_s": 8.73,
+  "svd_256_control_saved": false,
+  "cohorts_meta": {
+    "n_algo_10k": 10000,
+    "n_val": 512,
+    "n_confirm_test": 1024,
+    "excluded_prior_stage4_overlap": 45
+  },
+  "hashes": {
+    "item_sids_sha256": "e70d6efd683b0de321fb87c0f2aeed5f14dbdf4b677fdfc154f5285fa59d5397",
+    "needed_users_sha256": "282fd8762cf5adb0a9098f08aa5fbc382ee7d7c76a8d91058bea9ceb5a8bf6e2",
+    "draft_model_1old_500_sha256": "8256c869406308cdac01787490ce98ce47b46b278e9659df07d7ae330bd847f9",
+    "draft_als_500_sha256": "544625f9b7e7aa9a5c2bac14df76fbb018f8662054eec819cc06396c06bda20c",
+    "confirm_test_cohort_sha256": "c937050d884af71b998182e0b99c2b4daa2e723917b41de50e891ae679b2df6f",
+    "stale_extra": {}
+  },
+  "spot_checks": [
+    {
+      "user_idx": 4116,
+      "reviewerID": "A1PILFZVMGBOFE",
+      "total_len": 7,
+      "draft_history_len": 5,
+      "online_history_len": 6,
+      "target_item": 7330,
+      "latest_obs_item_not_in_draft_hist": 5233,
+      "target_in_draft500": false,
+      "latest_obs_in_draft500": false,
+      "draft500_top5": [
+        4438,
+        5411,
+        5786,
+        1674,
+        9332
+      ]
+    },
+    {
+      "user_idx": 9702,
+      "reviewerID": "A2MYCLMG0D3YR7",
+      "total_len": 12,
+      "draft_history_len": 10,
+      "online_history_len": 11,
+      "target_item": 8630,
+      "latest_obs_item_not_in_draft_hist": 7408,
+      "target_in_draft500": true,
+      "latest_obs_in_draft500": true,
+      "draft500_top5": [
+        7408,
+        8420,
+        7623,
+        2893,
+        11303
+      ]
+    },
+    {
+      "user_idx": 3081,
+      "reviewerID": "A1J41K2GXGHC45",
+      "total_len": 5,
+      "draft_history_len": 3,
+      "online_history_len": 4,
+      "target_item": 10932,
+      "latest_obs_item_not_in_draft_hist": 6554,
+      "target_in_draft500": false,
+      "latest_obs_in_draft500": false,
+      "draft500_top5": [
+        6726,
+        6401,
+        5521,
+        4525,
+        5522
+      ]
+    }
+  ]
+}

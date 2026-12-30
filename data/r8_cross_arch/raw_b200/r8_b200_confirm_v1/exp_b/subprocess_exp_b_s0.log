@@ -1,0 +1,12 @@
+Loading weights:   0%|          | 0/326 [00:00<?, ?it/s]Loading weights:  26%|██▋       | 86/326 [00:00<00:00, 857.58it/s]Loading weights:  57%|█████▋    | 185/326 [00:00<00:00, 922.05it/s]Loading weights:  88%|████████▊ | 288/326 [00:00<00:00, 968.60it/s]Loading weights: 100%|██████████| 326/326 [00:00<00:00, 964.66it/s]
+[exp_b s0] Warming kernels across P=[64, 512, 1024]...
+[exp_b s0] Running dynamic CUDA Graph mutation gate (swap trace 0 -> trace 16, both N=96)...
+[exp_b s0] PASS dynamic mutation gate: 9 checks, mutated_graph_vs_eager=0.0, mutated_vs_fp64=0.002206
+[exp_b s0] trace 1/6 (idx=0, code, N=96) elapsed=4.2s
+[exp_b s0] trace 2/6 (idx=7, code, N=96) elapsed=8.4s
+[exp_b s0] trace 3/6 (idx=16, nlg, N=96) elapsed=12.7s
+[exp_b s0] trace 4/6 (idx=19, nlg, N=96) elapsed=17.1s
+[exp_b s0] trace 5/6 (idx=20, math, N=96) elapsed=21.5s
+[exp_b s0] trace 6/6 (idx=27, math, N=92) elapsed=25.9s
+fatal: not a git repository (or any of the parent directories): .git
+[exp_b s0] DONE in 26.0s -> /evidence/r8_b200_confirm_v1/exp_b/exp_b_s0.jsonl

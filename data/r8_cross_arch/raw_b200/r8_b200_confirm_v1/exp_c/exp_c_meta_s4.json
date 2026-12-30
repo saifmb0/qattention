@@ -1,0 +1,258 @@
+{
+  "protocol_id": "r8_exp_c_specialized_baselines_v1",
+  "session_id": 4,
+  "seed": 98305,
+  "smoke": false,
+  "elapsed_s": 61.45,
+  "provenance": {
+    "timestamp_utc": "2026-12-25T13:00:06Z",
+    "python": "3.12.1",
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.35",
+    "git": {
+      "commit_sha": "unknown",
+      "error": "Command '['git', 'rev-parse', 'HEAD']' returned non-zero exit status 128."
+    },
+    "env_overrides": {
+      "TMPDIR": "/workspace/.cache/work_tmp/tmp",
+      "TRITON_CACHE_DIR": "/workspace/.cache/work_tmp/triton",
+      "TORCH_EXTENSIONS_DIR": "/workspace/.cache/work_tmp/torch_ext",
+      "HF_HOME": "",
+      "CUDA_VISIBLE_DEVICES": ""
+    },
+    "torch": "2.8.0+cu128",
+    "cuda_runtime": "12.8",
+    "cuda_available": true,
+    "gpu": {
+      "name": "NVIDIA B200",
+      "compute_capability": "10.0",
+      "total_memory_bytes": 191512838144,
+      "multi_processor_count": 148,
+      "driver_version": "620.70.10"
+    },
+    "triton": "3.4.0",
+    "transformers": "5.23.0",
+    "flashinfer": null,
+    "numpy": "2.2.6",
+    "datasets": null
+  },
+  "telemetry_pre": {
+    "gpu_state": {
+      "name": "NVIDIA B200",
+      "clock_gr_mhz": "307",
+      "clock_mem_mhz": "3996",
+      "temp_c": "29.34",
+      "power_w": "200.97",
+      "mem_used_mib": "4",
+      "mem_total_mib": "183359",
+      "util_gpu_pct": "0",
+      "pstate": "P0"
+    },
+    "compute_processes": []
+  },
+  "telemetry_post": {
+    "gpu_state": {
+      "name": "NVIDIA B200",
+      "clock_gr_mhz": "1965",
+      "clock_mem_mhz": "3996",
+      "temp_c": "33.50",
+      "power_w": "388.62",
+      "mem_used_mib": "7722",
+      "mem_total_mib": "183359",
+      "util_gpu_pct": "75",
+      "pstate": "P0"
+    },
+    "compute_processes": [
+      "1, /bin/dumb-init, 7710 MiB"
+    ]
+  },
+  "compat_matrix": {
+    "ours_gw_fused_v3": {
+      "compatible": true,
+      "max_abs_vs_fp64": 0.002082,
+      "max_rel_l2_vs_fp64": 0.001662,
+      "checks": [
+        {
+          "config": "N32_code",
+          "max_abs_vs_fp64": 0.001922,
+          "rel_l2_vs_fp64": 0.001636
+        },
+        {
+          "config": "B4_N96_het",
+          "max_abs_vs_fp64": 0.002082,
+          "rel_l2_vs_fp64": 0.001662
+        }
+      ]
+    },
+    "ours_dfs_fused_v3": {
+      "compatible": true,
+      "max_abs_vs_fp64": 0.002196,
+      "max_rel_l2_vs_fp64": 0.001698,
+      "checks": [
+        {
+          "config": "N32_code",
+          "max_abs_vs_fp64": 0.001922,
+          "rel_l2_vs_fp64": 0.001668
+        },
+        {
+          "config": "B4_N96_het",
+          "max_abs_vs_fp64": 0.002196,
+          "rel_l2_vs_fp64": 0.001698
+        }
+      ]
+    },
+    "ours_orig_qattn_fused_v3": {
+      "compatible": true,
+      "max_abs_vs_fp64": 0.002378,
+      "max_rel_l2_vs_fp64": 0.001702,
+      "checks": [
+        {
+          "config": "N32_code",
+          "max_abs_vs_fp64": 0.001922,
+          "rel_l2_vs_fp64": 0.001669
+        },
+        {
+          "config": "B4_N96_het",
+          "max_abs_vs_fp64": 0.002378,
+          "rel_l2_vs_fp64": 0.001702
+        }
+      ]
+    },
+    "flashmask_v4_native_gpu_prep": {
+      "compatible": true,
+      "max_abs_vs_fp64": 0.002378,
+      "max_rel_l2_vs_fp64": 0.00171,
+      "checks": [
+        {
+          "config": "N32_code",
+          "max_abs_vs_fp64": 0.002065,
+          "rel_l2_vs_fp64": 0.001681
+        },
+        {
+          "config": "B4_N96_het",
+          "max_abs_vs_fp64": 0.002378,
+          "rel_l2_vs_fp64": 0.00171
+        }
+      ],
+      "repo_commit": "5b1d0dcafd2d12e1b7df665223530fcbe140c270",
+      "cutlass_version": "4.5.2",
+      "dispatched_kernel_class": "FlashAttentionForwardSm100",
+      "compile_cache_keys": [
+        "(<class 'cutlass.base_dsl.typing.BFloat16'>, 128, 128, 4, False, False, False, False, False, False, None, 128, 128, 384, False, False, 10, 2, False, False, True, 64, True)"
+      ]
+    },
+    "flashmask_v4_native_cpu_prep": {
+      "compatible": true,
+      "max_abs_vs_fp64": 0.002378,
+      "max_rel_l2_vs_fp64": 0.00171,
+      "checks": [
+        {
+          "config": "N32_code",
+          "max_abs_vs_fp64": 0.002065,
+          "rel_l2_vs_fp64": 0.001681
+        },
+        {
+          "config": "B4_N96_het",
+          "max_abs_vs_fp64": 0.002378,
+          "rel_l2_vs_fp64": 0.00171
+        }
+      ],
+      "repo_commit": "5b1d0dcafd2d12e1b7df665223530fcbe140c270",
+      "cutlass_version": "4.5.2",
+      "dispatched_kernel_class": "FlashAttentionForwardSm100",
+      "compile_cache_keys": [
+        "(<class 'cutlass.base_dsl.typing.BFloat16'>, 128, 128, 4, False, False, False, False, False, False, None, 128, 128, 384, False, False, 10, 2, False, False, True, 64, True)"
+      ]
+    },
+    "rel_spancast_cuda_mask": {
+      "compatible": true,
+      "max_abs_vs_fp64": 0.003792,
+      "max_rel_l2_vs_fp64": 0.002016,
+      "checks": [
+        {
+          "config": "N32_code",
+          "max_abs_vs_fp64": 0.003629,
+          "rel_l2_vs_fp64": 0.002016
+        },
+        {
+          "config": "B4_N96_het",
+          "max_abs_vs_fp64": 0.003792,
+          "rel_l2_vs_fp64": 0.001986
+        }
+      ]
+    },
+    "fasttree_split": {
+      "compatible": true,
+      "max_abs_vs_fp64": 0.003792,
+      "max_rel_l2_vs_fp64": 0.002338,
+      "checks": [
+        {
+          "config": "N32_code",
+          "max_abs_vs_fp64": 0.003629,
+          "rel_l2_vs_fp64": 0.002338
+        },
+        {
+          "config": "B4_N96_het",
+          "max_abs_vs_fp64": 0.003792,
+          "rel_l2_vs_fp64": 0.002336
+        }
+      ],
+      "repo_commit": "167928b56513d8ac4ae4948da70b9f6ef07d8f5f"
+    },
+    "binflash_split_gqa": {
+      "compatible": true,
+      "max_abs_vs_fp64": 0.003792,
+      "max_rel_l2_vs_fp64": 0.002504,
+      "checks": [
+        {
+          "config": "N32_code",
+          "max_abs_vs_fp64": 0.003629,
+          "rel_l2_vs_fp64": 0.002504
+        },
+        {
+          "config": "B4_N96_het",
+          "max_abs_vs_fp64": 0.003792,
+          "rel_l2_vs_fp64": 0.002476
+        }
+      ],
+      "repo_commit": "247831741f7956f8963e6a0c3d179adeccbc6d20"
+    },
+    "rel_sdpa_cuda_mask": {
+      "compatible": true,
+      "max_abs_vs_fp64": 0.001952,
+      "max_rel_l2_vs_fp64": 0.001653,
+      "checks": [
+        {
+          "config": "N32_code",
+          "max_abs_vs_fp64": 0.001922,
+          "rel_l2_vs_fp64": 0.001626
+        },
+        {
+          "config": "B4_N96_het",
+          "max_abs_vs_fp64": 0.001952,
+          "rel_l2_vs_fp64": 0.001653
+        }
+      ]
+    }
+  },
+  "active_c1": [
+    "ours_gw_fused_v3",
+    "ours_dfs_fused_v3",
+    "ours_orig_qattn_fused_v3",
+    "flashmask_v4_native_gpu_prep",
+    "flashmask_v4_native_cpu_prep",
+    "rel_spancast_cuda_mask",
+    "fasttree_split",
+    "binflash_split_gqa",
+    "rel_sdpa_cuda_mask"
+  ],
+  "active_c2": [
+    "ours_gw_fused_v3",
+    "ours_dfs_fused_v3",
+    "ours_orig_qattn_fused_v3",
+    "flashmask_v4_native_gpu_prep",
+    "rel_spancast_cuda_mask",
+    "fasttree_split",
+    "binflash_split_gqa",
+    "rel_sdpa_cuda_mask"
+  ]
+}

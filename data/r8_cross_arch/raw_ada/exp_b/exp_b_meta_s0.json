@@ -1,0 +1,157 @@
+{
+  "protocol_id": "r8_exp_b_cuda_graph_v1",
+  "session_id": 0,
+  "seed": 98101,
+  "smoke": false,
+  "elapsed_s": 30.05,
+  "provenance": {
+    "timestamp_utc": "2026-12-25T11:01:56Z",
+    "python": "3.12.13",
+    "platform": "Linux-6.17.0-1017-oem-x86_64-with-glibc2.39",
+    "git": {
+      "commit_sha": "1cdb57d7cb338db96972ef0d86b6a42e42243d17",
+      "dirty": true
+    },
+    "env_overrides": {
+      "TMPDIR": "<WORKSPACE_ROOT>/.cache/work_tmp/tmp",
+      "TRITON_CACHE_DIR": "<WORKSPACE_ROOT>/.cache/work_tmp/triton",
+      "TORCH_EXTENSIONS_DIR": "<WORKSPACE_ROOT>/.cache/work_tmp/torch_ext",
+      "HF_HOME": "<USER_HOME>/.cache/huggingface",
+      "CUDA_VISIBLE_DEVICES": ""
+    },
+    "torch": "2.8.0+cu128",
+    "cuda_runtime": "12.8",
+    "cuda_available": true,
+    "gpu": {
+      "name": "NVIDIA RTX 4000 Ada Generation",
+      "compute_capability": "8.9",
+      "total_memory_bytes": 20980629504,
+      "multi_processor_count": 48,
+      "driver_version": "580.126.09"
+    },
+    "triton": "3.4.0",
+    "transformers": "5.23.0",
+    "flashinfer": "0.6.8.post1",
+    "numpy": "2.2.6",
+    "datasets": "4.8.4"
+  },
+  "telemetry_pre": {
+    "gpu_state": {
+      "name": "NVIDIA RTX 4000 Ada Generation",
+      "clock_gr_mhz": "210",
+      "clock_mem_mhz": "405",
+      "temp_c": "28",
+      "power_w": "11.60",
+      "mem_used_mib": "579",
+      "mem_total_mib": "20475",
+      "util_gpu_pct": "0",
+      "pstate": "P8"
+    },
+    "compute_processes": []
+  },
+  "telemetry_post": {
+    "gpu_state": {
+      "name": "NVIDIA RTX 4000 Ada Generation",
+      "clock_gr_mhz": "2175",
+      "clock_mem_mhz": "8551",
+      "temp_c": "37",
+      "power_w": "39.68",
+      "mem_used_mib": "7194",
+      "mem_total_mib": "20475",
+      "util_gpu_pct": "0",
+      "pstate": "P2"
+    },
+    "compute_processes": [
+      "550009, <USER_HOME>/.conda/envs/saif/bin/python3, 6610 MiB"
+    ]
+  },
+  "dynamic_mutation_gate": {
+    "passed": true,
+    "n_checks": 9,
+    "max_mutated_graph_vs_eager": 0.0,
+    "max_mutated_vs_fp64": 0.003447,
+    "checks": [
+      {
+        "P": 64,
+        "backend": "ours_gw_fused_v3",
+        "capture_ms": 125.497,
+        "trace_a_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_vs_a_max_abs": 0.79688,
+        "mutated_b_vs_fp64_max_abs": 0.001728
+      },
+      {
+        "P": 64,
+        "backend": "ours_dfs_fused_v3",
+        "capture_ms": 115.024,
+        "trace_a_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_vs_a_max_abs": 0.79688,
+        "mutated_b_vs_fp64_max_abs": 0.001728
+      },
+      {
+        "P": 64,
+        "backend": "ours_orig_qattn_fused_v3",
+        "capture_ms": 110.101,
+        "trace_a_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_vs_a_max_abs": 0.79688,
+        "mutated_b_vs_fp64_max_abs": 0.001728
+      },
+      {
+        "P": 512,
+        "backend": "ours_gw_fused_v3",
+        "capture_ms": 130.161,
+        "trace_a_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_vs_a_max_abs": 0.92188,
+        "mutated_b_vs_fp64_max_abs": 0.001782
+      },
+      {
+        "P": 512,
+        "backend": "ours_dfs_fused_v3",
+        "capture_ms": 111.796,
+        "trace_a_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_vs_a_max_abs": 0.92188,
+        "mutated_b_vs_fp64_max_abs": 0.001782
+      },
+      {
+        "P": 512,
+        "backend": "ours_orig_qattn_fused_v3",
+        "capture_ms": 106.541,
+        "trace_a_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_vs_a_max_abs": 0.92188,
+        "mutated_b_vs_fp64_max_abs": 0.001782
+      },
+      {
+        "P": 1024,
+        "backend": "ours_gw_fused_v3",
+        "capture_ms": 123.08,
+        "trace_a_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_vs_a_max_abs": 1.27344,
+        "mutated_b_vs_fp64_max_abs": 0.003447
+      },
+      {
+        "P": 1024,
+        "backend": "ours_dfs_fused_v3",
+        "capture_ms": 111.066,
+        "trace_a_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_vs_a_max_abs": 1.27344,
+        "mutated_b_vs_fp64_max_abs": 0.003447
+      },
+      {
+        "P": 1024,
+        "backend": "ours_orig_qattn_fused_v3",
+        "capture_ms": 109.302,
+        "trace_a_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_vs_a_max_abs": 1.27344,
+        "mutated_b_vs_fp64_max_abs": 0.003447
+      }
+    ]
+  }
+}

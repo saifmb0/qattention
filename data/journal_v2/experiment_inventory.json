@@ -1,0 +1,711 @@
+{
+  "provenance": {
+    "timestamp_utc": "2026-12-23T13:02:02Z",
+    "python": "3.12.13",
+    "platform": "Linux-6.17.0-1017-oem-x86_64-with-glibc2.39",
+    "git": {
+      "commit_sha": "1cdb57d7cb338db96972ef0d86b6a42e42243d17",
+      "dirty": true
+    },
+    "env_overrides": {
+      "TMPDIR": "<redacted_local_path>",
+      "TRITON_CACHE_DIR": "<redacted_local_path>",
+      "TORCH_EXTENSIONS_DIR": "<redacted_local_path>",
+      "HF_HOME": "<redacted_local_path>",
+      "CUDA_VISIBLE_DEVICES": ""
+    },
+    "torch": "2.8.0+cu128",
+    "cuda_runtime": "12.8",
+    "cuda_available": true,
+    "gpu": {
+      "name": "NVIDIA RTX 4000 Ada Generation",
+      "compute_capability": "8.9",
+      "total_memory_bytes": 20980629504,
+      "multi_processor_count": 48,
+      "driver_version": "580.126.09"
+    },
+    "triton": "3.4.0",
+    "transformers": "5.23.0",
+    "flashinfer": "0.6.8.post1",
+    "numpy": "2.2.6",
+    "datasets": "4.8.4"
+  },
+  "schema_version": "journal_v2.inventory.v1",
+  "n_entries": 16,
+  "verdict_counts": {
+    "REUSE_VALID": 7,
+    "SUPPLEMENT": 5,
+    "REPEAT_OPTIMIZED": 3,
+    "SUPERSEDED": 1
+  },
+  "entries": [
+    {
+      "id": "mlsys_revised_feedback_v1",
+      "artifact_path": "results/mlsys/revised_feedback_v1/CHANGELOG.md",
+      "exists": true,
+      "size_bytes": 5374,
+      "workload_provenance": "Frozen MLSys 2027 submission audit & H100 corners H1-H4 (Llama-3.1-8B/1B, controlled tokens & synthetic AST/rerank)",
+      "implementations_and_baselines": [
+        "mlsys_qattn_bitmap",
+        "flashinfer",
+        "prepared_walk",
+        "spancast"
+      ],
+      "hw_sw_env": {
+        "source_scope": "Ada + H100 frozen MLSys archive"
+      },
+      "seeds": "See paper/mlsys/data/* and results/mlsys/*",
+      "n_samples_batches_sessions_reps": {
+        "note": "Historical concluded submission; preserved read-only"
+      },
+      "warmup_timing_method": "CUDA events per MLSys protocol",
+      "stats_ci_method": "Paired medians/CIs in frozen submission tables",
+      "correctness_gate": "Frozen MLSys parity checks",
+      "known_limitations_confounders": [
+        "No trained SIDECAR weights",
+        "Controlled tokens / synthetic AST in legacy tables",
+        "3 Prepared Walk losses preserved"
+      ],
+      "reuse_verdict": "REUSE_VALID",
+      "verdict_reason": "Reuse frozen H1-H4 H100 speculative-decoding corner reference points as historical anchor only; do not modify."
+    },
+    {
+      "id": "pragmatic_phase1_spancast_profile",
+      "artifact_path": "results/pragmatic/phase1/spancast_profile.json",
+      "exists": true,
+      "size_bytes": 61827,
+      "workload_provenance": "Real captured HumanEval trees (spancast_trees.jsonl, 72 trees) on SmolLM3-3B 1-layer FlashInfer paged prefill",
+      "implementations_and_baselines": [
+        "flashinfer_paged_prefill",
+        "spancast_orig"
+      ],
+      "hw_sw_env": {
+        "timestamp_utc": "2026-12-21T17:56:55Z",
+        "git_sha": "1cdb57d7cb338db96972ef0d86b6a42e42243d17",
+        "gpu_name": "NVIDIA RTX 4000 Ada Generation",
+        "cc": "8.9",
+        "torch": "2.8.0+cu128",
+        "triton": "3.4.0",
+        "transformers": "5.23.0",
+        "cuda_runtime": "12.8"
+      },
+      "seeds": "Deterministic captured trees",
+      "n_samples_batches_sessions_reps": {
+        "n_trees": 72,
+        "budgets": [
+          32,
+          64,
+          96,
+          128,
+          192,
+          256
+        ]
+      },
+      "warmup_timing_method": "CUDA events after warmup",
+      "stats_ci_method": "Point medians",
+      "correctness_gate": "Output equivalence vs dense mask",
+      "known_limitations_confounders": [
+        "1-layer denominator excludes lm_head; uses FlashInfer paged prefill (10.8% prefix share vs j_exp3 6.6% 36L contiguous)"
+      ],
+      "reuse_verdict": "SUPPLEMENT",
+      "verdict_reason": "Preserve as authentic tree-trace source (spancast_trees.jsonl); reconcile denominator explicitly."
+    },
+    {
+      "id": "pragmatic_stage4_closed_loop_spec",
+      "artifact_path": "results/pragmatic/stage4/exp2_closed_loop_spec.json",
+      "exists": true,
+      "size_bytes": 17862,
+      "workload_provenance": "Real pretrained SmolLM3-3B + Spancast drafter & Gemma 4 E2B; direct closed-loop generation t=0->64 on 14 HumanEval prompts[6:20]",
+      "implementations_and_baselines": [
+        "rel_ar_n1",
+        "rel_linear_n17",
+        "rel_sdpa_tree",
+        "rel_flex_tree",
+        "rel_fst_attn",
+        "rel_spancast_orig",
+        "ctrl_fused_dense_es",
+        "ours_grouped_walk_split",
+        "ours_dfs_compact_table"
+      ],
+      "hw_sw_env": {
+        "timestamp_utc": "2026-12-22T11:17:03Z",
+        "git_sha": "1cdb57d7cb338db96972ef0d86b6a42e42243d17",
+        "gpu_name": "NVIDIA RTX 4000 Ada Generation",
+        "cc": "8.9",
+        "torch": "2.8.0+cu128",
+        "triton": "3.4.0",
+        "transformers": "5.23.0",
+        "cuda_runtime": "12.8"
+      },
+      "seeds": "Fixed HumanEval slice prompts[6:20]; greedy decode; n_boot=2000-5000",
+      "n_samples_batches_sessions_reps": {
+        "n_prompts": 14,
+        "gen_tokens": 64,
+        "sessions": 1,
+        "categories": [
+          "code_humaneval"
+        ]
+      },
+      "warmup_timing_method": "Warmed drafter session + persistent KV pool; wall-clock perf_counter + cuda.synchronize()",
+      "stats_ci_method": "Paired bootstrap 95% CI on log TPS ratio + BH-FDR",
+      "correctness_gate": "Token match rate vs AR-1 greedy reference",
+      "known_limitations_confounders": [
+        "Only 14 prompts (underpowered, code-only)",
+        "No NLG/math category",
+        "Gemma 4 +6.1% driven by BF16 tau drift (4.172 vs 3.891)",
+        "Single OS session"
+      ],
+      "reuse_verdict": "REPEAT_OPTIMIZED",
+      "verdict_reason": "Phase 5.2 extends to 60 held-out prompts (SmolLM3) & 40 (Gemma 4) across code + NLG/math with optimized v3 kernels."
+    },
+    {
+      "id": "sidecar_v1_train_summary",
+      "artifact_path": "results/pragmatic/sidecar_validation/exp1_train_summary.json",
+      "exists": true,
+      "size_bytes": 14563,
+      "workload_provenance": "Real Amazon Beauty & Sports 2014 5-core; Sentence-T5-base + trained 3x256 RQ-VAE + 4L 1.13M-param Transformer + leak-free N=500 & ALS drafts",
+      "implementations_and_baselines": [
+        "SidecarLearnedPosTransformer",
+        "RQ-VAE 3x256",
+        "CatalogTrieV2",
+        "ALS-64"
+      ],
+      "hw_sw_env": {
+        "timestamp_utc": "2026-12-22T13:13:47Z",
+        "git_sha": "1cdb57d7cb338db96972ef0d86b6a42e42243d17",
+        "gpu_name": "NVIDIA RTX 4000 Ada Generation",
+        "cc": "8.9",
+        "torch": "2.8.0+cu128",
+        "triton": "3.4.0",
+        "transformers": "5.23.0",
+        "cuda_runtime": "12.8"
+      },
+      "seeds": "beauty_seed1=202601, beauty_seed2=202602, sports_seed1=202603",
+      "n_samples_batches_sessions_reps": {
+        "n_checkpoints": 3,
+        "val_cohort": 512,
+        "confirm_test_cohort": 1024,
+        "excluded_stage4_overlap": 52
+      },
+      "warmup_timing_method": "Leave-one-out train[:-2]/val[-2]/test[-1], 25 epochs",
+      "stats_ci_method": "Exact FP32 H@10 & NDCG@10 on n=1024",
+      "correctness_gate": "App. D Beauty diagnostics match (depth1=256, skel=2519 vs 2533, H@10=0.0518 vs 0.055)",
+      "known_limitations_confounders": [
+        "Only 2 Beauty & 1 Sports checkpoint (need 3 per dataset)",
+        "No official SIDECAR author code/weights"
+      ],
+      "reuse_verdict": "REUSE_VALID",
+      "verdict_reason": "Reuse all 3 existing checkpoints as seeds 1-2 (Beauty) and seed 1 (Sports); train 3 additional independent checkpoints in Phase 5.1."
+    },
+    {
+      "id": "sidecar_v1_isolation",
+      "artifact_path": "results/pragmatic/sidecar_validation/exp3_isolation.json",
+      "exists": true,
+      "size_bytes": 22646,
+      "workload_provenance": "Same-binary compaction ablation (`orig_qattn` vs `orig_qattn_nocomp`) on real beauty_seed1 traces",
+      "implementations_and_baselines": [
+        "orig_qattn",
+        "orig_qattn_nocomp"
+      ],
+      "hw_sw_env": {
+        "timestamp_utc": "2026-12-22T13:39:08Z",
+        "git_sha": "1cdb57d7cb338db96972ef0d86b6a42e42243d17",
+        "gpu_name": "NVIDIA RTX 4000 Ada Generation",
+        "cc": "8.9",
+        "torch": "2.8.0+cu128",
+        "triton": "3.4.0",
+        "transformers": "5.23.0",
+        "cuda_runtime": "12.8"
+      },
+      "seeds": "beauty_seed1=202601",
+      "n_samples_batches_sessions_reps": {
+        "batch_sizes": [
+          1,
+          16,
+          64
+        ]
+      },
+      "warmup_timing_method": "CUDA events 1L kernel + wall time",
+      "stats_ci_method": "Paired medians/ratios",
+      "correctness_gate": "Exact parity vs FP64",
+      "known_limitations_confounders": [
+        "V1 OpenMP C runtime (superseded by V2 GPU-resident runtime); PyTorch meta builder"
+      ],
+      "reuse_verdict": "SUPPLEMENT",
+      "verdict_reason": "Preserve V1 8.0x 1L kernel isolation; re-measure with fast CUDA metadata + fused/GQA v3 in Phases 1 & 4."
+    },
+    {
+      "id": "sidecar_v2_precision_norm_audit",
+      "artifact_path": "results/pragmatic/sidecar_validation_v2/exp1_precision_norm_audit.json",
+      "exists": true,
+      "size_bytes": 71444,
+      "workload_provenance": "Matching-precision & Eq.1 normalization audit (fp32_ieee, tf32, fp16, bf16; f64_prob, f32_log_domain, f32_prob, f32_lse_f64_acc) on real beauty_seed1",
+      "implementations_and_baselines": [
+        "ours_gw_fused",
+        "dfs_compact_single",
+        "dfs_compact_fused",
+        "orig_qattn",
+        "rel_sdpa",
+        "rel_flex"
+      ],
+      "hw_sw_env": {
+        "timestamp_utc": "2026-12-22T15:42:49Z",
+        "git_sha": "1cdb57d7cb338db96972ef0d86b6a42e42243d17",
+        "gpu_name": "NVIDIA RTX 4000 Ada Generation",
+        "cc": "8.9",
+        "torch": "2.8.0+cu128",
+        "triton": "3.4.0",
+        "transformers": "5.23.0",
+        "cuda_runtime": "12.8"
+      },
+      "seeds": "beauty_seed1=202601",
+      "n_samples_batches_sessions_reps": {
+        "n_users_fp32": 1024,
+        "n_users_lowprec": 256
+      },
+      "warmup_timing_method": "GPU-resident runtime vs independent FP64 exhaustive",
+      "stats_ci_method": "Exact violation counts + max |delta log p|",
+      "correctness_gate": "0/256 fp32_ieee violations; 0/1536 f32_log_domain violations (max |dl| <= 2.11e-6)",
+      "known_limitations_confounders": [
+        "rel_flex BF16 hit Dynamo recompile_limit=8",
+        "Empirical test only, not mathematical finite-precision proof for arbitrary L,T"
+      ],
+      "reuse_verdict": "REUSE_VALID",
+      "verdict_reason": "Reuse directly; supplement correctness checks for new v3 kernels & CUDA metadata in Phase 1.4."
+    },
+    {
+      "id": "sidecar_v2_exp3_online",
+      "artifact_path": "results/pragmatic/sidecar_validation_v2/exp3_online.json",
+      "exists": true,
+      "size_bytes": 419417,
+      "workload_provenance": "Real trained beauty_seed1/2 & sports_seed1; online & warm-history; model_1old_500, als_500, svd_256, prebuilt, bf16",
+      "implementations_and_baselines": [
+        "rel_sdpa",
+        "rel_flex",
+        "rel_spancast",
+        "orig_qattn",
+        "orig_qattn_nocomp",
+        "dfs_compact_single",
+        "dfs_compact_fused",
+        "dfs_compact_split",
+        "ours_gw_fused",
+        "ours_gw_split",
+        "ctrl_dense_es_contig"
+      ],
+      "hw_sw_env": {
+        "timestamp_utc": "2026-12-22T16:02:38Z",
+        "git_sha": "1cdb57d7cb338db96972ef0d86b6a42e42243d17",
+        "gpu_name": "NVIDIA RTX 4000 Ada Generation",
+        "cc": "8.9",
+        "torch": "2.8.0+cu128",
+        "triton": "3.4.0",
+        "transformers": "5.23.0",
+        "cuda_runtime": "12.8"
+      },
+      "seeds": "beauty_seed1=202601, beauty_seed2=202602, sports_seed1=202603; session RNG shuffled order",
+      "n_samples_batches_sessions_reps": {
+        "rows": 29688,
+        "sessions": 3,
+        "batch_sizes": [
+          1,
+          4,
+          16,
+          64
+        ]
+      },
+      "warmup_timing_method": "2 val_cohort warmups per B; wall_ms perf_counter + cuda.synchronize()",
+      "stats_ci_method": "Paired cluster-stratified bootstrap 95% CI + BH-FDR (208 tests)",
+      "correctness_gate": "certified_all == True; 100% FP32 exact",
+      "known_limitations_confounders": [
+        "Only 3 fresh sessions (target 5)",
+        "Only 2 Beauty / 1 Sports checkpoints",
+        "Uses unoptimized PyTorch orig_qattn meta (1.4-1.6 ms) & spilling dfs_single (48-50 spills)",
+        "Old v2 kernels lack GQA/D_PAD/orig_qattn_fused"
+      ],
+      "reuse_verdict": "REPEAT_OPTIMIZED",
+      "verdict_reason": "Preserve as V2 baseline archive; repeat confirmatory comparison in Phase 5.1 with 3x2 checkpoints, 5 fresh sessions, and frozen v3 kernels + CUDA metadata."
+    },
+    {
+      "id": "sidecar_v2_exp4_regimes_dispatch",
+      "artifact_path": "results/pragmatic/sidecar_validation_v2/exp4_regimes_dispatch.json",
+      "exists": true,
+      "size_bytes": 200823,
+      "workload_provenance": "70 real traces (SIDECAR + Spancast) + 48 synthetic trees; 1L isolated, L-layer prep-inclusive, dispatch rule",
+      "implementations_and_baselines": [
+        "ours_gw_fused",
+        "ours_gw_split",
+        "dfs_compact_fused",
+        "dfs_compact_split",
+        "dfs_compact_single",
+        "orig_qattn",
+        "rel_sdpa",
+        "rel_spancast"
+      ],
+      "hw_sw_env": {
+        "timestamp_utc": "2026-12-22T16:03:41Z",
+        "git_sha": "1cdb57d7cb338db96972ef0d86b6a42e42243d17",
+        "gpu_name": "NVIDIA RTX 4000 Ada Generation",
+        "cc": "8.9",
+        "torch": "2.8.0+cu128",
+        "triton": "3.4.0",
+        "transformers": "5.23.0",
+        "cuda_runtime": "12.8"
+      },
+      "seeds": "Fixed real traces + limited synthetic sweeps",
+      "n_samples_batches_sessions_reps": {
+        "n_real": 70,
+        "n_synth": 48,
+        "total": 118,
+        "sessions": 1
+      },
+      "warmup_timing_method": "CUDA events; single session",
+      "stats_ci_method": "Oracle regret; dev->heldout split",
+      "correctness_gate": "Parity vs SDPA reference",
+      "known_limitations_confounders": [
+        "Single session",
+        "Synthetic sweeps lack >=5/10 independent topo seeds",
+        "Missing D in {16,80,96,160,192,256,512}, P up to 32768, N up to 8192, L up to 96, B=128",
+        "Unoptimized PyTorch meta builder drove 0/118 orig_qattn L-layer wins"
+      ],
+      "reuse_verdict": "REPEAT_OPTIMIZED",
+      "verdict_reason": "Key hypothesis (`55/70` isolated vs `0/118` dynamic) MUST be re-evaluated in Phases 2-4 with CUDA metadata, v3 kernels, and multi-seed/5-session protocol."
+    },
+    {
+      "id": "journal_v1_j_exp1_alternatives",
+      "artifact_path": "results/journal_cluster_computing/j_exp1_sidecar_alternatives.json",
+      "exists": true,
+      "size_bytes": 85652,
+      "workload_provenance": "Real beauty_seed1/sports_seed1; Alg. 1 vs static skeleton vs Budget-SIDECAR vs KV-duplicating beam search",
+      "implementations_and_baselines": [
+        "alg1_ours_gw_fused",
+        "alg1_rel_sdpa",
+        "alg1_rel_flex",
+        "skel_ours_gw_fused",
+        "beam_sdpa_graph",
+        "beam_matmul_eager"
+      ],
+      "hw_sw_env": {
+        "timestamp_utc": "2026-12-22T21:13:16Z",
+        "git_sha": "1cdb57d7cb338db96972ef0d86b6a42e42243d17",
+        "gpu_name": "NVIDIA RTX 4000 Ada Generation",
+        "cc": "8.9",
+        "torch": "2.8.0+cu128",
+        "triton": "3.4.0",
+        "transformers": "5.23.0",
+        "cuda_runtime": "12.8"
+      },
+      "seeds": "beauty_seed1=202601, sports_seed1=202603",
+      "n_samples_batches_sessions_reps": {
+        "sessions": 3,
+        "batch_sizes": [
+          1,
+          4,
+          16,
+          64
+        ]
+      },
+      "warmup_timing_method": "Wall clock + CUDA events",
+      "stats_ci_method": "Paired batch CIs",
+      "correctness_gate": "Pre-timing 100% exact vs FP64",
+      "known_limitations_confounders": [
+        "SUPERSEDED beam finding (KV-duplicating beams only!)",
+        "alg1_rel_flex hit Dynamo recompile_limit=8 (85-123 ms)"
+      ],
+      "reuse_verdict": "SUPERSEDED",
+      "verdict_reason": "Superseded by j_exp4_beam_crossover_and_quality.json + j_exp4_clean_rel_flex.json; preserved for historical record."
+    },
+    {
+      "id": "journal_v1_j_exp4_beam_crossover",
+      "artifact_path": "results/journal_cluster_computing/j_exp4_beam_crossover_and_quality.json",
+      "exists": true,
+      "size_bytes": 112485,
+      "workload_provenance": "Real beauty_seed1/2 & sports_seed1; 4 symmetric beam variants (KV-dup + zero-dup, eager + CUDA Graph) + full n=1024 quality audit",
+      "implementations_and_baselines": [
+        "alg1_ours_gw_fused",
+        "alg1_rel_sdpa",
+        "alg1_rel_flex",
+        "beam_sdpa_graph",
+        "beam_matmul_graph",
+        "beam_shared_pref_eager",
+        "beam_shared_pref_graph",
+        "beam_triton_fused_graph"
+      ],
+      "hw_sw_env": {
+        "timestamp_utc": "2026-12-23T08:37:15Z",
+        "git_sha": "1cdb57d7cb338db96972ef0d86b6a42e42243d17",
+        "gpu_name": "NVIDIA RTX 4000 Ada Generation",
+        "cc": "8.9",
+        "torch": "2.8.0+cu128",
+        "triton": "3.4.0",
+        "transformers": "5.23.0",
+        "cuda_runtime": "12.8"
+      },
+      "seeds": "beauty_seed1=202601, beauty_seed2=202602, sports_seed1=202603",
+      "n_samples_batches_sessions_reps": {
+        "rows": 7560,
+        "sessions": 3,
+        "batch_sizes": [
+          1,
+          4,
+          8,
+          12,
+          16,
+          24,
+          32,
+          64
+        ],
+        "quality_n_users": 1024
+      },
+      "warmup_timing_method": "CUDA Graph fixed P=80 for beams; wall_ms perf_counter + cuda.synchronize()",
+      "stats_ci_method": "Paired medians, bootstrap 95% CIs on n=1024 Hit@10/NDCG@10/exactness",
+      "correctness_gate": "parity_gate 100% passed (64/64 vs FP64, 32/32 vs SDPA W=16..128)",
+      "known_limitations_confounders": [
+        "j_exp4 rel_flex used dynamic=False + per-B reset causing compile spikes at B=1..16 (fixed in j_exp4_clean_rel_flex.json)",
+        "Only 3 sessions for primary; beauty_seed2/sports_seed1 single-session"
+      ],
+      "reuse_verdict": "SUPPLEMENT",
+      "verdict_reason": "Reuse n=1024 beam quality & zero-dup beam implementations directly; re-evaluate crossover with v3 kernels + CUDA meta in Phase 5.1."
+    },
+    {
+      "id": "journal_v1_j_exp4_clean_rel_flex",
+      "artifact_path": "results/journal_cluster_computing/j_exp4_clean_rel_flex.json",
+      "exists": true,
+      "size_bytes": 8788,
+      "workload_provenance": "Clean dynamic torch.compile(flex_attention) supplement across beauty_seed1/2 & sports_seed1",
+      "implementations_and_baselines": [
+        "rel_flex",
+        "ours_gw_fused",
+        "rel_sdpa"
+      ],
+      "hw_sw_env": {
+        "timestamp_utc": "2026-12-23T08:48:12Z",
+        "git_sha": "1cdb57d7cb338db96972ef0d86b6a42e42243d17",
+        "gpu_name": "NVIDIA RTX 4000 Ada Generation",
+        "cc": "8.9",
+        "torch": "2.8.0+cu128",
+        "triton": "3.4.0",
+        "transformers": "5.23.0",
+        "cuda_runtime": "12.8"
+      },
+      "seeds": "beauty_seed1=202601, beauty_seed2=202602, sports_seed1=202603",
+      "n_samples_batches_sessions_reps": {
+        "n_batches": "12-16 per B",
+        "sessions": 1
+      },
+      "warmup_timing_method": "3 diverse val_cohort warmups per B, dynamic=None, compile_threads=1",
+      "stats_ci_method": "Medians & p95",
+      "correctness_gate": "Same SidecarV2Engine exact serving",
+      "known_limitations_confounders": [
+        "Single OS session"
+      ],
+      "reuse_verdict": "REUSE_VALID",
+      "verdict_reason": "Clean reference confirming no Dynamo spike in V2 rel_flex; Phase 5.1 runs 5 fresh sessions."
+    },
+    {
+      "id": "journal_v1_j_exp5_draft_economics",
+      "artifact_path": "results/journal_cluster_computing/j_exp5_draft_economics.json",
+      "exists": true,
+      "size_bytes": 21073,
+      "workload_provenance": "Batched B=64 offline draft generation (exact static skeleton, approx beam W=256, model-free ALS), storage, C build, R* sensitivity",
+      "implementations_and_baselines": [
+        "exact_model_b64_skel",
+        "approx_model_b64_beam256",
+        "als_model_free_b64",
+        "v1_logged_model_gen"
+      ],
+      "hw_sw_env": {
+        "timestamp_utc": "2026-12-23T08:38:25Z",
+        "git_sha": "1cdb57d7cb338db96972ef0d86b6a42e42243d17",
+        "gpu_name": "NVIDIA RTX 4000 Ada Generation",
+        "cc": "8.9",
+        "torch": "2.8.0+cu128",
+        "triton": "3.4.0",
+        "transformers": "5.23.0",
+        "cuda_runtime": "12.8"
+      },
+      "seeds": "beauty_seed1=202601, sports_seed1=202603",
+      "n_samples_batches_sessions_reps": {
+        "n_users_storage": 512,
+        "n_users_skel": 256,
+        "n_users_beam256": 512
+      },
+      "warmup_timing_method": "Synchronized wall_ms / user",
+      "stats_ci_method": "Medians + breakeven R*",
+      "correctness_gate": "Uses exact CatalogTrieV2 & ALS fit",
+      "known_limitations_confounders": [
+        "approx_model_b64_beam256 produces top-256 rather than matched N=500 candidate cardinality!"
+      ],
+      "reuse_verdict": "SUPPLEMENT",
+      "verdict_reason": "Phase 5.1 supplements with strictly matched N=500 draft cardinality (beam W=500 or exact top-500)."
+    },
+    {
+      "id": "journal_v1_j_exp2_microarch",
+      "artifact_path": "results/journal_cluster_computing/j_exp2_gpu_microarch_profile.json",
+      "exists": true,
+      "size_bytes": 119248,
+      "workload_provenance": "Ada sm_89 SASS/metadata/CUPTI/roofline profiling across real & synthetic configs",
+      "implementations_and_baselines": [
+        "ours_gw_fused",
+        "ours_gw_split",
+        "dfs_compact_fused",
+        "dfs_compact_split",
+        "dfs_compact_single",
+        "orig_qattn",
+        "rel_sdpa",
+        "rel_spancast_v2"
+      ],
+      "hw_sw_env": {
+        "timestamp_utc": "2026-12-22T21:14:36Z",
+        "git_sha": "1cdb57d7cb338db96972ef0d86b6a42e42243d17",
+        "gpu_name": "NVIDIA RTX 4000 Ada Generation",
+        "cc": "8.9",
+        "torch": "2.8.0+cu128",
+        "triton": "3.4.0",
+        "transformers": "5.23.0",
+        "cuda_runtime": "12.8"
+      },
+      "seeds": "Deterministic traces",
+      "n_samples_batches_sessions_reps": {
+        "sessions": 1,
+        "reps": 30
+      },
+      "warmup_timing_method": "CUDA events + cuobjdump --dump-sass + torch.profiler",
+      "stats_ci_method": "Medians",
+      "correctness_gate": "Matches V2 kernels",
+      "known_limitations_confounders": [
+        "ncu blocked (ERR_NVGPUCTRPERM)",
+        "B=1 unprofiled_wall_ms had JIT spike (fixed in j_exp6)"
+      ],
+      "reuse_verdict": "SUPPLEMENT",
+      "verdict_reason": "Preserve as V2 baseline SASS archive (e.g., dfs_single 48 spills); Phase 1 compares directly against v3 nospill kernels."
+    },
+    {
+      "id": "journal_v1_j_exp3_amdahl",
+      "artifact_path": "results/journal_cluster_computing/j_exp3_amdahl_validation.json",
+      "exists": true,
+      "size_bytes": 26947,
+      "workload_provenance": "Real 36L SmolLM3-3B forward sweep (B=1,4; P=128,512,2048; N=32,96,187) + retrospective Amdahl fit (n=28)",
+      "implementations_and_baselines": [
+        "rel_sdpa",
+        "rel_spancast",
+        "ours_gw_fused",
+        "ours_gw_split",
+        "dev_fitted_gw_dispatch"
+      ],
+      "hw_sw_env": {
+        "timestamp_utc": "2026-12-22T21:16:18Z",
+        "git_sha": "1cdb57d7cb338db96972ef0d86b6a42e42243d17",
+        "gpu_name": "NVIDIA RTX 4000 Ada Generation",
+        "cc": "8.9",
+        "torch": "2.8.0+cu128",
+        "triton": "3.4.0",
+        "transformers": "5.23.0",
+        "cuda_runtime": "12.8"
+      },
+      "seeds": "Captured HumanEval tree #6",
+      "n_samples_batches_sessions_reps": {
+        "smollm3_rows": 18,
+        "combined_amdahl_n": 28,
+        "sessions": 1
+      },
+      "warmup_timing_method": "CUDA events, 3 warmups, 8-12 reps",
+      "stats_ci_method": "Pearson r, R^2, MAE, MRE (retrospective!)",
+      "correctness_gate": "Random-KV BF16 parity 88.5-91.7%",
+      "known_limitations_confounders": [
+        "Retrospective fit mixed with decomposition",
+        "Single session",
+        "Random KV caches rather than real prompts"
+      ],
+      "reuse_verdict": "REUSE_VALID",
+      "verdict_reason": "Preserve original prospective/retrospective baseline results explicitly for Phase 6 comparison."
+    },
+    {
+      "id": "journal_v1_j_exp6_prospective_sync",
+      "artifact_path": "results/journal_cluster_computing/j_exp6_prospective_amdahl_and_sync_audit.json",
+      "exists": true,
+      "size_bytes": 36743,
+      "workload_provenance": "True unprofiled wall/sync audit (B=1,16,64) + frozen zero-parameter prospective Amdahl predictor on held-out Ada SIDECAR (n=48) & SmolLM3-3B (n=18)",
+      "implementations_and_baselines": [
+        "ours_gw_fused",
+        "dfs_compact_fused",
+        "orig_qattn",
+        "rel_sdpa",
+        "rel_flex",
+        "rel_spancast"
+      ],
+      "hw_sw_env": {
+        "timestamp_utc": "2026-12-23T08:40:22Z",
+        "git_sha": "1cdb57d7cb338db96972ef0d86b6a42e42243d17",
+        "gpu_name": "NVIDIA RTX 4000 Ada Generation",
+        "cc": "8.9",
+        "torch": "2.8.0+cu128",
+        "triton": "3.4.0",
+        "transformers": "5.23.0",
+        "cuda_runtime": "12.8"
+      },
+      "seeds": "beauty_seed1 microbench -> held-out beauty_seed2 & sports_seed1",
+      "n_samples_batches_sessions_reps": {
+        "sync_runs": 5,
+        "sidecar_prosp_n": 48,
+        "smollm3_prosp_n": 18
+      },
+      "warmup_timing_method": "3 warmups + 5 unprofiled runs outside torch.profiler",
+      "stats_ci_method": "Zero-parameter predict_prospective_e2e; MAE, MRE, Pearson r",
+      "correctness_gate": "Reconciled (N,BK) & prefix-share denominators",
+      "known_limitations_confounders": [
+        "Did not compare against trivial 1.0x and f_tree-only baselines",
+        "Did not test selection accuracy / regret"
+      ],
+      "reuse_verdict": "REUSE_VALID",
+      "verdict_reason": "Preserve frozen predictor and original results verbatim; Phase 6 compares against trivial 1.0x & f_tree-only baselines on v3 + H100."
+    },
+    {
+      "id": "journal_v1_h100_confirm_final",
+      "artifact_path": "results/journal_cluster_computing/h100_confirm_final.json",
+      "exists": true,
+      "size_bytes": 90374,
+      "workload_provenance": "Single-container Modal H100 80GB HBM3 confirmation (H1 SIDECAR+beam, H2 sm_90 SASS+SmolLM3+prospective, H3 Gemma 4 D=256/512 Flex SMEM)",
+      "implementations_and_baselines": [
+        "ours_gw_fused",
+        "dfs_compact_fused",
+        "orig_qattn",
+        "rel_sdpa",
+        "rel_flex",
+        "beam_triton_fused_graph",
+        "beam_shared_pref_graph",
+        "beam_matmul_graph",
+        "beam_sdpa_graph",
+        "rel_spancast"
+      ],
+      "hw_sw_env": {
+        "timestamp_utc": "2026-12-23T09:00:17Z",
+        "git_sha": "unknown",
+        "gpu_name": "NVIDIA H100 80GB HBM3",
+        "cc": "9.0",
+        "torch": "2.8.0+cu128",
+        "triton": "3.4.0",
+        "transformers": "5.23.0",
+        "cuda_runtime": "12.8"
+      },
+      "seeds": "beauty_seed1=202601, sports_seed1=202603",
+      "n_samples_batches_sessions_reps": {
+        "containers": 1,
+        "elapsed_s": 212.35,
+        "est_usd": 0.233,
+        "h1_batches": 12,
+        "smollm3_rows": 12
+      },
+      "warmup_timing_method": "3 diverse warmups, dynamic Flex, compile_threads=1, isolated H3 subprocess",
+      "stats_ci_method": "Paired bootstrap 95% CI (n_boot=2000)",
+      "correctness_gate": "32/32 FP64 exhaustive & certified gate on both datasets",
+      "known_limitations_confounders": [
+        "Uses V2 kernels (unoptimized PyTorch meta & spilling dfs_single)",
+        "Single H100 container session (Phase 7 adds <=2 independent sessions for v3)",
+        "ncu exit 9 LibraryNotLoaded in container",
+        "Modal vCPU amplifies eager B=1 latency vs bare-metal Ada"
+      ],
+      "reuse_verdict": "REUSE_VALID",
+      "verdict_reason": "Preserve as V2 H100 baseline; report separately alongside Phase 7 optimized v3 H100 sessions (2 independent allocations)."
+    }
+  ]
+}

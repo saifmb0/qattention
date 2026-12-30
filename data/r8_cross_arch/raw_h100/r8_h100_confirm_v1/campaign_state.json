@@ -1,0 +1,133 @@
+{
+  "run_id": "r8_h100_confirm_v1",
+  "manifest_id": "r8_h100_confirm_v1",
+  "target_gpu": "H100",
+  "started_utc": "2026-12-25T11:19:48Z",
+  "restart_count": 0,
+  "restart_timestamps_utc": [],
+  "blocks": {
+    "exp_a": {
+      "priority": "highest",
+      "n_sessions_target": 5,
+      "completed_sessions": [],
+      "failed_sessions": [
+        {
+          "session_id": 0,
+          "returncode": 1,
+          "elapsed_s": 3.68,
+          "log_tail": [
+            "  File \"/workspace/experiments/r8_cross_arch/exp_a_prefix_context.py\", line 40, in <module>",
+            "    from scripts.pragmatic.stage4_exp2_closed_loop_spec import _apply_rope_ll",
+            "  File \"/workspace/scripts/pragmatic/stage4_exp2_closed_loop_spec.py\", line 39, in <module>",
+            "    from datasets import load_dataset",
+            "ModuleNotFoundError: No module named 'datasets'"
+          ]
+        }
+      ],
+      "status": "failed",
+      "elapsed_s": 5.07
+    },
+    "exp_b": {
+      "priority": "high",
+      "n_sessions_target": 5,
+      "completed_sessions": [],
+      "failed_sessions": [
+        {
+          "session_id": 0,
+          "returncode": 1,
+          "elapsed_s": 2.4,
+          "log_tail": [
+            "  File \"/workspace/experiments/r8_cross_arch/exp_b_cuda_graph.py\", line 46, in <module>",
+            "    from scripts.pragmatic.stage4_exp2_closed_loop_spec import _apply_rope_ll",
+            "  File \"/workspace/scripts/pragmatic/stage4_exp2_closed_loop_spec.py\", line 39, in <module>",
+            "    from datasets import load_dataset",
+            "ModuleNotFoundError: No module named 'datasets'"
+          ]
+        }
+      ],
+      "status": "failed",
+      "elapsed_s": 3.98
+    },
+    "exp_c": {
+      "priority": "high",
+      "n_sessions_target": 5,
+      "completed_sessions": [],
+      "failed_sessions": [
+        {
+          "session_id": 0,
+          "returncode": 1,
+          "elapsed_s": 2.52,
+          "log_tail": [
+            "  File \"/workspace/experiments/r8_cross_arch/exp_c_specialized_baselines.py\", line 64, in <module>",
+            "    from scripts.pragmatic.stage4_exp2_closed_loop_spec import _apply_rope_ll",
+            "  File \"/workspace/scripts/pragmatic/stage4_exp2_closed_loop_spec.py\", line 39, in <module>",
+            "    from datasets import load_dataset",
+            "ModuleNotFoundError: No module named 'datasets'"
+          ]
+        }
+      ],
+      "status": "failed",
+      "elapsed_s": 4.04
+    },
+    "exp_d": {
+      "priority": "secondary",
+      "n_sessions_target": 5,
+      "completed_sessions": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "failed_sessions": [],
+      "status": "completed",
+      "session_elapsed_s": {
+        "0": 33.87,
+        "1": 18.47,
+        "2": 19.16,
+        "3": 18.76,
+        "4": 18.19
+      },
+      "elapsed_s": 113.04
+    },
+    "exp_e": {
+      "priority": "secondary",
+      "n_sessions_target": 5,
+      "completed_sessions": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "failed_sessions": [],
+      "status": "completed",
+      "session_elapsed_s": {
+        "0": 27.11,
+        "1": 12.74,
+        "2": 12.79,
+        "3": 12.51,
+        "4": 12.9
+      },
+      "elapsed_s": 82.53
+    }
+  },
+  "status": "completed_with_failures",
+  "asset_verification": {
+    "verified_assets": 635,
+    "verified_smollm3_files": 7,
+    "quick": true
+  },
+  "runtime_env": {
+    "gpu_name": "NVIDIA H100 80GB HBM3",
+    "compute_capability": "9.0",
+    "torch": "2.8.0+cu128",
+    "cuda_runtime": "12.8",
+    "python": "3.12.1",
+    "pid": 2,
+    "hostname": "modal",
+    "cpu_count": 24
+  },
+  "total_elapsed_s": 250.05,
+  "finished_utc": "2026-12-25T11:23:58Z"
+}

@@ -1,0 +1,157 @@
+{
+  "protocol_id": "r8_exp_b_cuda_graph_v1",
+  "session_id": 0,
+  "seed": 98101,
+  "smoke": false,
+  "elapsed_s": 28.0,
+  "provenance": {
+    "timestamp_utc": "2026-12-25T12:25:34Z",
+    "python": "3.12.1",
+    "platform": "Linux-4.19.0-gvisor-x86_64-with-glibc2.35",
+    "git": {
+      "commit_sha": "unknown",
+      "error": "Command '['git', 'rev-parse', 'HEAD']' returned non-zero exit status 128."
+    },
+    "env_overrides": {
+      "TMPDIR": "/workspace/.cache/work_tmp/tmp",
+      "TRITON_CACHE_DIR": "/workspace/.cache/work_tmp/triton",
+      "TORCH_EXTENSIONS_DIR": "/workspace/.cache/work_tmp/torch_ext",
+      "HF_HOME": "",
+      "CUDA_VISIBLE_DEVICES": ""
+    },
+    "torch": "2.8.0+cu128",
+    "cuda_runtime": "12.8",
+    "cuda_available": true,
+    "gpu": {
+      "name": "NVIDIA H100 80GB HBM3",
+      "compute_capability": "9.0",
+      "total_memory_bytes": 85031190528,
+      "multi_processor_count": 132,
+      "driver_version": "620.70.10"
+    },
+    "triton": "3.4.0",
+    "transformers": "5.23.0",
+    "flashinfer": null,
+    "numpy": "2.2.6",
+    "datasets": null
+  },
+  "telemetry_pre": {
+    "gpu_state": {
+      "name": "NVIDIA H100 80GB HBM3",
+      "clock_gr_mhz": "345",
+      "clock_mem_mhz": "2619",
+      "temp_c": "47.03",
+      "power_w": "75.26",
+      "mem_used_mib": "4",
+      "mem_total_mib": "81559",
+      "util_gpu_pct": "0",
+      "pstate": "P0"
+    },
+    "compute_processes": []
+  },
+  "telemetry_post": {
+    "gpu_state": {
+      "name": "NVIDIA H100 80GB HBM3",
+      "clock_gr_mhz": "1980",
+      "clock_mem_mhz": "2619",
+      "temp_c": "48.59",
+      "power_w": "143.68",
+      "mem_used_mib": "7167",
+      "mem_total_mib": "81559",
+      "util_gpu_pct": "38",
+      "pstate": "P0"
+    },
+    "compute_processes": [
+      "1, /bin/dumb-init, 7158 MiB"
+    ]
+  },
+  "dynamic_mutation_gate": {
+    "passed": true,
+    "n_checks": 9,
+    "max_mutated_graph_vs_eager": 0.0,
+    "max_mutated_vs_fp64": 0.003681,
+    "checks": [
+      {
+        "P": 64,
+        "backend": "ours_gw_fused_v3",
+        "capture_ms": 108.524,
+        "trace_a_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_vs_a_max_abs": 0.80859,
+        "mutated_b_vs_fp64_max_abs": 0.001541
+      },
+      {
+        "P": 64,
+        "backend": "ours_dfs_fused_v3",
+        "capture_ms": 101.826,
+        "trace_a_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_vs_a_max_abs": 0.80859,
+        "mutated_b_vs_fp64_max_abs": 0.001541
+      },
+      {
+        "P": 64,
+        "backend": "ours_orig_qattn_fused_v3",
+        "capture_ms": 105.787,
+        "trace_a_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_vs_a_max_abs": 0.80859,
+        "mutated_b_vs_fp64_max_abs": 0.001541
+      },
+      {
+        "P": 512,
+        "backend": "ours_gw_fused_v3",
+        "capture_ms": 105.998,
+        "trace_a_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_vs_a_max_abs": 0.92578,
+        "mutated_b_vs_fp64_max_abs": 0.001913
+      },
+      {
+        "P": 512,
+        "backend": "ours_dfs_fused_v3",
+        "capture_ms": 101.107,
+        "trace_a_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_vs_a_max_abs": 0.92578,
+        "mutated_b_vs_fp64_max_abs": 0.001913
+      },
+      {
+        "P": 512,
+        "backend": "ours_orig_qattn_fused_v3",
+        "capture_ms": 118.398,
+        "trace_a_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_vs_a_max_abs": 0.92578,
+        "mutated_b_vs_fp64_max_abs": 0.001913
+      },
+      {
+        "P": 1024,
+        "backend": "ours_gw_fused_v3",
+        "capture_ms": 151.606,
+        "trace_a_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_vs_a_max_abs": 1.28125,
+        "mutated_b_vs_fp64_max_abs": 0.003681
+      },
+      {
+        "P": 1024,
+        "backend": "ours_dfs_fused_v3",
+        "capture_ms": 118.847,
+        "trace_a_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_vs_a_max_abs": 1.28125,
+        "mutated_b_vs_fp64_max_abs": 0.003681
+      },
+      {
+        "P": 1024,
+        "backend": "ours_orig_qattn_fused_v3",
+        "capture_ms": 118.54,
+        "trace_a_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_graph_vs_eager_max_abs": 0.0,
+        "mutated_b_vs_a_max_abs": 1.28125,
+        "mutated_b_vs_fp64_max_abs": 0.003681
+      }
+    ]
+  }
+}

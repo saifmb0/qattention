@@ -1,0 +1,133 @@
+{
+  "run_id": "r8_b200_confirm_v1",
+  "manifest_id": "r8_b200_confirm_v1",
+  "target_gpu": "B200",
+  "started_utc": "2026-12-25T12:39:31Z",
+  "restart_count": 0,
+  "restart_timestamps_utc": [],
+  "blocks": {
+    "exp_a": {
+      "priority": "highest",
+      "n_sessions_target": 5,
+      "completed_sessions": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "failed_sessions": [],
+      "status": "completed",
+      "session_elapsed_s": {
+        "0": 136.14,
+        "1": 116.64,
+        "2": 110.71,
+        "3": 112.39,
+        "4": 111.67
+      },
+      "elapsed_s": 594.8
+    },
+    "exp_b": {
+      "priority": "high",
+      "n_sessions_target": 5,
+      "completed_sessions": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "failed_sessions": [],
+      "status": "completed",
+      "session_elapsed_s": {
+        "0": 37.36,
+        "1": 33.47,
+        "2": 34.26,
+        "3": 33.08,
+        "4": 34.09
+      },
+      "elapsed_s": 178.86
+    },
+    "exp_c": {
+      "priority": "high",
+      "n_sessions_target": 5,
+      "completed_sessions": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "failed_sessions": [],
+      "status": "completed",
+      "session_elapsed_s": {
+        "0": 97.94,
+        "1": 65.43,
+        "2": 64.72,
+        "3": 64.93,
+        "4": 64.25
+      },
+      "elapsed_s": 365.43
+    },
+    "exp_d": {
+      "priority": "secondary",
+      "n_sessions_target": 5,
+      "completed_sessions": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "failed_sessions": [],
+      "status": "completed",
+      "session_elapsed_s": {
+        "0": 35.59,
+        "1": 15.45,
+        "2": 15.54,
+        "3": 15.83,
+        "4": 15.77
+      },
+      "elapsed_s": 106.66
+    },
+    "exp_e": {
+      "priority": "secondary",
+      "n_sessions_target": 5,
+      "completed_sessions": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "failed_sessions": [],
+      "status": "completed",
+      "session_elapsed_s": {
+        "0": 19.36,
+        "1": 9.89,
+        "2": 9.79,
+        "3": 9.83,
+        "4": 9.82
+      },
+      "elapsed_s": 65.74
+    }
+  },
+  "status": "completed",
+  "asset_verification": {
+    "verified_assets": 635,
+    "verified_smollm3_files": 7,
+    "quick": true
+  },
+  "runtime_env": {
+    "gpu_name": "NVIDIA B200",
+    "compute_capability": "10.0",
+    "torch": "2.8.0+cu128",
+    "cuda_runtime": "12.8",
+    "python": "3.12.1",
+    "pid": 2,
+    "hostname": "modal",
+    "cpu_count": 24
+  },
+  "total_elapsed_s": 1414.57,
+  "finished_utc": "2026-12-25T13:03:05Z"
+}

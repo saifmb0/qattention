@@ -1,0 +1,10 @@
+Loading weights:   0%|          | 0/326 [00:00<?, ?it/s]Loading weights:  26%|██▋       | 86/326 [00:00<00:00, 849.80it/s]Loading weights:  57%|█████▋    | 185/326 [00:00<00:00, 925.22it/s]Loading weights:  87%|████████▋ | 284/326 [00:00<00:00, 950.01it/s]Loading weights: 100%|██████████| 326/326 [00:00<00:00, 963.03it/s]
+[exp_b s2] Warming kernels across P=[64, 512, 1024]...
+[exp_b s2] trace 1/6 (idx=0, code, N=96) elapsed=4.6s
+[exp_b s2] trace 2/6 (idx=7, code, N=96) elapsed=9.1s
+[exp_b s2] trace 3/6 (idx=16, nlg, N=96) elapsed=14.0s
+[exp_b s2] trace 4/6 (idx=19, nlg, N=96) elapsed=18.8s
+[exp_b s2] trace 5/6 (idx=20, math, N=96) elapsed=23.6s
+[exp_b s2] trace 6/6 (idx=27, math, N=92) elapsed=28.5s
+fatal: not a git repository (or any of the parent directories): .git
+[exp_b s2] DONE in 28.5s -> /evidence/r8_b200_confirm_v1/exp_b/exp_b_s2.jsonl

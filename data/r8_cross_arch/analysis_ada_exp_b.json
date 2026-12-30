@@ -1,0 +1,1157 @@
+{
+  "arch": "ada",
+  "exp_b": {
+    "present": true,
+    "n_sessions": 5,
+    "n_traces": 6,
+    "prefixes": [
+      64,
+      512,
+      1024
+    ],
+    "dynamic_mutation_gate_s0": {
+      "passed": true,
+      "n_checks": 9,
+      "max_mutated_graph_vs_eager": 0.0,
+      "max_mutated_vs_fp64": 0.003447,
+      "checks": [
+        {
+          "P": 64,
+          "backend": "ours_gw_fused_v3",
+          "capture_ms": 125.497,
+          "trace_a_graph_vs_eager_max_abs": 0.0,
+          "mutated_b_graph_vs_eager_max_abs": 0.0,
+          "mutated_b_vs_a_max_abs": 0.79688,
+          "mutated_b_vs_fp64_max_abs": 0.001728
+        },
+        {
+          "P": 64,
+          "backend": "ours_dfs_fused_v3",
+          "capture_ms": 115.024,
+          "trace_a_graph_vs_eager_max_abs": 0.0,
+          "mutated_b_graph_vs_eager_max_abs": 0.0,
+          "mutated_b_vs_a_max_abs": 0.79688,
+          "mutated_b_vs_fp64_max_abs": 0.001728
+        },
+        {
+          "P": 64,
+          "backend": "ours_orig_qattn_fused_v3",
+          "capture_ms": 110.101,
+          "trace_a_graph_vs_eager_max_abs": 0.0,
+          "mutated_b_graph_vs_eager_max_abs": 0.0,
+          "mutated_b_vs_a_max_abs": 0.79688,
+          "mutated_b_vs_fp64_max_abs": 0.001728
+        },
+        {
+          "P": 512,
+          "backend": "ours_gw_fused_v3",
+          "capture_ms": 130.161,
+          "trace_a_graph_vs_eager_max_abs": 0.0,
+          "mutated_b_graph_vs_eager_max_abs": 0.0,
+          "mutated_b_vs_a_max_abs": 0.92188,
+          "mutated_b_vs_fp64_max_abs": 0.001782
+        },
+        {
+          "P": 512,
+          "backend": "ours_dfs_fused_v3",
+          "capture_ms": 111.796,
+          "trace_a_graph_vs_eager_max_abs": 0.0,
+          "mutated_b_graph_vs_eager_max_abs": 0.0,
+          "mutated_b_vs_a_max_abs": 0.92188,
+          "mutated_b_vs_fp64_max_abs": 0.001782
+        },
+        {
+          "P": 512,
+          "backend": "ours_orig_qattn_fused_v3",
+          "capture_ms": 106.541,
+          "trace_a_graph_vs_eager_max_abs": 0.0,
+          "mutated_b_graph_vs_eager_max_abs": 0.0,
+          "mutated_b_vs_a_max_abs": 0.92188,
+          "mutated_b_vs_fp64_max_abs": 0.001782
+        },
+        {
+          "P": 1024,
+          "backend": "ours_gw_fused_v3",
+          "capture_ms": 123.08,
+          "trace_a_graph_vs_eager_max_abs": 0.0,
+          "mutated_b_graph_vs_eager_max_abs": 0.0,
+          "mutated_b_vs_a_max_abs": 1.27344,
+          "mutated_b_vs_fp64_max_abs": 0.003447
+        },
+        {
+          "P": 1024,
+          "backend": "ours_dfs_fused_v3",
+          "capture_ms": 111.066,
+          "trace_a_graph_vs_eager_max_abs": 0.0,
+          "mutated_b_graph_vs_eager_max_abs": 0.0,
+          "mutated_b_vs_a_max_abs": 1.27344,
+          "mutated_b_vs_fp64_max_abs": 0.003447
+        },
+        {
+          "P": 1024,
+          "backend": "ours_orig_qattn_fused_v3",
+          "capture_ms": 109.302,
+          "trace_a_graph_vs_eager_max_abs": 0.0,
+          "mutated_b_graph_vs_eager_max_abs": 0.0,
+          "mutated_b_vs_a_max_abs": 1.27344,
+          "mutated_b_vs_fp64_max_abs": 0.003447
+        }
+      ]
+    },
+    "by_prefix": {
+      "64": {
+        "backends": {
+          "ours_gw_fused_v3": {
+            "total_capture_ok": true,
+            "eager_exec_ev_us_med": 1543.76,
+            "eager_total_ev_us_med": 1536.68,
+            "eager_total_hw_us_med": 1570.49,
+            "graph_exec_ev_us_med": 735.38,
+            "graph_total_ev_us_med": 735.14,
+            "graph_total_hw_us_med": 739.89,
+            "host_overhead_saved_us": 830.59,
+            "graph_speedup_hw": {
+              "gmean": 2.08119,
+              "ci95": [
+                1.70446,
+                2.46449
+              ],
+              "sess_minmax": [
+                2.03558,
+                2.12571
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 30,
+              "cell_total": 30,
+              "sess_wins": 5
+            },
+            "capture_total_ms_med": 106.98
+          },
+          "ours_dfs_fused_v3": {
+            "total_capture_ok": true,
+            "eager_exec_ev_us_med": 1610.33,
+            "eager_total_ev_us_med": 1665.01,
+            "eager_total_hw_us_med": 1676.02,
+            "graph_exec_ev_us_med": 407.96,
+            "graph_total_ev_us_med": 409.03,
+            "graph_total_hw_us_med": 413.45,
+            "host_overhead_saved_us": 1262.56,
+            "graph_speedup_hw": {
+              "gmean": 3.93848,
+              "ci95": [
+                3.72485,
+                4.07293
+              ],
+              "sess_minmax": [
+                3.91149,
+                3.98146
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 30,
+              "cell_total": 30,
+              "sess_wins": 5
+            },
+            "capture_total_ms_med": 107.486
+          },
+          "ours_orig_qattn_fused_v3": {
+            "total_capture_ok": true,
+            "eager_exec_ev_us_med": 1640.13,
+            "eager_total_ev_us_med": 1712.95,
+            "eager_total_hw_us_med": 1723.98,
+            "graph_exec_ev_us_med": 296.77,
+            "graph_total_ev_us_med": 300.05,
+            "graph_total_hw_us_med": 304.76,
+            "host_overhead_saved_us": 1419.21,
+            "graph_speedup_hw": {
+              "gmean": 5.44278,
+              "ci95": [
+                4.98956,
+                5.69958
+              ],
+              "sess_minmax": [
+                5.41744,
+                5.47973
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 30,
+              "cell_total": 30,
+              "sess_wins": 5
+            },
+            "capture_total_ms_med": 108.341
+          }
+        },
+        "pairs": {
+          "bitmap_over_gw": {
+            "eager_total_36l_ev_us": {
+              "gmean": 0.89899,
+              "ci95": [
+                0.88484,
+                0.90977
+              ],
+              "sess_minmax": [
+                0.88762,
+                0.91133
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 0,
+              "cell_wins": 0,
+              "cell_total": 30,
+              "sess_wins": 0
+            },
+            "eager_total_36l_hw_us": {
+              "gmean": 0.91022,
+              "ci95": [
+                0.89102,
+                0.92682
+              ],
+              "sess_minmax": [
+                0.88592,
+                0.93375
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 0,
+              "cell_wins": 0,
+              "cell_total": 30,
+              "sess_wins": 0
+            },
+            "graph_exec_36l_ev_us": {
+              "gmean": 2.4294,
+              "ci95": [
+                2.14137,
+                2.74828
+              ],
+              "sess_minmax": [
+                2.42499,
+                2.43512
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 30,
+              "cell_total": 30,
+              "sess_wins": 5
+            },
+            "graph_total_36l_ev_us": {
+              "gmean": 2.40011,
+              "ci95": [
+                2.11713,
+                2.71296
+              ],
+              "sess_minmax": [
+                2.39673,
+                2.4037
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 30,
+              "cell_total": 30,
+              "sess_wins": 5
+            },
+            "graph_total_36l_hw_us": {
+              "gmean": 2.38044,
+              "ci95": [
+                2.1026,
+                2.68842
+              ],
+              "sess_minmax": [
+                2.37583,
+                2.38195
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 30,
+              "cell_total": 30,
+              "sess_wins": 5
+            }
+          },
+          "bitmap_over_dfs": {
+            "eager_total_36l_ev_us": {
+              "gmean": 0.98253,
+              "ci95": [
+                0.95508,
+                1.05955
+              ],
+              "sess_minmax": [
+                0.95198,
+                1.04054
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 1,
+              "cell_wins": 2,
+              "cell_total": 30,
+              "sess_wins": 1
+            },
+            "eager_total_36l_hw_us": {
+              "gmean": 0.96715,
+              "ci95": [
+                0.95414,
+                0.97764
+              ],
+              "sess_minmax": [
+                0.95652,
+                0.98096
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 0,
+              "cell_wins": 0,
+              "cell_total": 30,
+              "sess_wins": 0
+            },
+            "graph_exec_36l_ev_us": {
+              "gmean": 1.35335,
+              "ci95": [
+                1.31261,
+                1.37603
+              ],
+              "sess_minmax": [
+                1.35133,
+                1.35508
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 30,
+              "cell_total": 30,
+              "sess_wins": 5
+            },
+            "graph_total_36l_ev_us": {
+              "gmean": 1.34167,
+              "ci95": [
+                1.30037,
+                1.36489
+              ],
+              "sess_minmax": [
+                1.34061,
+                1.3431
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 30,
+              "cell_total": 30,
+              "sess_wins": 5
+            },
+            "graph_total_36l_hw_us": {
+              "gmean": 1.33656,
+              "ci95": [
+                1.29511,
+                1.35984
+              ],
+              "sess_minmax": [
+                1.33498,
+                1.33931
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 30,
+              "cell_total": 30,
+              "sess_wins": 5
+            }
+          },
+          "dfs_over_gw": {
+            "eager_total_36l_ev_us": {
+              "gmean": 0.91497,
+              "ci95": [
+                0.85209,
+                0.93636
+              ],
+              "sess_minmax": [
+                0.86461,
+                0.93239
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 0,
+              "cell_wins": 0,
+              "cell_total": 30,
+              "sess_wins": 0
+            },
+            "eager_total_36l_hw_us": {
+              "gmean": 0.94114,
+              "ci95": [
+                0.92941,
+                0.954
+              ],
+              "sess_minmax": [
+                0.92619,
+                0.95188
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 0,
+              "cell_wins": 1,
+              "cell_total": 30,
+              "sess_wins": 0
+            },
+            "graph_exec_36l_ev_us": {
+              "gmean": 1.7951,
+              "ci95": [
+                1.55977,
+                2.08224
+              ],
+              "sess_minmax": [
+                1.79243,
+                1.79824
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 30,
+              "cell_total": 30,
+              "sess_wins": 5
+            },
+            "graph_total_36l_ev_us": {
+              "gmean": 1.7889,
+              "ci95": [
+                1.55445,
+                2.07482
+              ],
+              "sess_minmax": [
+                1.78736,
+                1.79207
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 30,
+              "cell_total": 30,
+              "sess_wins": 5
+            },
+            "graph_total_36l_hw_us": {
+              "gmean": 1.78102,
+              "ci95": [
+                1.54862,
+                2.06441
+              ],
+              "sess_minmax": [
+                1.77848,
+                1.78376
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 30,
+              "cell_total": 30,
+              "sess_wins": 5
+            }
+          }
+        }
+      },
+      "512": {
+        "backends": {
+          "ours_gw_fused_v3": {
+            "total_capture_ok": true,
+            "eager_exec_ev_us_med": 1751.45,
+            "eager_total_ev_us_med": 1750.0,
+            "eager_total_hw_us_med": 1727.55,
+            "graph_exec_ev_us_med": 1649.95,
+            "graph_total_ev_us_med": 1646.8,
+            "graph_total_hw_us_med": 1652.64,
+            "host_overhead_saved_us": 74.9,
+            "graph_speedup_hw": {
+              "gmean": 1.05193,
+              "ci95": [
+                1.03033,
+                1.09
+              ],
+              "sess_minmax": [
+                1.03242,
+                1.07879
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 29,
+              "cell_total": 30,
+              "sess_wins": 5
+            },
+            "capture_total_ms_med": 108.96
+          },
+          "ours_dfs_fused_v3": {
+            "total_capture_ok": true,
+            "eager_exec_ev_us_med": 1628.66,
+            "eager_total_ev_us_med": 1667.06,
+            "eager_total_hw_us_med": 1701.88,
+            "graph_exec_ev_us_med": 1369.66,
+            "graph_total_ev_us_med": 1369.09,
+            "graph_total_hw_us_med": 1373.08,
+            "host_overhead_saved_us": 328.8,
+            "graph_speedup_hw": {
+              "gmean": 1.25198,
+              "ci95": [
+                1.21318,
+                1.29974
+              ],
+              "sess_minmax": [
+                1.21988,
+                1.28736
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 30,
+              "cell_total": 30,
+              "sess_wins": 5
+            },
+            "capture_total_ms_med": 108.626
+          },
+          "ours_orig_qattn_fused_v3": {
+            "total_capture_ok": true,
+            "eager_exec_ev_us_med": 1647.1,
+            "eager_total_ev_us_med": 1728.73,
+            "eager_total_hw_us_med": 1761.9,
+            "graph_exec_ev_us_med": 1229.37,
+            "graph_total_ev_us_med": 1232.24,
+            "graph_total_hw_us_med": 1237.08,
+            "host_overhead_saved_us": 524.82,
+            "graph_speedup_hw": {
+              "gmean": 1.41175,
+              "ci95": [
+                1.36155,
+                1.46514
+              ],
+              "sess_minmax": [
+                1.38935,
+                1.45174
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 30,
+              "cell_total": 30,
+              "sess_wins": 5
+            },
+            "capture_total_ms_med": 108.059
+          }
+        },
+        "pairs": {
+          "bitmap_over_gw": {
+            "eager_total_36l_ev_us": {
+              "gmean": 0.98568,
+              "ci95": [
+                0.89781,
+                1.08948
+              ],
+              "sess_minmax": [
+                0.94695,
+                0.99984
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 3,
+              "cell_wins": 15,
+              "cell_total": 30,
+              "sess_wins": 0
+            },
+            "eager_total_36l_hw_us": {
+              "gmean": 0.9969,
+              "ci95": [
+                0.93121,
+                1.09168
+              ],
+              "sess_minmax": [
+                0.99224,
+                1.00188
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 3,
+              "cell_wins": 11,
+              "cell_total": 30,
+              "sess_wins": 1
+            },
+            "graph_exec_36l_ev_us": {
+              "gmean": 1.3494,
+              "ci95": [
+                1.26389,
+                1.45269
+              ],
+              "sess_minmax": [
+                1.34916,
+                1.34956
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 30,
+              "cell_total": 30,
+              "sess_wins": 5
+            },
+            "graph_total_36l_ev_us": {
+              "gmean": 1.34326,
+              "ci95": [
+                1.25818,
+                1.44566
+              ],
+              "sess_minmax": [
+                1.33915,
+                1.34547
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 30,
+              "cell_total": 30,
+              "sess_wins": 5
+            },
+            "graph_total_36l_hw_us": {
+              "gmean": 1.3379,
+              "ci95": [
+                1.25203,
+                1.43822
+              ],
+              "sess_minmax": [
+                1.33291,
+                1.34301
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 30,
+              "cell_total": 30,
+              "sess_wins": 5
+            }
+          },
+          "bitmap_over_dfs": {
+            "eager_total_36l_ev_us": {
+              "gmean": 0.96821,
+              "ci95": [
+                0.92231,
+                1.00979
+              ],
+              "sess_minmax": [
+                0.92999,
+                1.01872
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 1,
+              "cell_wins": 3,
+              "cell_total": 30,
+              "sess_wins": 1
+            },
+            "eager_total_36l_hw_us": {
+              "gmean": 0.98105,
+              "ci95": [
+                0.96607,
+                1.00858
+              ],
+              "sess_minmax": [
+                0.96469,
+                1.00469
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 1,
+              "cell_wins": 3,
+              "cell_total": 30,
+              "sess_wins": 1
+            },
+            "graph_exec_36l_ev_us": {
+              "gmean": 1.1113,
+              "ci95": [
+                1.10394,
+                1.11611
+              ],
+              "sess_minmax": [
+                1.10986,
+                1.11315
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 30,
+              "cell_total": 30,
+              "sess_wins": 5
+            },
+            "graph_total_36l_ev_us": {
+              "gmean": 1.10767,
+              "ci95": [
+                1.10121,
+                1.11212
+              ],
+              "sess_minmax": [
+                1.1059,
+                1.10945
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 30,
+              "cell_total": 30,
+              "sess_wins": 5
+            },
+            "graph_total_36l_hw_us": {
+              "gmean": 1.10625,
+              "ci95": [
+                1.09947,
+                1.11054
+              ],
+              "sess_minmax": [
+                1.10517,
+                1.10814
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 30,
+              "cell_total": 30,
+              "sess_wins": 5
+            }
+          },
+          "dfs_over_gw": {
+            "eager_total_36l_ev_us": {
+              "gmean": 1.01805,
+              "ci95": [
+                0.95081,
+                1.10966
+              ],
+              "sess_minmax": [
+                0.97235,
+                1.03909
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 3,
+              "cell_wins": 14,
+              "cell_total": 30,
+              "sess_wins": 4
+            },
+            "eager_total_36l_hw_us": {
+              "gmean": 1.01616,
+              "ci95": [
+                0.94947,
+                1.11038
+              ],
+              "sess_minmax": [
+                0.98947,
+                1.03498
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 3,
+              "cell_wins": 14,
+              "cell_total": 30,
+              "sess_wins": 4
+            },
+            "graph_exec_36l_ev_us": {
+              "gmean": 1.21425,
+              "ci95": [
+                1.13326,
+                1.31484
+              ],
+              "sess_minmax": [
+                1.21238,
+                1.21562
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 30,
+              "cell_total": 30,
+              "sess_wins": 5
+            },
+            "graph_total_36l_ev_us": {
+              "gmean": 1.2127,
+              "ci95": [
+                1.13224,
+                1.31226
+              ],
+              "sess_minmax": [
+                1.20844,
+                1.21464
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 30,
+              "cell_total": 30,
+              "sess_wins": 5
+            },
+            "graph_total_36l_hw_us": {
+              "gmean": 1.2094,
+              "ci95": [
+                1.12863,
+                1.3072
+              ],
+              "sess_minmax": [
+                1.20496,
+                1.21505
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 30,
+              "cell_total": 30,
+              "sess_wins": 5
+            }
+          }
+        }
+      },
+      "1024": {
+        "backends": {
+          "ours_gw_fused_v3": {
+            "total_capture_ok": true,
+            "eager_exec_ev_us_med": 2674.29,
+            "eager_total_ev_us_med": 2632.68,
+            "eager_total_hw_us_med": 2672.23,
+            "graph_exec_ev_us_med": 2620.67,
+            "graph_total_ev_us_med": 2600.53,
+            "graph_total_hw_us_med": 2604.34,
+            "host_overhead_saved_us": 67.89,
+            "graph_speedup_hw": {
+              "gmean": 1.02945,
+              "ci95": [
+                1.00986,
+                1.04916
+              ],
+              "sess_minmax": [
+                1.00864,
+                1.04771
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 18,
+              "cell_total": 30,
+              "sess_wins": 5
+            },
+            "capture_total_ms_med": 108.189
+          },
+          "ours_dfs_fused_v3": {
+            "total_capture_ok": true,
+            "eager_exec_ev_us_med": 2463.87,
+            "eager_total_ev_us_med": 2467.31,
+            "eager_total_hw_us_med": 2520.72,
+            "graph_exec_ev_us_med": 2411.11,
+            "graph_total_ev_us_med": 2408.68,
+            "graph_total_hw_us_med": 2412.29,
+            "host_overhead_saved_us": 108.43,
+            "graph_speedup_hw": {
+              "gmean": 1.04541,
+              "ci95": [
+                1.02816,
+                1.06238
+              ],
+              "sess_minmax": [
+                1.02496,
+                1.06173
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 29,
+              "cell_total": 30,
+              "sess_wins": 5
+            },
+            "capture_total_ms_med": 108.84
+          },
+          "ours_orig_qattn_fused_v3": {
+            "total_capture_ok": true,
+            "eager_exec_ev_us_med": 2285.94,
+            "eager_total_ev_us_med": 2295.79,
+            "eager_total_hw_us_med": 2369.2,
+            "graph_exec_ev_us_med": 2238.94,
+            "graph_total_ev_us_med": 2241.92,
+            "graph_total_hw_us_med": 2244.72,
+            "host_overhead_saved_us": 124.48,
+            "graph_speedup_hw": {
+              "gmean": 1.05396,
+              "ci95": [
+                1.03565,
+                1.07224
+              ],
+              "sess_minmax": [
+                1.03352,
+                1.06972
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 30,
+              "cell_total": 30,
+              "sess_wins": 5
+            },
+            "capture_total_ms_med": 107.535
+          }
+        },
+        "pairs": {
+          "bitmap_over_gw": {
+            "eager_total_36l_ev_us": {
+              "gmean": 1.16804,
+              "ci95": [
+                1.12293,
+                1.2236
+              ],
+              "sess_minmax": [
+                1.16005,
+                1.17478
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 30,
+              "cell_total": 30,
+              "sess_wins": 5
+            },
+            "eager_total_36l_hw_us": {
+              "gmean": 1.15022,
+              "ci95": [
+                1.10595,
+                1.2053
+              ],
+              "sess_minmax": [
+                1.1465,
+                1.15408
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 30,
+              "cell_total": 30,
+              "sess_wins": 5
+            },
+            "graph_exec_36l_ev_us": {
+              "gmean": 1.18508,
+              "ci95": [
+                1.13795,
+                1.24254
+              ],
+              "sess_minmax": [
+                1.17708,
+                1.18741
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 30,
+              "cell_total": 30,
+              "sess_wins": 5
+            },
+            "graph_total_36l_ev_us": {
+              "gmean": 1.18154,
+              "ci95": [
+                1.13437,
+                1.23814
+              ],
+              "sess_minmax": [
+                1.17226,
+                1.18552
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 30,
+              "cell_total": 30,
+              "sess_wins": 5
+            },
+            "graph_total_36l_hw_us": {
+              "gmean": 1.17761,
+              "ci95": [
+                1.13216,
+                1.23428
+              ],
+              "sess_minmax": [
+                1.17116,
+                1.1837
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 30,
+              "cell_total": 30,
+              "sess_wins": 5
+            }
+          },
+          "bitmap_over_dfs": {
+            "eager_total_36l_ev_us": {
+              "gmean": 1.07104,
+              "ci95": [
+                1.06037,
+                1.08104
+              ],
+              "sess_minmax": [
+                1.05862,
+                1.08153
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 30,
+              "cell_total": 30,
+              "sess_wins": 5
+            },
+            "eager_total_36l_hw_us": {
+              "gmean": 1.06201,
+              "ci95": [
+                1.05305,
+                1.06988
+              ],
+              "sess_minmax": [
+                1.05403,
+                1.07068
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 30,
+              "cell_total": 30,
+              "sess_wins": 5
+            },
+            "graph_exec_36l_ev_us": {
+              "gmean": 1.07531,
+              "ci95": [
+                1.07134,
+                1.07832
+              ],
+              "sess_minmax": [
+                1.07448,
+                1.07658
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 30,
+              "cell_total": 30,
+              "sess_wins": 5
+            },
+            "graph_total_36l_ev_us": {
+              "gmean": 1.06894,
+              "ci95": [
+                1.06277,
+                1.07429
+              ],
+              "sess_minmax": [
+                1.06307,
+                1.073
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 30,
+              "cell_total": 30,
+              "sess_wins": 5
+            },
+            "graph_total_36l_hw_us": {
+              "gmean": 1.07069,
+              "ci95": [
+                1.06581,
+                1.07457
+              ],
+              "sess_minmax": [
+                1.06755,
+                1.07358
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 30,
+              "cell_total": 30,
+              "sess_wins": 5
+            }
+          },
+          "dfs_over_gw": {
+            "eager_total_36l_ev_us": {
+              "gmean": 1.09057,
+              "ci95": [
+                1.04793,
+                1.14128
+              ],
+              "sess_minmax": [
+                1.08535,
+                1.09628
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 30,
+              "cell_total": 30,
+              "sess_wins": 5
+            },
+            "eager_total_36l_hw_us": {
+              "gmean": 1.08306,
+              "ci95": [
+                1.03937,
+                1.13585
+              ],
+              "sess_minmax": [
+                1.07683,
+                1.08773
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 30,
+              "cell_total": 30,
+              "sess_wins": 5
+            },
+            "graph_exec_36l_ev_us": {
+              "gmean": 1.10208,
+              "ci95": [
+                1.05613,
+                1.15893
+              ],
+              "sess_minmax": [
+                1.09335,
+                1.10442
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 30,
+              "cell_total": 30,
+              "sess_wins": 5
+            },
+            "graph_total_36l_ev_us": {
+              "gmean": 1.10534,
+              "ci95": [
+                1.0605,
+                1.15983
+              ],
+              "sess_minmax": [
+                1.09827,
+                1.11084
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 30,
+              "cell_total": 30,
+              "sess_wins": 5
+            },
+            "graph_total_36l_hw_us": {
+              "gmean": 1.09986,
+              "ci95": [
+                1.05505,
+                1.15576
+              ],
+              "sess_minmax": [
+                1.09565,
+                1.10305
+              ],
+              "n_sessions": 5,
+              "n_items": 6,
+              "item_wins": 6,
+              "cell_wins": 30,
+              "cell_total": 30,
+              "sess_wins": 5
+            }
+          }
+        }
+      }
+    }
+  }
+}

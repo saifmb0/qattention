@@ -1,0 +1,86 @@
+{
+  "protocol_id": "r7_small_tree_prefix_context_crossover_v1",
+  "status": "FROZEN_PRE_MEASUREMENT",
+  "created_utc": "2026-12-25T08:50:00Z",
+  "purpose": "Resolve the interaction between prefix length P and execution context (standalone 36-layer distinct-tensor attention vs. interleaved pretrained SmolLM3-3B verification) at B=1, N=96 on local RTX 4000 Ada.",
+  "hardware": {
+    "gpu": "NVIDIA RTX 4000 Ada Generation (local only; zero Modal expenditure)",
+    "multi_gpu": false
+  },
+  "model_and_geometry": {
+    "checkpoint": "HuggingFaceTB/SmolLM3-3B",
+    "dtype": "bfloat16",
+    "B": 1,
+    "target_N": 96,
+    "L": 36,
+    "H_q": 16,
+    "H_kv": 4,
+    "r_gqa": 4,
+    "G_h": 4,
+    "D": 128,
+    "max_seq_buffer": 1280,
+    "constant_depth_bound": 128,
+    "bitmap_capacity_C": 128,
+    "bq": 16
+  },
+  "implementations": [
+    "ours_gw_fused_v3",
+    "ours_dfs_fused_v3",
+    "ours_orig_qattn_fused_v3"
+  ],
+  "kernel_invariants": {
+    "fused_prefix": true,
+    "gw_max_depth": 128,
+    "dfs_gh": 4,
+    "bitmap_gh": 4,
+    "bitmap_cap": 128,
+    "metadata_builders": {
+      "ours_gw_fused_v3": "none (zero metadata)",
+      "ours_dfs_fused_v3": "build_anc_table_cuda(bq=16, max_anc=128)",
+      "ours_orig_qattn_fused_v3": "build_orig_qattn_meta_dfs_cuda(bq=16, gh=4, cap=128)"
+    },
+    "identical_kv_stride_across_P_and_context": true
+  },
+  "traces": {
+    "source": ".cache/artifacts/final_confirmation/smollm3_fixed_steps.json",
+    "selection": "Every 3rd step (indices 0, 3, 6, ..., 87) -> 30 independent prompts (10 code, 10 nlg, 10 math), identical to Table S16 / Fig. 9b.",
+    "realized_N_range": [77, 96],
+    "counterfactual_prefix_construction": "Deterministic in-domain real SmolLM3-3B token sequences ending with each trace's exact prompt prefix: last P tokens when P <= P_nat; same-domain prompt tokens prepended when P > P_nat. Explicitly classified as a controlled counterfactual fixed-tree workload.",
+    "prefix_lengths_P": [32, 64, 128, 256, 512, 1024]
+  },
+  "execution_contexts": [
+    {
+      "name": "standalone_36l",
+      "description": "36 distinct per-layer post-RoPE (Q, K_t, V_t) tensors captured from SmolLM3-3B at the exact (trace, P) plus the exact 36-layer model-derived prefix KV cache slices k_cont[li][:, :, :P], v_cont[li][:, :, :P]. Measures prep_ev, prep_hw, exec_36l_ev, total_36l_ev, total_36l_hw separately."
+    },
+    {
+      "name": "interleaved_model",
+      "description": "Complete 36-layer pretrained SmolLM3-3B forward pass (embed -> 36x [RMSNorm, QKV, RoPE, tree attention, O-proj, RMSNorm, SwiGLU MLP] -> final norm -> lm_head). Primary timings (verify_ev, total_step_hw) are collected UNINSTRUMENTED. Separate post-pass instrumentation measures interleaved_attn_36l_ev without contaminating headline wall clock."
+    }
+  ],
+  "sessions_and_randomization": {
+    "n_sessions": 5,
+    "independent_fresh_os_processes": true,
+    "session_seeds": [97001, 97102, 97203, 97304, 97405],
+    "randomization": "Within each fresh OS session, prefix-length order is shuffled per trace and implementation order is shuffled per (trace, P) cell; context order (standalone first vs. interleaved first) alternates deterministically by (session_id + trace_idx + P_idx) % 2.",
+    "warmup": "All 3 implementations warmed in both standalone and interleaved contexts across all 6 prefix lengths before timed measurements begin."
+  },
+  "correctness_gate": {
+    "pre_timing_fp64_check": "On Session 0 before timing, verify all 3 implementations against an independent FP64 dense attention reference on 3 representative traces (1 code, 1 nlg, 1 math) across all 6 prefix lengths (layer 0 and layer 35), requiring max abs error <= 2.5e-2 in BF16 and bit-exact 0.0 difference between standalone and interleaved layer-0 outputs.",
+    "full_model_argmax_check": "On Session 0, compare 36-layer final-logit argmax against CUDA-masked SDPA across all 30 traces x 6 prefix lengths (180 cells) and report exact agreement rates."
+  },
+  "statistical_protocol": {
+    "speedup_direction": "S = T_reference / T_tested (> 1 favors named tested implementation)",
+    "primary_contrasts": [
+      "Bitmap vs. GW (T_GW / T_Bitmap)",
+      "Bitmap vs. DFS (T_DFS / T_Bitmap)",
+      "DFS vs. GW (T_GW / T_DFS)"
+    ],
+    "aggregation": "Technical reps per (session, trace, P, context, backend) collapsed to one median. Primary uncertainty: two-way cluster percentile bootstrap (10,000 resamples over 5 sessions x 30 independent prompts simultaneously, fixed seed 20260701) for geometric mean ratios, plus strict 5-session [min, max] ranges and prompt-level win counts (k/30 and k/150).",
+    "interaction_analysis": [
+      "Attention-level context multiplier at each P: I_attn(P) = S_interleaved_attn(P) / S_standalone_exec(P) and preparation-inclusive I_attn_incl(P) = S_interleaved_attn_plus_prep(P) / S_standalone_total_ev(P).",
+      "Prefix slope within each context: S(P=64) / S(P=512) and S(P=32) / S(P=1024).",
+      "Difference-in-differences interaction between short (P=64) and long (P=512) prefix across contexts: [S_interleaved_attn_incl(64) / S_interleaved_attn_incl(512)] / [S_standalone_total_ev(64) / S_standalone_total_ev(512)], with two-way cluster 95% CIs."
+    ]
+  }
+}

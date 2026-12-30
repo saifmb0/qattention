@@ -1,0 +1,19 @@
+Loading weights:   0%|          | 0/326 [00:00<?, ?it/s]Loading weights:  10%|▉         | 31/326 [00:00<00:00, 303.79it/s]Loading weights:  24%|██▎       | 77/326 [00:00<00:00, 382.73it/s]Loading weights:  39%|███▊      | 126/326 [00:00<00:00, 430.40it/s]Loading weights:  53%|█████▎    | 174/326 [00:00<00:00, 448.00it/s]Loading weights:  67%|██████▋   | 219/326 [00:00<00:00, 439.30it/s]Loading weights:  82%|████████▏ | 266/326 [00:00<00:00, 444.23it/s]Loading weights:  97%|█████████▋| 317/326 [00:00<00:00, 452.65it/s]Loading weights: 100%|██████████| 326/326 [00:00<00:00, 443.52it/s]
+[exp_c s0 GATE PASS] ours_gw_fused_v3: max_abs=0.002082, rel_l2=0.001662
+[exp_c s0 GATE PASS] ours_dfs_fused_v3: max_abs=0.002196, rel_l2=0.001698
+[exp_c s0 GATE PASS] ours_orig_qattn_fused_v3: max_abs=0.002378, rel_l2=0.001702
+/usr/local/lib/python3.12/site-packages/nvidia_cutlass_dsl/python_packages/cutlass/base_dsl/dsl.py:714: UserWarning: Dynamic variable in block size ?, ?, ?, cannot auto-generate `nvvm.reqntid`
+  warnings.warn(message, UserWarning)
+[exp_c s0 GATE PASS] flashmask_v4_native_gpu_prep: max_abs=0.002378, rel_l2=0.001707
+[exp_c s0 GATE PASS] flashmask_v4_native_cpu_prep: max_abs=0.002378, rel_l2=0.001707
+[exp_c s0 GATE PASS] rel_spancast_cuda_mask: max_abs=0.003792, rel_l2=0.002016
+[exp_c s0 GATE PASS] binflash_split_gqa: max_abs=0.003792, rel_l2=0.002504
+[exp_c s0 GATE PASS] rel_sdpa_cuda_mask: max_abs=0.001952, rel_l2=0.001653
+[exp_c s0] Part C1: 6 configs x 8 active backends...
+[exp_c s0] Part C2: 30 natural SmolLM3-3B steps x 7 active backends...
+[exp_c s0] C2 step 1/30 (P=159, N=96) elapsed=55.6s
+[exp_c s0] C2 step 10/30 (P=80, N=96) elapsed=73.8s
+[exp_c s0] C2 step 20/30 (P=48, N=96) elapsed=94.0s
+[exp_c s0] C2 step 30/30 (P=62, N=81) elapsed=114.0s
+fatal: not a git repository (or any of the parent directories): .git
+[exp_c s0] DONE in 114.0s

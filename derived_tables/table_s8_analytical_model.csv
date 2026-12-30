@@ -1,0 +1,9 @@
+cohort,n,const_1x_mre_pct,tree_only_mre_pct,meta_incl_mre_pct,meta_pearson_r,meta_sign_acc_pct
+ada_sidecar_v2_heldout,48,15.21,7.57,9.25,0.7389,79.17
+ada_sidecar_v2_B16_B64_only,24,20.09,4.4,6.0,0.8418,83.33
+ada_sidecar_v2_B1_B4_host_bound,24,10.34,10.73,12.5,0.3625,75.0
+ada_sidecar_v3_5ckpt_heldout,60,18.62,7.82,7.81,0.9184,100.0
+ada_smollm3_36l,18,35.01,5.4,4.2,0.9958,100.0
+h100_v2_sidecar_B64,3,4.83,1.77,4.67,0.9962,66.67
+h100_v3_sidecar,24,6.91,4.36,4.39,0.8453,95.83
+all_combined,153,17.37,6.79,7.24,0.9643,92.16

@@ -1,0 +1,71 @@
+{
+  "protocol_id": "r8_exp_b_cuda_graph_v1",
+  "session_id": 1,
+  "seed": 98202,
+  "smoke": false,
+  "elapsed_s": 30.06,
+  "provenance": {
+    "timestamp_utc": "2026-12-25T11:02:36Z",
+    "python": "3.12.13",
+    "platform": "Linux-6.17.0-1017-oem-x86_64-with-glibc2.39",
+    "git": {
+      "commit_sha": "1cdb57d7cb338db96972ef0d86b6a42e42243d17",
+      "dirty": true
+    },
+    "env_overrides": {
+      "TMPDIR": "<WORKSPACE_ROOT>/.cache/work_tmp/tmp",
+      "TRITON_CACHE_DIR": "<WORKSPACE_ROOT>/.cache/work_tmp/triton",
+      "TORCH_EXTENSIONS_DIR": "<WORKSPACE_ROOT>/.cache/work_tmp/torch_ext",
+      "HF_HOME": "<USER_HOME>/.cache/huggingface",
+      "CUDA_VISIBLE_DEVICES": ""
+    },
+    "torch": "2.8.0+cu128",
+    "cuda_runtime": "12.8",
+    "cuda_available": true,
+    "gpu": {
+      "name": "NVIDIA RTX 4000 Ada Generation",
+      "compute_capability": "8.9",
+      "total_memory_bytes": 20980629504,
+      "multi_processor_count": 48,
+      "driver_version": "580.126.09"
+    },
+    "triton": "3.4.0",
+    "transformers": "5.23.0",
+    "flashinfer": "0.6.8.post1",
+    "numpy": "2.2.6",
+    "datasets": "4.8.4"
+  },
+  "telemetry_pre": {
+    "gpu_state": {
+      "name": "NVIDIA RTX 4000 Ada Generation",
+      "clock_gr_mhz": "210",
+      "clock_mem_mhz": "810",
+      "temp_c": "35",
+      "power_w": "15.74",
+      "mem_used_mib": "579",
+      "mem_total_mib": "20475",
+      "util_gpu_pct": "0",
+      "pstate": "P5"
+    },
+    "compute_processes": []
+  },
+  "telemetry_post": {
+    "gpu_state": {
+      "name": "NVIDIA RTX 4000 Ada Generation",
+      "clock_gr_mhz": "2175",
+      "clock_mem_mhz": "8551",
+      "temp_c": "43",
+      "power_w": "52.39",
+      "mem_used_mib": "6876",
+      "mem_total_mib": "20475",
+      "util_gpu_pct": "97",
+      "pstate": "P2"
+    },
+    "compute_processes": [
+      "550404, <USER_HOME>/.conda/envs/saif/bin/python3, 6292 MiB"
+    ]
+  },
+  "dynamic_mutation_gate": {
+    "note": "run in session 0"
+  }
+}

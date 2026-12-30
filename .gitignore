@@ -1,19 +1,11 @@
-# Python
-*.pyc
-*.pyo
-**/__pycache__/
+__pycache__/
+*.py[cod]
+*.so
+*.o
 *.egg-info/
-dist/
+.pytest_cache/
 build/
-
-# Benchmark outputs (machine-generated; reproduce with run_benchmarks.sh)
-logs/
-
-# Third-party repos cloned by setup.sh
-third_party/
-
-# Session / process files
-claude.sessions
-nohup.out
-*.pid
-.claude
+dist/
+figures/
+.venv/
+.DS_Store

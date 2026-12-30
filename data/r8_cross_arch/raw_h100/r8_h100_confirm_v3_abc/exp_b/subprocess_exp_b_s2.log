@@ -1,0 +1,10 @@
+Loading weights:   0%|          | 0/326 [00:00<?, ?it/s]Loading weights:   8%|▊         | 27/326 [00:00<00:01, 263.57it/s]Loading weights:  23%|██▎       | 76/326 [00:00<00:00, 388.69it/s]Loading weights:  37%|███▋      | 121/326 [00:00<00:00, 410.28it/s]Loading weights:  51%|█████     | 167/326 [00:00<00:00, 420.89it/s]Loading weights:  66%|██████▋   | 216/326 [00:00<00:00, 444.04it/s]Loading weights:  81%|████████  | 264/326 [00:00<00:00, 446.38it/s]Loading weights:  95%|█████████▍| 309/326 [00:00<00:00, 445.26it/s]Loading weights: 100%|██████████| 326/326 [00:00<00:00, 431.69it/s]
+[exp_b s2] Warming kernels across P=[64, 512, 1024]...
+[exp_b s2] trace 1/6 (idx=0, code, N=96) elapsed=4.7s
+[exp_b s2] trace 2/6 (idx=7, code, N=96) elapsed=9.5s
+[exp_b s2] trace 3/6 (idx=16, nlg, N=96) elapsed=14.2s
+[exp_b s2] trace 4/6 (idx=19, nlg, N=96) elapsed=18.8s
+[exp_b s2] trace 5/6 (idx=20, math, N=96) elapsed=23.3s
+[exp_b s2] trace 6/6 (idx=27, math, N=92) elapsed=28.4s
+fatal: not a git repository (or any of the parent directories): .git
+[exp_b s2] DONE in 28.5s -> /evidence/r8_h100_confirm_v3_abc/exp_b/exp_b_s2.jsonl

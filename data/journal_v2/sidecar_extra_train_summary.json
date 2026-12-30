@@ -1,0 +1,480 @@
+{
+  "provenance": {
+    "timestamp_utc": "2026-12-23T13:38:30Z",
+    "python": "3.12.13",
+    "platform": "Linux-6.17.0-1017-oem-x86_64-with-glibc2.39",
+    "git": {
+      "commit_sha": "1cdb57d7cb338db96972ef0d86b6a42e42243d17",
+      "dirty": true
+    },
+    "env_overrides": {
+      "TMPDIR": "<redacted_local_path>",
+      "TRITON_CACHE_DIR": "<redacted_local_path>",
+      "TORCH_EXTENSIONS_DIR": "<redacted_local_path>",
+      "HF_HOME": "<redacted_local_path>",
+      "CUDA_VISIBLE_DEVICES": ""
+    },
+    "torch": "2.8.0+cu128",
+    "cuda_runtime": "12.8",
+    "cuda_available": true,
+    "gpu": {
+      "name": "NVIDIA RTX 4000 Ada Generation",
+      "compute_capability": "8.9",
+      "total_memory_bytes": 20980629504,
+      "multi_processor_count": 48,
+      "driver_version": "580.126.09"
+    },
+    "triton": "3.4.0",
+    "transformers": "5.23.0",
+    "flashinfer": "0.6.8.post1",
+    "numpy": "2.2.6",
+    "datasets": "4.8.4"
+  },
+  "paired_cohort_note": "beauty_seed3 uses exact paired beauty_seed1 val/confirm_test cohorts (512/1024); sports_seed2/3 use exact paired sports_seed1 cohorts. RQ-VAE semantic tokenizer, 4L Transformer, ALS, and N=500 drafts are all independently retrained with distinct seeds (202604/202605/202606). Note: beauty_seed2 (prior V1, seed=202602) used its own seeded cohort split (documented explicitly).",
+  "runs": {
+    "beauty_seed3": {
+      "run_name": "beauty_seed3",
+      "seed": 202604,
+      "encoder": "sentence-transformers/sentence-t5-base",
+      "rqvae": {
+        "method": "Trained RQ-VAE (MLP 768->512->256->128->32, 3x256 codebooks, k-means init, beta=0.25, straight-through VQ, sqrt(d_in) input scaling)",
+        "seed": 202604,
+        "epochs": 400,
+        "beta": 0.25,
+        "input_scale": 27.7128,
+        "dead_code_revivals": 408,
+        "train_time_s": 10.64,
+        "final_recon_mse_scaled": 0.168717,
+        "final_recon_mse_unit": 0.00022,
+        "final_vq_loss_scaled": 0.018902,
+        "unique_3code_prefixes": 11787,
+        "collision_rate_pct": 2.59,
+        "max_collision_code": 14,
+        "c0_used": 256,
+        "c1_used": 256,
+        "c2_used": 256
+      },
+      "catalog_trie": {
+        "num_items": 12101,
+        "num_internal_nodes_incl_root": 20703,
+        "num_internal_nodes_excl_root": 20702,
+        "depth1_nodes": 256,
+        "depth2_nodes": 8659,
+        "depth3_nodes": 11787,
+        "depth2_single_item_pct": 76.41,
+        "depth3_single_item_pct": 97.88,
+        "catalog_skeleton_nodes": 2549,
+        "catalog_skeleton_excl_root": 2548
+      },
+      "model": {
+        "n_params": 1132672,
+        "pos_emb": "learned",
+        "epochs": 25,
+        "train_time_s": 288.71,
+        "epoch_losses": [
+          4.38899,
+          3.77102,
+          3.28006,
+          2.86967,
+          2.56506,
+          2.36659,
+          2.24325,
+          2.15906,
+          2.09894,
+          2.05488,
+          2.01792,
+          1.98317,
+          1.95184,
+          1.9217,
+          1.89004,
+          1.85807,
+          1.82454,
+          1.791,
+          1.75749,
+          1.72523,
+          1.69497,
+          1.66876,
+          1.64686,
+          1.63056,
+          1.61932
+        ],
+        "best_val_ndcg10": 0.0421
+      },
+      "test_confirm_1024_exact_fp32": {
+        "hit@5": 0.02734,
+        "hit@10": 0.04492,
+        "ndcg@10": 0.02218,
+        "n_eval": 1024
+      },
+      "als_fit_time_s": 2.01,
+      "draft_gen_time_s": 8.62,
+      "svd_256_control_saved": false,
+      "cohorts_meta": {
+        "n_algo_10k": 10000,
+        "n_val": 512,
+        "n_confirm_test": 1024,
+        "excluded_prior_stage4_overlap": 52
+      },
+      "hashes": {
+        "item_sids_sha256": "8830d3b5719206c628428061091a7c817dd72c5bce3449f70a6030ed3b5e8ba8",
+        "needed_users_sha256": "3b33a84ac6b28d7a32327a1cd8ab64bf5a9af09d7a7cbc8bddc01aa46170023f",
+        "draft_model_1old_500_sha256": "b72aff821df60ccc93aa8951e62b76d86cf9c8d5e915dd369d463833eaca5da7",
+        "draft_als_500_sha256": "014af97d48172f3571c1709a6eb1537c0075a8fb39aa4319d3af6e60bec41c91",
+        "confirm_test_cohort_sha256": "e365583307d88edb6536cfb6f9bd00719ad6e9e3817ccc0684496fb53acdd2ba",
+        "stale_extra": {}
+      },
+      "spot_checks": [
+        {
+          "user_idx": 19804,
+          "reviewerID": "AJXDL4SSBHMKG",
+          "total_len": 9,
+          "draft_history_len": 7,
+          "online_history_len": 8,
+          "target_item": 11911,
+          "latest_obs_item_not_in_draft_hist": 10925,
+          "target_in_draft500": false,
+          "latest_obs_in_draft500": true,
+          "draft500_top5": [
+            10099,
+            9766,
+            8823,
+            8123,
+            10631
+          ]
+        },
+        {
+          "user_idx": 12344,
+          "reviewerID": "A332SF9G2IKC8G",
+          "total_len": 8,
+          "draft_history_len": 6,
+          "online_history_len": 7,
+          "target_item": 5526,
+          "latest_obs_item_not_in_draft_hist": 3904,
+          "target_in_draft500": false,
+          "latest_obs_in_draft500": false,
+          "draft500_top5": [
+            9164,
+            2986,
+            726,
+            267,
+            6432
+          ]
+        },
+        {
+          "user_idx": 868,
+          "reviewerID": "A15GURRST0NAOK",
+          "total_len": 5,
+          "draft_history_len": 3,
+          "online_history_len": 4,
+          "target_item": 8234,
+          "latest_obs_item_not_in_draft_hist": 11557,
+          "target_in_draft500": false,
+          "latest_obs_in_draft500": false,
+          "draft500_top5": [
+            2318,
+            2359,
+            4883,
+            4502,
+            1901
+          ]
+        }
+      ]
+    },
+    "sports_seed2": {
+      "run_name": "sports_seed2",
+      "seed": 202605,
+      "encoder": "sentence-transformers/sentence-t5-base",
+      "rqvae": {
+        "method": "Trained RQ-VAE (MLP 768->512->256->128->32, 3x256 codebooks, k-means init, beta=0.25, straight-through VQ, sqrt(d_in) input scaling)",
+        "seed": 202605,
+        "epochs": 400,
+        "beta": 0.25,
+        "input_scale": 27.7128,
+        "dead_code_revivals": 263,
+        "train_time_s": 15.17,
+        "final_recon_mse_scaled": 0.177734,
+        "final_recon_mse_unit": 0.000231,
+        "final_vq_loss_scaled": 0.017876,
+        "unique_3code_prefixes": 17564,
+        "collision_rate_pct": 4.32,
+        "max_collision_code": 13,
+        "c0_used": 256,
+        "c1_used": 256,
+        "c2_used": 256
+      },
+      "catalog_trie": {
+        "num_items": 18357,
+        "num_internal_nodes_incl_root": 28475,
+        "num_internal_nodes_excl_root": 28474,
+        "depth1_nodes": 256,
+        "depth2_nodes": 10654,
+        "depth3_nodes": 17564,
+        "depth2_single_item_pct": 65.96,
+        "depth3_single_item_pct": 96.36,
+        "catalog_skeleton_nodes": 4524,
+        "catalog_skeleton_excl_root": 4523
+      },
+      "model": {
+        "n_params": 1132672,
+        "pos_emb": "learned",
+        "epochs": 25,
+        "train_time_s": 435.82,
+        "epoch_losses": [
+          4.15298,
+          3.72791,
+          3.358,
+          2.97154,
+          2.6805,
+          2.50846,
+          2.40837,
+          2.34501,
+          2.29958,
+          2.26544,
+          2.23652,
+          2.21129,
+          2.1878,
+          2.16485,
+          2.14235,
+          2.11897,
+          2.09585,
+          2.07298,
+          2.05019,
+          2.02853,
+          2.0088,
+          1.99137,
+          1.97725,
+          1.96668,
+          1.95949
+        ],
+        "best_val_ndcg10": 0.02289
+      },
+      "test_confirm_1024_exact_fp32": {
+        "hit@5": 0.01172,
+        "hit@10": 0.02344,
+        "ndcg@10": 0.01117,
+        "n_eval": 1024
+      },
+      "als_fit_time_s": 2.91,
+      "draft_gen_time_s": 22.13,
+      "svd_256_control_saved": false,
+      "cohorts_meta": {
+        "n_algo_10k": 10000,
+        "n_val": 512,
+        "n_confirm_test": 1024,
+        "excluded_prior_stage4_overlap": 37
+      },
+      "hashes": {
+        "item_sids_sha256": "33d92d6b87d27ad709dde4144be5e6096091a9ff18f2137e3d154e015c8e0a57",
+        "needed_users_sha256": "803d23cb5801e8ff7e6a1af1c9a304831b7b31511af9edbadbbee7cbe3bbe6fe",
+        "draft_model_1old_500_sha256": "109b97c8541ac7349c649afec327ce29e27d5d31d2f14fc09295fc3fcf8d129a",
+        "draft_als_500_sha256": "1c386b22879169f809bb9819094eee98ee9e7f95e6d1b9c756db402993209b76",
+        "confirm_test_cohort_sha256": "b561e0e4519901185026bbd5b5d86318e085193966b5beacdf3546b161841fae",
+        "stale_extra": {}
+      },
+      "spot_checks": [
+        {
+          "user_idx": 29771,
+          "reviewerID": "ADWXLAKKZP2JC",
+          "total_len": 31,
+          "draft_history_len": 29,
+          "online_history_len": 30,
+          "target_item": 6553,
+          "latest_obs_item_not_in_draft_hist": 13182,
+          "target_in_draft500": true,
+          "latest_obs_in_draft500": true,
+          "draft500_top5": [
+            14655,
+            8178,
+            9689,
+            9047,
+            10081
+          ]
+        },
+        {
+          "user_idx": 11925,
+          "reviewerID": "A299CQPVWT0HIZ",
+          "total_len": 6,
+          "draft_history_len": 4,
+          "online_history_len": 5,
+          "target_item": 4145,
+          "latest_obs_item_not_in_draft_hist": 569,
+          "target_in_draft500": false,
+          "latest_obs_in_draft500": false,
+          "draft500_top5": [
+            10758,
+            4424,
+            6223,
+            4786,
+            12981
+          ]
+        },
+        {
+          "user_idx": 30308,
+          "reviewerID": "AG2EVZQFAE37M",
+          "total_len": 5,
+          "draft_history_len": 3,
+          "online_history_len": 4,
+          "target_item": 7319,
+          "latest_obs_item_not_in_draft_hist": 4700,
+          "target_in_draft500": true,
+          "latest_obs_in_draft500": false,
+          "draft500_top5": [
+            11933,
+            7101,
+            6207,
+            8623,
+            500
+          ]
+        }
+      ]
+    },
+    "sports_seed3": {
+      "run_name": "sports_seed3",
+      "seed": 202606,
+      "encoder": "sentence-transformers/sentence-t5-base",
+      "rqvae": {
+        "method": "Trained RQ-VAE (MLP 768->512->256->128->32, 3x256 codebooks, k-means init, beta=0.25, straight-through VQ, sqrt(d_in) input scaling)",
+        "seed": 202606,
+        "epochs": 400,
+        "beta": 0.25,
+        "input_scale": 27.7128,
+        "dead_code_revivals": 272,
+        "train_time_s": 14.85,
+        "final_recon_mse_scaled": 0.175413,
+        "final_recon_mse_unit": 0.000228,
+        "final_vq_loss_scaled": 0.018036,
+        "unique_3code_prefixes": 17616,
+        "collision_rate_pct": 4.04,
+        "max_collision_code": 13,
+        "c0_used": 256,
+        "c1_used": 256,
+        "c2_used": 256
+      },
+      "catalog_trie": {
+        "num_items": 18357,
+        "num_internal_nodes_incl_root": 28651,
+        "num_internal_nodes_excl_root": 28650,
+        "depth1_nodes": 256,
+        "depth2_nodes": 10778,
+        "depth3_nodes": 17616,
+        "depth2_single_item_pct": 66.67,
+        "depth3_single_item_pct": 96.46,
+        "catalog_skeleton_nodes": 4473,
+        "catalog_skeleton_excl_root": 4472
+      },
+      "model": {
+        "n_params": 1132672,
+        "pos_emb": "learned",
+        "epochs": 25,
+        "train_time_s": 440.78,
+        "epoch_losses": [
+          4.13884,
+          3.74673,
+          3.4459,
+          3.0666,
+          2.77737,
+          2.59949,
+          2.48308,
+          2.40384,
+          2.34633,
+          2.30397,
+          2.26966,
+          2.24176,
+          2.21603,
+          2.19287,
+          2.17007,
+          2.14821,
+          2.12688,
+          2.10615,
+          2.08655,
+          2.069,
+          2.05202,
+          2.03787,
+          2.02661,
+          2.01784,
+          2.01222
+        ],
+        "best_val_ndcg10": 0.024
+      },
+      "test_confirm_1024_exact_fp32": {
+        "hit@5": 0.01758,
+        "hit@10": 0.03223,
+        "ndcg@10": 0.0151,
+        "n_eval": 1024
+      },
+      "als_fit_time_s": 2.92,
+      "draft_gen_time_s": 24.32,
+      "svd_256_control_saved": false,
+      "cohorts_meta": {
+        "n_algo_10k": 10000,
+        "n_val": 512,
+        "n_confirm_test": 1024,
+        "excluded_prior_stage4_overlap": 37
+      },
+      "hashes": {
+        "item_sids_sha256": "e745901507d3523ab753fafcb00087eaed8bddca4ba2404c1f70db54a3dc455d",
+        "needed_users_sha256": "803d23cb5801e8ff7e6a1af1c9a304831b7b31511af9edbadbbee7cbe3bbe6fe",
+        "draft_model_1old_500_sha256": "ebae0d39aeaf2bab5c7536afdff00513a1a034f3586e130aa301a2c0220a3ee2",
+        "draft_als_500_sha256": "e6c1f550caea7314cb5b1563c84d3936e0dd40f82bf05e1f1c499b6e7319beb3",
+        "confirm_test_cohort_sha256": "b561e0e4519901185026bbd5b5d86318e085193966b5beacdf3546b161841fae",
+        "stale_extra": {}
+      },
+      "spot_checks": [
+        {
+          "user_idx": 29771,
+          "reviewerID": "ADWXLAKKZP2JC",
+          "total_len": 31,
+          "draft_history_len": 29,
+          "online_history_len": 30,
+          "target_item": 6553,
+          "latest_obs_item_not_in_draft_hist": 13182,
+          "target_in_draft500": true,
+          "latest_obs_in_draft500": true,
+          "draft500_top5": [
+            5284,
+            9689,
+            6553,
+            8548,
+            14655
+          ]
+        },
+        {
+          "user_idx": 11925,
+          "reviewerID": "A299CQPVWT0HIZ",
+          "total_len": 6,
+          "draft_history_len": 4,
+          "online_history_len": 5,
+          "target_item": 4145,
+          "latest_obs_item_not_in_draft_hist": 569,
+          "target_in_draft500": false,
+          "latest_obs_in_draft500": false,
+          "draft500_top5": [
+            7101,
+            3845,
+            5519,
+            3794,
+            8522
+          ]
+        },
+        {
+          "user_idx": 30308,
+          "reviewerID": "AG2EVZQFAE37M",
+          "total_len": 5,
+          "draft_history_len": 3,
+          "online_history_len": 4,
+          "target_item": 7319,
+          "latest_obs_item_not_in_draft_hist": 4700,
+          "target_in_draft500": false,
+          "latest_obs_in_draft500": true,
+          "draft500_top5": [
+            7101,
+            454,
+            3813,
+            4459,
+            8224
+          ]
+        }
+      ]
+    }
+  }
+}

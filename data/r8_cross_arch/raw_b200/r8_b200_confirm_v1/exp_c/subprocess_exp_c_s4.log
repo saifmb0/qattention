@@ -1,0 +1,24 @@
+Loading weights:   0%|          | 0/326 [00:00<?, ?it/s]Loading weights:  26%|██▌       | 84/326 [00:00<00:00, 806.57it/s]Loading weights:  57%|█████▋    | 185/326 [00:00<00:00, 918.49it/s]Loading weights:  87%|████████▋ | 283/326 [00:00<00:00, 943.77it/s]Loading weights: 100%|██████████| 326/326 [00:00<00:00, 944.34it/s]
+[exp_c s4 GATE PASS] ours_gw_fused_v3: max_abs=0.002082, rel_l2=0.001662
+[exp_c s4 GATE PASS] ours_dfs_fused_v3: max_abs=0.002196, rel_l2=0.001698
+[exp_c s4 GATE PASS] ours_orig_qattn_fused_v3: max_abs=0.002378, rel_l2=0.001702
+/usr/local/lib/python3.12/site-packages/nvidia_cutlass_dsl/python_packages/cutlass/base_dsl/dsl.py:714: UserWarning: Dynamic variable in block size ?, ?, ?, cannot auto-generate `nvvm.reqntid`
+  warnings.warn(message, UserWarning)
+/usr/local/lib/python3.12/site-packages/nvidia_cutlass_dsl/python_packages/cutlass/cute/core.py:5442: DeprecationWarning: Use explicit `struct.scalar.ptr` for pointer instead.
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/nvidia_cutlass_dsl/python_packages/cutlass/cute/core.py:5442: DeprecationWarning: Use explicit `struct.scalar.ptr` for pointer instead.
+  warnings.warn(
+[exp_c s4 GATE PASS] flashmask_v4_native_gpu_prep: max_abs=0.002378, rel_l2=0.001710
+[exp_c s4 GATE PASS] flashmask_v4_native_cpu_prep: max_abs=0.002378, rel_l2=0.001710
+[exp_c s4 GATE PASS] rel_spancast_cuda_mask: max_abs=0.003792, rel_l2=0.002016
+[exp_c s4 GATE PASS] fasttree_split: max_abs=0.003792, rel_l2=0.002338
+[exp_c s4 GATE PASS] binflash_split_gqa: max_abs=0.003792, rel_l2=0.002504
+[exp_c s4 GATE PASS] rel_sdpa_cuda_mask: max_abs=0.001952, rel_l2=0.001653
+[exp_c s4] Part C1: 6 configs x 9 active backends...
+[exp_c s4] Part C2: 30 natural SmolLM3-3B steps x 8 active backends...
+[exp_c s4] C2 step 1/30 (P=159, N=96) elapsed=26.3s
+[exp_c s4] C2 step 10/30 (P=80, N=96) elapsed=37.3s
+[exp_c s4] C2 step 20/30 (P=48, N=96) elapsed=49.3s
+[exp_c s4] C2 step 30/30 (P=62, N=81) elapsed=61.4s
+fatal: not a git repository (or any of the parent directories): .git
+[exp_c s4] DONE in 61.5s

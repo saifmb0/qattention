@@ -1,0 +1,151 @@
+{
+  "run_name": "beauty_seed1",
+  "seed": 202601,
+  "encoder": "sentence-transformers/sentence-t5-base",
+  "rqvae": {
+    "method": "Trained RQ-VAE (MLP 768->512->256->128->32, 3x256 codebooks, k-means init, beta=0.25, straight-through VQ, sqrt(d_in) input scaling)",
+    "seed": 202601,
+    "epochs": 400,
+    "beta": 0.25,
+    "input_scale": 27.7128,
+    "dead_code_revivals": 471,
+    "train_time_s": 10.72,
+    "final_recon_mse_scaled": 0.170743,
+    "final_recon_mse_unit": 0.000222,
+    "final_vq_loss_scaled": 0.013677,
+    "unique_3code_prefixes": 11836,
+    "collision_rate_pct": 2.19,
+    "max_collision_code": 5,
+    "c0_used": 256,
+    "c1_used": 256,
+    "c2_used": 256
+  },
+  "catalog_trie": {
+    "num_items": 12101,
+    "num_internal_nodes_incl_root": 20823,
+    "num_internal_nodes_excl_root": 20822,
+    "depth1_nodes": 256,
+    "depth2_nodes": 8730,
+    "depth3_nodes": 11836,
+    "depth2_single_item_pct": 76.61,
+    "depth3_single_item_pct": 98.14,
+    "catalog_skeleton_nodes": 2519,
+    "catalog_skeleton_excl_root": 2518
+  },
+  "model": {
+    "n_params": 1132672,
+    "pos_emb": "learned",
+    "epochs": 25,
+    "train_time_s": 288.62,
+    "epoch_losses": [
+      4.15506,
+      3.77979,
+      3.51388,
+      3.23809,
+      2.96764,
+      2.72556,
+      2.52423,
+      2.37826,
+      2.26898,
+      2.18483,
+      2.12289,
+      2.07475,
+      2.03507,
+      2.00261,
+      1.97286,
+      1.94514,
+      1.91924,
+      1.89515,
+      1.87182,
+      1.85051,
+      1.83115,
+      1.81497,
+      1.80119,
+      1.79092,
+      1.78413
+    ],
+    "best_val_ndcg10": 0.04047
+  },
+  "test_confirm_1024_exact_fp32": {
+    "hit@5": 0.03418,
+    "hit@10": 0.05176,
+    "ndcg@10": 0.02686,
+    "n_eval": 1024
+  },
+  "als_fit_time_s": 2.03,
+  "draft_gen_time_s": 60.32,
+  "svd_256_control_saved": true,
+  "cohorts_meta": {
+    "n_algo_10k": 10000,
+    "n_val": 512,
+    "n_confirm_test": 1024,
+    "excluded_prior_stage4_overlap": 52
+  },
+  "hashes": {
+    "item_sids_sha256": "2de396b38324e6237a79205141c5c717d96ac051f950319205023a8793e22128",
+    "needed_users_sha256": "aa7882b7d25160befe6b4ce5e583c3189d4e90c74c7f3720e24538cb70f7fdb2",
+    "draft_model_1old_500_sha256": "e64eef35fd119fe1a6a62bec998f37627f74a0cc795fca6bae9082647c3c76a2",
+    "draft_als_500_sha256": "d2ca951968039cb229a7e95dda8cd57a07a13066e4cde9a1721e9d64199dce15",
+    "confirm_test_cohort_sha256": "e365583307d88edb6536cfb6f9bd00719ad6e9e3817ccc0684496fb53acdd2ba",
+    "stale_extra": {
+      "draft_2old_500.npy": "75b27e0400512c9ffcb2c76d12ca24e302f8bc22ca9b4b113de63f37399779ef",
+      "draft_5old_500.npy": "4f319f05dbadd96be04760869ca53ad6f7d60949fcc0cfbe400966031b14b604"
+    }
+  },
+  "spot_checks": [
+    {
+      "user_idx": 19804,
+      "reviewerID": "AJXDL4SSBHMKG",
+      "total_len": 9,
+      "draft_history_len": 7,
+      "online_history_len": 8,
+      "target_item": 11911,
+      "latest_obs_item_not_in_draft_hist": 10925,
+      "target_in_draft500": false,
+      "latest_obs_in_draft500": true,
+      "draft500_top5": [
+        10147,
+        10131,
+        8823,
+        10631,
+        10925
+      ]
+    },
+    {
+      "user_idx": 12344,
+      "reviewerID": "A332SF9G2IKC8G",
+      "total_len": 8,
+      "draft_history_len": 6,
+      "online_history_len": 7,
+      "target_item": 5526,
+      "latest_obs_item_not_in_draft_hist": 3904,
+      "target_in_draft500": false,
+      "latest_obs_in_draft500": true,
+      "draft500_top5": [
+        7976,
+        8089,
+        7848,
+        4757,
+        9508
+      ]
+    },
+    {
+      "user_idx": 868,
+      "reviewerID": "A15GURRST0NAOK",
+      "total_len": 5,
+      "draft_history_len": 3,
+      "online_history_len": 4,
+      "target_item": 8234,
+      "latest_obs_item_not_in_draft_hist": 11557,
+      "target_in_draft500": false,
+      "latest_obs_in_draft500": false,
+      "draft500_top5": [
+        2243,
+        2647,
+        2318,
+        2806,
+        7074
+      ]
+    }
+  ]
+}

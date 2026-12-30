@@ -1,0 +1,8 @@
+[exp_d s0 beauty_seed1] orig_qattn=14.9663 gw=14.3921 sdpa_cuda_mask=16.222 dfs=14.7153 flex=16.483
+[exp_d s0 beauty_seed2] dfs=14.7464 flex=16.4432 gw=14.3208 orig_qattn=14.6078 sdpa_cuda_mask=16.3615
+[exp_d s0 beauty_seed3] gw=14.2935 sdpa_cuda_mask=16.2261 flex=16.4522 dfs=14.5687 orig_qattn=14.5399
+[exp_d s0 sports_seed1] gw=14.8985 orig_qattn=15.2456 sdpa_cuda_mask=17.4375 flex=17.002 dfs=15.3233
+[exp_d s0 sports_seed2] dfs=15.2131 gw=15.028 orig_qattn=15.3504 sdpa_cuda_mask=17.377 flex=17.0743
+[exp_d s0 sports_seed3] dfs=15.5332 orig_qattn=15.4351 gw=15.0309 sdpa_cuda_mask=17.6872 flex=17.1681
+fatal: not a git repository (or any of the parent directories): .git
+[exp_d s0] DONE in 30.0s
